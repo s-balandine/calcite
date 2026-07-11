@@ -1,5 +1,8 @@
 
 
+\# calcite
+<a href="https://r.esri.com/calcite/"><img src="man/figures/logo.png" align="right" height="138" alt="calcite website" /></a>
+
 [![](https://github.com/R-ArcGIS/calcite/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/R-ArcGIS/calcite/actions/workflows/R-CMD-check.yaml)
 
 # Calcite Design System for R
