@@ -4,7 +4,7 @@ default:
 readme:
   quarto render README.rmd --to gfm
 
-fmt: 
+fmt:
   air format R/ &&  bun run prettier --write inst/www
 
 lint:
@@ -13,3 +13,5 @@ lint:
 lint-fix:
   jarl check --fix
 
+update:
+    git add . && git commit -m "minor update" && git push
