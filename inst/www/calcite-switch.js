@@ -21,7 +21,7 @@
         labelTextStart: el.labelTextStart,
         name: el.name,
         scale: el.scale,
-        value: el.value,
+        value: el.value
       };
     },
 
@@ -33,25 +33,14 @@
     },
 
     subscribe: function(el, callback) {
-      const initializeValue = function() {
-        const initialValue = binding.getValue(el);
-        Shiny.setInputValue(el.id, initialValue);
-      };
-
-      if (el.componentOnReady) {
-        el.componentOnReady().then(initializeValue);
-      } else {
-        setTimeout(initializeValue, 100);
-      }
-
       // Listen for calciteSwitchChange events
       $(el).on("calciteSwitchChange.calciteSwitchInputBinding", function(event) {
-          const currentValue = binding.getValue(el);
+        const currentValue = binding.getValue(el);
 
-          // Send to Shiny with priority event
-          Shiny.setInputValue(`${el.id}_change`, currentValue, {priority: "event"});
+        // Send to Shiny with priority event
+        Shiny.setInputValue(`${el.id}_change`, currentValue, {priority: "event"});
 
-          callback(true);
+        callback(true);
       });
 
       // Listen for update events (from server)
@@ -74,7 +63,7 @@
 
     getState: function(el) {
       return this.getValue(el);
-    },
+    }
   });
 
   Shiny.inputBindings.register(binding, "calcite.calciteSwitch");

@@ -6,10 +6,6 @@
 \usage{
 calcite_notice(
   ...,
-  title = NULL,
-  message = NULL,
-  link = NULL,
-  actions_end = NULL,
   id = NULL,
   open = NULL,
   closable = NULL,
@@ -69,8 +65,8 @@ and respond to user dismissals.
   closable = TRUE,
   kind = "success",
   icon = TRUE,
-  title = "Success!",
-  message = "Your changes have been saved."
+  div(slot = "title", "Success!"),
+  div(slot = "message", "Your changes have been saved.")
 )
 
 # In server - detect when user closes the notice
@@ -117,8 +113,8 @@ calcite_notice(
   open = TRUE,
   icon = TRUE,
   closable = TRUE,
-  title = "New feature available",
-  message = "Check out the reporting dashboard"
+  div(slot = "title", "New feature available"),
+  div(slot = "message", "Check out the reporting dashboard")
 )
 
 # Notice with specific icon and kind
@@ -126,17 +122,17 @@ calcite_notice(
   open = TRUE,
   kind = "danger",
   icon = "exclamation-mark-triangle",
-  title = "Error in form",
-  message = "Please correct the highlighted fields"
+  div(slot = "title", "Error in form"),
+  div(slot = "message", "Please correct the highlighted fields")
 )
 
 # Notice with action link
 calcite_notice(
   open = TRUE,
   icon = "layers-reference",
-  title = "Try this trick",
-  message = "Select multiple layers at once",
-  link = calcite_link(text = "Read more", href = "#")
+  div(slot = "title", "Try this trick"),
+  div(slot = "message", "Select multiple layers at once"),
+  calcite_link(slot = "link", title = "my action", "Read more")
 )
 
 # Shiny example with server control
@@ -153,8 +149,8 @@ if (interactive()) {
         closable = TRUE,
         kind = "success",
         icon = TRUE,
-        title = "Success!",
-        message = "Your action completed successfully"
+        div(slot = "title", "Success!"),
+        div(slot = "message", "Your action completed successfully")
       ),
 
       calcite_button(
@@ -167,12 +163,17 @@ if (interactive()) {
   )
 
   server <- function(input, output, session) {
-    observeEvent(input$show_notice$clicks, {
+    # Show notice when button clicked
+    observeEvent(input$show_notice$clicked, {
       update_calcite("my_notice", open = TRUE)
     })
 
+    # Track notice state
     output$notice_status <- renderPrint({
-      input$my_notice
+      list(
+        is_open = input$my_notice$open,
+        kind = input$my_notice$kind
+      )
     })
   }
 

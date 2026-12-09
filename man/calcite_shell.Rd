@@ -85,6 +85,11 @@ calcite_shell(
     calcite_navigation_logo(slot = "logo", heading = "Wildlife Areas")
   ),
   panel_start = calcite_shell_panel(
+    position = "start",
+    calcite_action_bar(
+      slot = "action-bar",
+      calcite_action(text = "Layers", icon = "layers")
+    ),
     calcite_panel(heading = "Layers")
   ),
   calcite_panel(heading = "Map View")

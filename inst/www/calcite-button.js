@@ -38,7 +38,7 @@
         target: el.target,
         type: el.type,
         width: el.width,
-        clicks: el._clickCount,
+        clicks: el._clickCount
       };
     },
 
@@ -52,17 +52,6 @@
     },
 
     subscribe: function(el, callback) {
-      const initializeValue = function() {
-        const initialValue = binding.getValue(el);
-        Shiny.setInputValue(el.id, initialValue);
-      };
-
-      if (el.componentOnReady) {
-        el.componentOnReady().then(initializeValue);
-      } else {
-        setTimeout(initializeValue, 100);
-      }
-
       // Listen for click events
       $(el).on("click.calciteButtonInputBinding", function() {
         // Increment click counter
@@ -104,7 +93,7 @@
 
     getState: function(el) {
       return this.getValue(el);
-    },
+    }
   });
 
   Shiny.inputBindings.register(binding, "calcite.calciteButton");

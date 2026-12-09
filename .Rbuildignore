@@ -1,7 +1,3 @@
-.claude/
-data-raw/
-dev/
-images/
 ^calcite\.Rproj$
 ^\.Rproj\.user$
 ^srcjs$
@@ -28,5 +24,3 @@ CLAUDE.md
 ^docs$
 ^pkgdown$
 ^\.github$
-justfile
-llms.txt

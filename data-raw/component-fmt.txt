@@ -18,9 +18,12 @@
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "{{tag}}",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "{{tag}}",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res

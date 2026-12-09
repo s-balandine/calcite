@@ -37,8 +37,7 @@ ui <- page_sidebar(
         label = "Y axis variable",
         values = numeric_vars,
         labels = numeric_labels,
-        label_text = "Select a variable to display on the Y axis",
-        value = "bill_depth_mm"
+        label_text = "Select a variable to display on the Y axis"
       )
     ),
     calcite_block(

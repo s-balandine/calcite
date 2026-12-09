@@ -1,3 +1,74 @@
+#' Create a ActionBar component
+#'
+#' 
+#'
+#' 
+#'
+#' @details
+#' ## Properties
+
+#' The following properties are provided by this component: 
+
+#'  |Name                    |Attribute                 |Description                                                                                                                                                                                                                                                                                                                                                                                |Values                                 |Reflects to Attribute |
+#'  |:-----------------------|:-------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:--------------------------------------|:---------------------|
+#'  |actionsEndGroupLabel    |actions-end-group-label   |Specifies an accessible name for the last `calcite-action-group`.                                                                                                                                                                                                                                                                                                                          |string &#124; undefined                |FALSE                 |
+#'  |actionsStartGroupLabel  |actions-start-group-label |Specifies an accessible name for the first `calcite-action-group`.                                                                                                                                                                                                                                                                                                                         |string &#124; undefined                |FALSE                 |
+#'  |expandDisabled          |expand-disabled           |When `true`, the expand/collapse toggle button is not shown.                                                                                                                                                                                                                                                                                                                               |boolean                                |TRUE                  |
+#'  |expanded                |expanded                  |When `true`, expands the component.  The `expanded` or `textEnabled` state of `calcite-action`, `calcite-action-group`, and `calcite-action-menu` children is synced when this property is toggled, not during initialization. When a child `calcite-action` specifies `textEnabled` as `true`, its `text` initially displays adjacent to its `icon` regardless of expansion.              |boolean                                |TRUE                  |
+#'  |expandPosition          |expand-position           |Specifies the position of the expand `calcite-action`.                                                                                                                                                                                                                                                                                                                                     |Check API reference                    |TRUE                  |
+#'  |expandToggleDisabled    |expand-toggle-disabled    |When `true`, the expand/collapse toggle button is not shown.                                                                                                                                                                                                                                                                                                                               |boolean                                |TRUE                  |
+#'  |floating                |floating                  |When `true`, the component is in a floating state.                                                                                                                                                                                                                                                                                                                                         |boolean                                |TRUE                  |
+#'  |layout                  |layout                    |Specifies the layout direction of the actions.                                                                                                                                                                                                                                                                                                                                             |Check API reference                    |TRUE                  |
+#'  |messageOverrides        |NA                        |Replace localized message strings with your own strings.  _**Note**: Individual message keys may change between releases._                                                                                                                                                                                                                                                                 |Check API reference                    |FALSE                 |
+#'  |overflowActionsDisabled |overflow-actions-disabled |When `true`, disables automatically overflowing `calcite-action`s that won't fit into menus.                                                                                                                                                                                                                                                                                               |boolean                                |TRUE                  |
+#'  |overflowMode            |overflow-mode             |Specifies how the component handles `calcite-action`s that overflow the available space, where:  `"collapse"` overflows actions that won't fit into menus,  `"wrap"` allows the actions to wrap onto multiple lines, adding dividers between the wrapped rows or columns (has no effect when `layout` is `"grid"`), and  `"none"` applies no overflow handling.                            |"collapse" &#124; "wrap" &#124; "none" |TRUE                  |
+#'  |overlayPositioning      |overlay-positioning       |Specifies the type of positioning to use for overlaid content.  - `"absolute"` works for most cases - positioning the component inside of overflowing parent containers, which affects the container's layout.  - `"fixed"` is used to escape an overflowing parent container, or when the reference element's `position` CSS property is `"fixed"`.                                       |OverlayPositioning                     |TRUE                  |
+#'  |position                |position                  |When `expandToggleDisabled` is `false`, specifies the expand toggle's chevron direction.  - `"start"` positions the expand toggle's chevron away from the start of the component when `expanded` is `false`. - `"end"` positions the expand toggle's chevron away from the end of the component when `expanded` is `false`.  When `expanded` is `true`, the chevron direction is reversed. |Check API reference                    |TRUE                  |
+#'  |scale                   |scale                     |Specifies the size of the expand `calcite-action`.                                                                                                                                                                                                                                                                                                                                         |Scale                                  |TRUE                  |
+#'  |selectionAppearance     |selection-appearance      |Specifies the selection appearance of the component                                                                                                                                                                                                                                                                                                                                        |Check API reference                    |TRUE                  |
+
+#' ## Events
+
+#' The following events are observed by shiny:
+
+#'  |Event                    |Description                                           |
+#'  |:------------------------|:-----------------------------------------------------|
+#'  |calciteActionBarCollapse |Fires when the component's content area is collapsed. |
+#'  |calciteActionBarExpand   |Fires when the component's content area is expanded.  |
+#'  |calciteActionBarToggle   |Fires when the `expanded` property is toggled.        |
+
+#' ## Slots
+
+#' The following slots are provided by this component: 
+
+#'  |Slot              |Description                                                                                                                                                                                |
+#'  |:-----------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+#'  |Default (unnamed) |A slot for adding `calcite-action`s that will appear at the top of the component.                                                                                                          |
+#'  |actions-end       |A slot for adding `calcite-action`s that will appear at the end of the component, prior to the collapse/expand button.                                                                     |
+#'  |actions-start     |A slot for adding `calcite-action`s that will appear at the start of the component. When `expandPosition` is `"start"`, actions in this slot will render after the collapse/expand button. |
+#'  |expand-tooltip    |A slot to set the `calcite-tooltip` for the expand toggle.                                                                                                                                 |
+#'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @export
+#' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/action-bar/)
+#' @examples
+#' calcite_action_bar()
+calcite_action_bar <- function(...) {
+  attribs <- rlang::dots_list(...)
+  attribs <- clean_attribs(attribs)
+
+  res <- htmltools::tag(
+      "calcite-action-bar",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
+
+  class(res) <- c("calcite_component", class(res))
+  res
+}
 #' Create a ActionPad component
 #'
 #' in v5.0.0, removal target v6.0.0 - Use the `calcite-action-bar` component instead.
@@ -51,9 +122,12 @@ calcite_action_pad <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-action-pad",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-action-pad",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -139,9 +213,12 @@ calcite_autocomplete <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-autocomplete",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-autocomplete",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -197,9 +274,12 @@ calcite_autocomplete_item <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-autocomplete-item",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-autocomplete-item",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -241,9 +321,12 @@ calcite_autocomplete_item_group <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-autocomplete-item-group",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-autocomplete-item-group",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -279,9 +362,12 @@ calcite_avatar <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-avatar",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-avatar",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -340,9 +426,12 @@ calcite_block_group <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-block-group",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-block-group",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -400,9 +489,12 @@ calcite_block_section <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-block-section",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-block-section",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -461,9 +553,12 @@ calcite_card <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-card",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-card",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -514,9 +609,12 @@ calcite_card_group <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-card-group",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-card-group",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -576,9 +674,12 @@ calcite_carousel <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-carousel",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-carousel",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -618,9 +719,68 @@ calcite_carousel_item <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-carousel-item",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-carousel-item",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
+
+  class(res) <- c("calcite_component", class(res))
+  res
+}
+#' Create a Checkbox component
+#'
+#' 
+#'
+#' 
+#'
+#' @details
+#' ## Properties
+
+#' The following properties are provided by this component: 
+
+#'  |Name             |Attribute     |Description                                                                                                                                                              |Values                  |Reflects to Attribute |
+#'  |:----------------|:-------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:-----------------------|:---------------------|
+#'  |checked          |checked       |When `true`, the component is checked.                                                                                                                                   |boolean                 |TRUE                  |
+#'  |disabled         |disabled      |When `true`, interaction is prevented and the component is displayed with lower opacity.                                                                                 |boolean                 |TRUE                  |
+#'  |form             |form          |Specifies the `id` of the component's associated form. When not set, the component is associated with its ancestor form element, if one exists.                          |string &#124; undefined |TRUE                  |
+#'  |indeterminate    |indeterminate |When `true`, the component is initially indeterminate, which is independent from its `checked` value.  The state is visual only, and can look different across browsers. |boolean                 |TRUE                  |
+#'  |label            |label         |Specifies an accessible label for the component.                                                                                                                         |string &#124; undefined |FALSE                 |
+#'  |labelText        |label-text    |Specifies the component's label text.                                                                                                                                    |string &#124; undefined |FALSE                 |
+#'  |messageOverrides |NA            |Replace localized message strings with your own strings.  _**Note**: Individual message keys may change between releases._                                               |Check API reference     |FALSE                 |
+#'  |name             |name          |Specifies the name of the component.  Required to pass the component's `value` on form submission.                                                                       |string &#124; undefined |TRUE                  |
+#'  |required         |required      |When `true` and the component resides in a form, the component must have a value in order for the form to submit.                                                        |boolean                 |TRUE                  |
+#'  |scale            |scale         |Specifies the size of the component.                                                                                                                                     |Scale                   |TRUE                  |
+#'  |status           |status        |Specifies the status of the input field, which determines message and icons.                                                                                             |Status                  |TRUE                  |
+#'  |validity         |NA            |The component's current validation state.                                                                                                                                |ValidityState           |FALSE                 |
+#'  |value            |value         |The component's value.                                                                                                                                                   |any                     |FALSE                 |
+
+#' ## Events
+
+#' The following events are observed by shiny:
+
+#'  |Event                 |Description                                          |
+#'  |:---------------------|:----------------------------------------------------|
+#'  |calciteCheckboxChange |Fires when the component's `checked` status changes. |
+#'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @export
+#' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/checkbox/)
+#' @examples
+#' calcite_checkbox()
+calcite_checkbox <- function(...) {
+  attribs <- rlang::dots_list(...)
+  attribs <- clean_attribs(attribs)
+
+  res <- htmltools::tag(
+      "calcite-checkbox",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -681,9 +841,12 @@ calcite_chip <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-chip",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-chip",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -734,9 +897,12 @@ calcite_chip_group <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-chip-group",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-chip-group",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -788,9 +954,12 @@ calcite_color_picker <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-color-picker",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-color-picker",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -876,9 +1045,12 @@ calcite_combobox <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-combobox",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-combobox",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -940,9 +1112,12 @@ calcite_combobox_item <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-combobox-item",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-combobox-item",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -983,9 +1158,12 @@ calcite_combobox_item_group <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-combobox-item-group",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-combobox-item-group",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -1077,9 +1255,12 @@ calcite_dialog <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-dialog",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-dialog",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -1120,9 +1301,12 @@ calcite_dropdown_group <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-dropdown-group",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-dropdown-group",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -1162,9 +1346,12 @@ calcite_fab <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-fab",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-fab",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -1211,9 +1398,12 @@ calcite_filter <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-filter",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-filter",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -1244,9 +1434,12 @@ calcite_flow <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-flow",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-flow",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -1333,9 +1526,12 @@ calcite_flow_item <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-flow-item",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-flow-item",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -1370,9 +1566,12 @@ calcite_icon <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-icon",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-icon",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -1426,9 +1625,12 @@ calcite_inline_editable <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-inline-editable",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-inline-editable",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -1518,9 +1720,12 @@ calcite_input <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-input",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-input",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -1604,9 +1809,12 @@ calcite_input_date_picker <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-input-date-picker",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-input-date-picker",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -1681,9 +1889,12 @@ calcite_input_time_picker <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-input-time-picker",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-input-time-picker",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -1755,9 +1966,12 @@ calcite_input_time_zone <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-input-time-zone",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-input-time-zone",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -1798,9 +2012,12 @@ calcite_list_item_group <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-list-item-group",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-list-item-group",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -1836,9 +2053,12 @@ calcite_loader <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-loader",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-loader",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -1872,9 +2092,12 @@ calcite_menu <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-menu",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-menu",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -1933,9 +2156,12 @@ calcite_menu_item <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-menu-item",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-menu-item",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -1984,9 +2210,12 @@ calcite_meter <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-meter",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-meter",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -2043,9 +2272,12 @@ calcite_navigation <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-navigation",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-navigation",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -2086,9 +2318,12 @@ calcite_navigation_logo <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-navigation-logo",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-navigation-logo",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -2125,9 +2360,12 @@ calcite_navigation_user <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-navigation-user",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-navigation-user",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -2167,9 +2405,12 @@ calcite_option_group <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-option-group",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-option-group",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -2214,9 +2455,12 @@ calcite_pagination <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-pagination",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-pagination",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -2285,9 +2529,12 @@ calcite_popover <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-popover",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-popover",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -2322,9 +2569,12 @@ calcite_progress <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-progress",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-progress",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -2373,9 +2623,12 @@ calcite_radio_button <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-radio-button",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-radio-button",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -2433,9 +2686,12 @@ calcite_radio_button_group <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-radio-button-group",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-radio-button-group",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -2496,9 +2752,57 @@ calcite_rating <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-rating",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-rating",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
+
+  class(res) <- c("calcite_component", class(res))
+  res
+}
+#' Create a Scrim component
+#'
+#' 
+#'
+#' 
+#'
+#' @details
+#' ## Properties
+
+#' The following properties are provided by this component: 
+
+#'  |Name             |Attribute |Description                                                                                                                |Values              |Reflects to Attribute |
+#'  |:----------------|:---------|:--------------------------------------------------------------------------------------------------------------------------|:-------------------|:---------------------|
+#'  |loading          |loading   |When `true`, a busy indicator is displayed.                                                                                |boolean             |TRUE                  |
+#'  |messageOverrides |NA        |Replace localized message strings with your own strings.  _**Note**: Individual message keys may change between releases._ |Check API reference |FALSE                 |
+
+#' ## Slots
+
+#' The following slots are provided by this component: 
+
+#'  |Slot              |Description                                                      |
+#'  |:-----------------|:----------------------------------------------------------------|
+#'  |Default (unnamed) |A slot for adding custom content, primarily loading information. |
+#'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @export
+#' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/scrim/)
+#' @examples
+#' calcite_scrim()
+calcite_scrim <- function(...) {
+  attribs <- rlang::dots_list(...)
+  attribs <- clean_attribs(attribs)
+
+  res <- htmltools::tag(
+      "calcite-scrim",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -2564,9 +2868,76 @@ calcite_sheet <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-sheet",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-sheet",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
+
+  class(res) <- c("calcite_component", class(res))
+  res
+}
+#' Create a ShellPanel component
+#'
+#' 
+#'
+#' 
+#'
+#' @details
+#' ## Properties
+
+#' The following properties are provided by this component: 
+
+#'  |Name                    |Attribute    |Description                                                                                                                |Values                                   |Reflects to Attribute |
+#'  |:-----------------------|:------------|:--------------------------------------------------------------------------------------------------------------------------|:----------------------------------------|:---------------------|
+#'  |collapsed               |collapsed    |When `true`, hides the component's content area.                                                                           |boolean                                  |TRUE                  |
+#'  |displayMode             |display-mode |Check API reference                                                                                                        |DisplayMode                              |TRUE                  |
+#'  |height                  |height       |Specifies the component's height.                                                                                          |Height &#124; undefined                  |TRUE                  |
+#'  |heightScale             |height-scale |When `layout` is `horizontal`, specifies the component's maximum height.                                                   |Scale &#124; undefined                   |TRUE                  |
+#'  |layout                  |layout       |Specifies the component's direction.                                                                                       |Check API reference                      |TRUE                  |
+#'  |messageOverrides        |NA           |Replace localized message strings with your own strings.  _**Note**: Individual message keys may change between releases._ |Check API reference                      |FALSE                 |
+#'  |position                |position     |Specifies the component's position. Will be flipped when the element direction is right-to-left (`"rtl"`).                 |Check API reference                      |TRUE                  |
+#'  |resizable               |resizable    |When `true` and `displayMode` is `"dock"` or `"overlay"`, the component's content area is resizable.                       |boolean                                  |TRUE                  |
+#'  |shellSizingDataProvider |NA           |                                                                                                                           |ShellSizingDataProvider &#124; undefined |FALSE                 |
+#'  |width                   |width        |Specifies the component's width.                                                                                           |Check API reference                      |TRUE                  |
+#'  |widthScale              |width-scale  |When `layout` is `vertical`, specifies the component's width.                                                              |Scale                                    |TRUE                  |
+
+#' ## Events
+
+#' The following events are observed by shiny:
+
+#'  |Event                     |Description                                           |
+#'  |:-------------------------|:-----------------------------------------------------|
+#'  |calciteShellPanelCollapse |Fires when the component's content area is collapsed. |
+#'  |calciteShellPanelExpand   |Fires when the component's content area is expanded.  |
+
+#' ## Slots
+
+#' The following slots are provided by this component: 
+
+#'  |Slot              |Description                                                |
+#'  |:-----------------|:----------------------------------------------------------|
+#'  |Default (unnamed) |A slot for adding custom content.                          |
+#'  |action-bar        |A slot for adding a `calcite-action-bar` to the component. |
+#'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @export
+#' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/shell-panel/)
+#' @examples
+#' calcite_shell_panel()
+calcite_shell_panel <- function(...) {
+  attribs <- rlang::dots_list(...)
+  attribs <- clean_attribs(attribs)
+
+  res <- htmltools::tag(
+      "calcite-shell-panel",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -2634,9 +3005,12 @@ calcite_split_button <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-split-button",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-split-button",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -2689,9 +3063,12 @@ calcite_stepper <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-stepper",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-stepper",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -2745,9 +3122,12 @@ calcite_stepper_item <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-stepper-item",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-stepper-item",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -2799,9 +3179,12 @@ calcite_swatch <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-swatch",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-swatch",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -2852,9 +3235,12 @@ calcite_swatch_group <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-swatch-group",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-swatch-group",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -2894,9 +3280,12 @@ calcite_tab <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-tab",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-tab",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -2947,9 +3336,12 @@ calcite_tab_nav <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-tab-nav",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-tab-nav",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -3007,9 +3399,83 @@ calcite_tab_title <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-tab-title",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-tab-title",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
+
+  class(res) <- c("calcite_component", class(res))
+  res
+}
+#' Create a Table component
+#'
+#' 
+#'
+#' 
+#'
+#' @details
+#' ## Properties
+
+#' The following properties are provided by this component: 
+
+#'  |Name             |Attribute         |Description                                                                                                                                                                                                                                                                                                                 |Values                           |Reflects to Attribute |
+#'  |:----------------|:-----------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:--------------------------------|:---------------------|
+#'  |bordered         |bordered          |When `true`, displays borders between `calcite-table-rows`.                                                                                                                                                                                                                                                                 |boolean                          |TRUE                  |
+#'  |caption          |caption           |Specifies an accessible title for the component.                                                                                                                                                                                                                                                                            |string                           |FALSE                 |
+#'  |currentPage      |current-page      |Sets/gets the current page                                                                                                                                                                                                                                                                                                  |number                           |TRUE                  |
+#'  |groupSeparator   |group-separator   |When `true`, number values are displayed with a group separator corresponding to the language and country format.                                                                                                                                                                                                           |boolean                          |TRUE                  |
+#'  |interactionMode  |interaction-mode  |When `"interactive"`, allows focus and keyboard navigation of `table-header`s and `table-cell`s.  When `"static"`, prevents focus and keyboard navigation of `table-header`s and `table-cell`s when assistive technologies are not active. Selection affordances and slotted content within `table-cell`s remain focusable. |TableInteractionMode             |TRUE                  |
+#'  |layout           |layout            |Specifies the layout of the component.                                                                                                                                                                                                                                                                                      |TableLayout                      |TRUE                  |
+#'  |messageOverrides |NA                |Replace localized message strings with your own strings.  _**Note**: Individual message keys may change between releases._                                                                                                                                                                                                  |Check API reference              |FALSE                 |
+#'  |numbered         |numbered          |When `true`, displays the position of the row in numeric form.                                                                                                                                                                                                                                                              |boolean                          |TRUE                  |
+#'  |numberingSystem  |numbering-system  |Specifies the Unicode numeral system used by the component for localization.                                                                                                                                                                                                                                                |NumberingSystem &#124; undefined |TRUE                  |
+#'  |pageSize         |page-size         |Specifies the page size of the component. When present, renders `calcite-pagination`.                                                                                                                                                                                                                                       |number                           |TRUE                  |
+#'  |scale            |scale             |Specifies the component's size.                                                                                                                                                                                                                                                                                             |Scale                            |TRUE                  |
+#'  |selectedItems    |NA                |Specifies the component's selected items.                                                                                                                                                                                                                                                                                   |Check API reference              |FALSE                 |
+#'  |selectionDisplay |selection-display |When `selectionMode` is `"single"` or `"multiple"`, specifies the display of the selection interface. When  `selectionMode` is `"none"`, content slotted in the `selection-actions` slot will not be displayed.                                                                                                             |TableSelectionDisplay            |TRUE                  |
+#'  |selectionMode    |selection-mode    |Specifies the selection mode of the component.  - `"multiple"` allows any number of selections. - `"single"` allows only one selection. - `"none"` does not allow any selections.                                                                                                                                           |Check API reference              |TRUE                  |
+#'  |stickyHeader     |sticky-header     |When `true`, displays the component's `table-header` slot as sticky while the component remains in view.                                                                                                                                                                                                                    |boolean                          |TRUE                  |
+#'  |striped          |striped           |When `true`, displays striped styling on the component's `calcite-table-rows`.                                                                                                                                                                                                                                              |boolean                          |TRUE                  |
+
+#' ## Events
+
+#' The following events are observed by shiny:
+
+#'  |Event                  |Description                                        |
+#'  |:----------------------|:--------------------------------------------------|
+#'  |calciteTablePageChange |Emits when the component's page selection changes. |
+#'  |calciteTableSelect     |Emits when the component's selected rows change.   |
+
+#' ## Slots
+
+#' The following slots are provided by this component: 
+
+#'  |Slot              |Description                                                                                                                                   |
+#'  |:-----------------|:---------------------------------------------------------------------------------------------------------------------------------------------|
+#'  |Default (unnamed) |A slot for adding `calcite-table-row` elements containing `calcite-table-cell` and/or `calcite-table-header` elements.                        |
+#'  |table-header      |A slot for adding `calcite-table-row` elements containing `calcite-table-header` elements.                                                    |
+#'  |table-footer      |A slot for adding `calcite-table-row` elements containing `calcite-table-cell` and/or `calcite-table-header` elements.                        |
+#'  |selection-actions |A slot for adding `calcite-actions` or other elements to display when `selectionMode` is not `"none"` and `selectionDisplay` is not `"none"`. |
+#'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @export
+#' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/table/)
+#' @examples
+#' calcite_table()
+calcite_table <- function(...) {
+  attribs <- rlang::dots_list(...)
+  attribs <- clean_attribs(attribs)
+
+  res <- htmltools::tag(
+      "calcite-table",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -3051,9 +3517,12 @@ calcite_table_cell <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-table-cell",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-table-cell",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -3089,9 +3558,12 @@ calcite_table_header <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-table-header",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-table-header",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -3140,9 +3612,12 @@ calcite_table_row <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-table-row",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-table-row",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -3186,9 +3661,12 @@ calcite_tabs <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-tabs",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-tabs",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -3263,9 +3741,12 @@ calcite_text_area <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-text-area",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-text-area",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -3310,9 +3791,12 @@ calcite_time_picker <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-time-picker",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-time-picker",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -3372,9 +3856,67 @@ calcite_tooltip <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-tooltip",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-tooltip",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
+
+  class(res) <- c("calcite_component", class(res))
+  res
+}
+#' Create a Tree component
+#'
+#' 
+#'
+#' 
+#'
+#' @details
+#' ## Properties
+
+#' The following properties are provided by this component: 
+
+#'  |Name          |Attribute      |Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |Values              |Reflects to Attribute |
+#'  |:-------------|:--------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:-------------------|:---------------------|
+#'  |lines         |lines          |When `true`, displays indentation guide lines.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |boolean             |TRUE                  |
+#'  |scale         |scale          |Specifies the component's size.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |Scale               |TRUE                  |
+#'  |selectedItems |NA             |Specifies the component's selected items.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |Check API reference |FALSE                 |
+#'  |selectionMode |selection-mode |Specifies the selection mode of the component.  - `"ancestors"` displays with a checkbox and allows any number of selections from corresponding parent and child selections. - `"children"` allows any number of selections from one parent from corresponding parent and child selections. - `"multichildren"` allows any number of selections from corresponding parent and child selections. - `"multiple"` allows any number of selections. - `"none"` allows no selections. - `"single"` allows one selection. - `"single-persist"` allows and requires one selection. |SelectionMode       |TRUE                  |
+
+#' ## Events
+
+#' The following events are observed by shiny:
+
+#'  |Event             |Description                                                 |
+#'  |:-----------------|:-----------------------------------------------------------|
+#'  |calciteTreeSelect |Fires when the user selects/deselects `calcite-tree-items`. |
+
+#' ## Slots
+
+#' The following slots are provided by this component: 
+
+#'  |Slot              |Description                              |
+#'  |:-----------------|:----------------------------------------|
+#'  |Default (unnamed) |A slot for `calcite-tree-item` elements. |
+#'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @export
+#' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/tree/)
+#' @examples
+#' calcite_tree()
+calcite_tree <- function(...) {
+  attribs <- rlang::dots_list(...)
+  attribs <- clean_attribs(attribs)
+
+  res <- htmltools::tag(
+      "calcite-tree",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
@@ -3430,9 +3972,12 @@ calcite_tree_item <- function(...) {
   attribs <- clean_attribs(attribs)
 
   res <- htmltools::tag(
-    "calcite-tree-item",
-    c(attribs, calcite_dependency(), calcite_bindings())
-  )
+      "calcite-tree-item",
+      c(
+        attribs,
+        list(calcite_dependency(), calcite_bindings())
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res

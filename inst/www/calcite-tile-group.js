@@ -24,7 +24,7 @@
         alignment: el.alignment,
         scale: el.scale,
         disabled: el.disabled,
-        label: el.label,
+        label: el.label
       };
     },
 
@@ -36,23 +36,12 @@
     },
 
     subscribe: function(el, callback) {
-      const initializeValue = function() {
-        const initialValue = binding.getValue(el);
-        Shiny.setInputValue(el.id, initialValue);
-      };
-
-      if (el.componentOnReady) {
-        el.componentOnReady().then(initializeValue);
-      } else {
-        setTimeout(initializeValue, 100);
-      }
-
       // Listen for tile group select events
       $(el).on("calciteTileGroupSelect.calciteTileGroupInputBinding", function(event) {
-          const currentValue = binding.getValue(el);
-          Shiny.setInputValue(`${el.id}_select`, currentValue, {priority: "event"});
+        const currentValue = binding.getValue(el);
+        Shiny.setInputValue(`${el.id}_select`, currentValue, {priority: "event"});
 
-          callback(true);
+        callback(true);
       });
 
       // Listen for update events (from server)
@@ -74,7 +63,7 @@
 
     getState: function(el) {
       return this.getValue(el);
-    },
+    }
   });
 
   Shiny.inputBindings.register(binding, "calcite.calciteTileGroup");

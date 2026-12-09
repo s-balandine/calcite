@@ -53,6 +53,11 @@
 #'     calcite_navigation_logo(slot = "logo", heading = "Wildlife Areas")
 #'   ),
 #'   panel_start = calcite_shell_panel(
+#'     position = "start",
+#'     calcite_action_bar(
+#'       slot = "action-bar",
+#'       calcite_action(text = "Layers", icon = "layers")
+#'     ),
 #'     calcite_panel(heading = "Layers")
 #'   ),
 #'   calcite_panel(heading = "Map View")
@@ -278,14 +283,12 @@ page_navbar <- function(
 #' Similar to [bslib::page_sidebar()], this creates a layout with a sidebar panel
 #' and main content area. The sidebar can be positioned on the left or right.
 #'
-#' @param ... Main content area (typically a [calcite_panel()] or map view)
-#' @param sidebar A [calcite_panel()] for the sidebar. Typically contains
-#'   [calcite_block()] components with controls.
-#' @param title Optional application title shown in a navigation header.
-#' @param position Position of sidebar: `"start"` (left) or `"end"` (right).
-#' @param width Width of the sidebar: `"s"`, `"m"`, or `"l"`.
-#' @param display_mode Display mode for the shell panel: `"dock"`, `"overlay"`,
-#'   `"float-content"`, or `"float-all"`. Default: `"dock"`.
+#' @param ... Main content area
+#' @param sidebar Content for the sidebar panel
+#' @param title Optional application title
+#' @param position Position of sidebar: "start" (left) or "end" (right)
+#' @param width Width of the sidebar: "s", "m", or "l"
+#' @param collapsible Whether the sidebar can be collapsed (default TRUE)
 #' @param footer Optional footer content
 #'
 #' @export

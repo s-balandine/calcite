@@ -28,7 +28,7 @@
         menuOpen: el.menuOpen,
         menuPlacement: el.menuPlacement,
         overlayPositioning: el.overlayPositioning,
-        scale: el.scale,
+        scale: el.scale
       };
     },
 
@@ -112,7 +112,7 @@
 
     getState: function(el) {
       return this.getValue(el);
-    },
+    }
   });
 
   Shiny.inputBindings.register(binding, "calcite.calcitePanel");
