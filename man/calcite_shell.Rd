@@ -26,11 +26,11 @@ calcite_shell(
 
 \item{footer}{Content for the footer slot (bottom of shell)}
 
-\item{panel_start}{Content for the start/left panel. Typically a
-\code{\link[=calcite_shell_panel]{calcite_shell_panel()}} wrapping a \code{\link[=calcite_panel]{calcite_panel()}}.}
+\item{panel_start}{Content for the start/left panel. Use \code{\link[=calcite_shell_panel]{calcite_shell_panel()}}
+with \code{position = "start"}.}
 
-\item{panel_end}{Content for the end/right panel. Typically a
-\code{\link[=calcite_shell_panel]{calcite_shell_panel()}} wrapping a \code{\link[=calcite_panel]{calcite_panel()}}.}
+\item{panel_end}{Content for the end/right panel. Use \code{\link[=calcite_shell_panel]{calcite_shell_panel()}}
+with \code{position = "end"}.}
 
 \item{panel_top}{Content for the top panel (below header)}
 
@@ -79,8 +79,11 @@ calcite_shell(
   "Main content goes here"
 )
 
-# Shell with sidebar panel
+# Shell with action bar sidebar
 calcite_shell(
+  header = calcite_navigation(
+    calcite_navigation_logo(slot = "logo", heading = "Wildlife Areas")
+  ),
   panel_start = calcite_shell_panel(
     calcite_panel(heading = "Layers")
   ),

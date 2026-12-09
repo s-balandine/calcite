@@ -10,7 +10,7 @@ page_sidebar(
   title = NULL,
   position = c("start", "end"),
   width = c("m", "s", "l"),
-  display_mode = c("dock", "overlay", "float-content", "float-all"),
+  collapsible = TRUE,
   footer = NULL
 )
 }
@@ -26,31 +26,25 @@ page_sidebar(
 
 \item{width}{Width of the sidebar: \code{"s"}, \code{"m"}, or \code{"l"}.}
 
+\item{footer}{Optional footer content}
+
 \item{display_mode}{Display mode for the shell panel: \code{"dock"}, \code{"overlay"},
 \code{"float-content"}, or \code{"float-all"}. Default: \code{"dock"}.}
-
-\item{footer}{Optional footer content}
 }
 \value{
 An object of class \code{calcite_component} containing a configured shell
 }
 \description{
-Similar to \code{\link[bslib:page_sidebar]{bslib::page_sidebar()}}, this creates a layout with a sidebar
-panel and main content area — the easiest way to build a standard Calcite
-app layout. Pass a \code{\link[=calcite_panel]{calcite_panel()}} as \code{sidebar}; it will be wrapped in a
-\code{\link[=calcite_shell_panel]{calcite_shell_panel()}} automatically.
+Similar to \code{\link[bslib:page_sidebar]{bslib::page_sidebar()}}, this creates a layout with a sidebar panel
+and main content area. The sidebar can be positioned on the left or right.
 }
 \examples{
 page_sidebar(
   title = "Data Explorer",
   sidebar = calcite_panel(
     heading = "Filters",
-    calcite_block(
-      heading = "Options",
-      collapsible = TRUE,
-      expanded = TRUE
-    )
+    "Filter controls here"
   ),
-  calcite_panel(heading = "Results")
+  "Main data view here"
 )
 }

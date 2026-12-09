@@ -13,9 +13,10 @@ calcite_tab_title(...)
 an object of class \code{calcite_component} which is a subclass of \code{shiny.tag}
 }
 \description{
-Tab-titles are optionally individually closable.
+Create a TabTitle component
 }
 \details{
+Tab-titles are optionally individually closable.
 \subsection{Properties}{
 
 The following properties are provided by this component:\tabular{lllll}{

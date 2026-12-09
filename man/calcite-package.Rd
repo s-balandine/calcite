@@ -6,6 +6,8 @@
 \alias{calcite-package}
 \title{calcite: Bindings to the Calcite Design System 'JavaScript' Component Library}
 \description{
+\if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
+
 Provides access to the 'Calcite Design System' 'javascript' components via integration with the 'htmltools' and 'shiny' packages. Pre-built and interactive components can be used to generate either static html or interactive web applications. Learn more about the 'Calcite Design System' at \url{https://developers.arcgis.com/calcite-design-system/}.
 }
 \seealso{
@@ -17,6 +19,11 @@ Useful links:
 }
 \author{
 \strong{Maintainer}: Josiah Parry \email{josiah.parry@gmail.com} (\href{https://orcid.org/0000-0001-9910-865X}{ORCID})
+
+Authors:
+\itemize{
+  \item Josiah Parry \email{josiah.parry@gmail.com} (\href{https://orcid.org/0000-0001-9910-865X}{ORCID})
+}
 
 }
 \keyword{internal}

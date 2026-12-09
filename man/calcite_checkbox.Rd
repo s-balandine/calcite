@@ -58,25 +58,19 @@ A checkbox allows users to make a binary selection, typically within a form
 or as a standalone toggle. Supports indeterminate state for tri-state behavior.
 }
 \details{
-\subsection{Properties}{
+\subsection{Shiny Integration}{
 
-The following properties are provided by this component:\tabular{lllll}{
-   Name \tab Attribute \tab Description \tab Values \tab Reflects to Attribute \cr
-   checked \tab checked \tab When \code{true}, the component is checked. \tab boolean \tab TRUE \cr
-   disabled \tab disabled \tab When \code{true}, interaction is prevented and the component is displayed with lower opacity. \tab boolean \tab TRUE \cr
-   form \tab form \tab Specifies the \code{id} of the component's associated form. When not set, the component is associated with its ancestor form element, if one exists. \tab string | undefined \tab TRUE \cr
-   indeterminate \tab indeterminate \tab When \code{true}, the component is initially indeterminate, which is independent from its \code{checked} value.  The state is visual only, and can look different across browsers. \tab boolean \tab TRUE \cr
-   label \tab label \tab Specifies an accessible label for the component. \tab string | undefined \tab FALSE \cr
-   labelText \tab label-text \tab Specifies the component's label text. \tab string | undefined \tab FALSE \cr
-   messageOverrides \tab NA \tab Replace localized message strings with your own strings.  \emph{\strong{Note}: Individual message keys may change between releases.} \tab Check API reference \tab FALSE \cr
-   name \tab name \tab Specifies the name of the component.  Required to pass the component's \code{value} on form submission. \tab string | undefined \tab TRUE \cr
-   required \tab required \tab When \code{true} and the component resides in a form, the component must have a value in order for the form to submit. \tab boolean \tab TRUE \cr
-   scale \tab scale \tab Specifies the size of the component. \tab Scale \tab TRUE \cr
-   status \tab status \tab Specifies the status of the input field, which determines message and icons. \tab Status \tab TRUE \cr
-   validity \tab NA \tab The component's current validation state. \tab ValidityState \tab FALSE \cr
-   value \tab value \tab The component's value. \tab any \tab FALSE \cr
-}
+When an \code{id} is provided, the checkbox emits its state whenever it changes.
 
+\strong{Available properties in \code{input$id}:}
+\itemize{
+\item \verb{$checked} - Whether the checkbox is checked
+\item \verb{$indeterminate} - Whether the checkbox is in indeterminate state
+\item \verb{$value} - The component's value
+\item \verb{$disabled} - Whether the checkbox is disabled
+\item \verb{$name} - The component's name
+\item \verb{$scale} - The component's scale
+\item \verb{$status} - The component's status
 }
 
 \strong{Events:}

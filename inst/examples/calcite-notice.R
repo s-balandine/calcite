@@ -5,27 +5,11 @@ ui <- calcite_shell(
   calcite_panel(
     heading = "Notice Demo",
 
-    # Buttons to trigger different notices
-    calcite_button(
-      id = "show_success",
-      "Show Success",
-      kind = "brand"
-    ),
-    calcite_button(
-      id = "show_warning",
-      "Show Warning"
-    ),
-    calcite_button(
-      id = "show_info",
-      "Show Info"
-    ),
-    calcite_button(
-      id = "show_danger",
-      "Show Danger",
-      kind = "danger"
-    ),
+    calcite_button(id = "show_success", "Show Success", kind = "brand"),
+    calcite_button(id = "show_warning", "Show Warning"),
+    calcite_button(id = "show_info", "Show Info"),
+    calcite_button(id = "show_danger", "Show Danger", kind = "danger"),
 
-    # Success notice
     calcite_notice(
       id = "success_notice",
       open = FALSE,
@@ -36,7 +20,6 @@ ui <- calcite_shell(
       message = "Your changes have been saved successfully"
     ),
 
-    # Warning notice
     calcite_notice(
       id = "warning_notice",
       open = FALSE,
@@ -47,7 +30,6 @@ ui <- calcite_shell(
       message = "This action cannot be undone"
     ),
 
-    # Info notice with link
     calcite_notice(
       id = "info_notice",
       open = FALSE,
@@ -59,7 +41,6 @@ ui <- calcite_shell(
       link = calcite_link(text = "Learn more", href = "#")
     ),
 
-    # Danger notice
     calcite_notice(
       id = "danger_notice",
       open = FALSE,

@@ -14,7 +14,6 @@ ui <- div(
 )
 
 server <- function(input, output, session) {
-
   # Display button state including click count
   output$button_state <- renderPrint({
     input$test_button

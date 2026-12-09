@@ -21,15 +21,7 @@ calcite_notice(
 )
 }
 \arguments{
-\item{...}{Additional content passed to the component}
-
-\item{title}{Content for the title slot}
-
-\item{message}{Content for the message slot}
-
-\item{link}{Content for the link slot (e.g. a \code{calcite_link()})}
-
-\item{actions_end}{Content for the actions-end slot}
+\item{...}{Child content for slots (title, message, link, actions-end)}
 
 \item{id}{Component ID (required for Shiny reactivity)}
 

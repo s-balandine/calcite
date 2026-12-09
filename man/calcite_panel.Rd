@@ -167,7 +167,7 @@ calcite_panel(
     text = "Save",
     slot = "header-actions-end"
   ),
-  footer = htmltools::tagList(
+  footer = tagList(
     calcite_button(width = "half", appearance = "outline", "Cancel"),
     calcite_button(width = "half", "Save")
   ),

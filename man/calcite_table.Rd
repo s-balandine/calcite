@@ -104,6 +104,4 @@ calcite_table(
 }
 \references{
 \href{https://developers.arcgis.com/calcite-design-system/components/table/}{Official Documentation}
-
-\href{https://developers.arcgis.com/calcite-design-system/components/table/}{Official Documentation}
 }
