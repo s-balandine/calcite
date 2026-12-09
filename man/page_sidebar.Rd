@@ -15,19 +15,21 @@ page_sidebar(
 )
 }
 \arguments{
-\item{...}{Main content area}
+\item{...}{Main content area (typically a \code{\link[=calcite_panel]{calcite_panel()}} or map view)}
 
-\item{sidebar}{Content for the sidebar panel}
+\item{sidebar}{A \code{\link[=calcite_panel]{calcite_panel()}} for the sidebar. Typically contains
+\code{\link[=calcite_block]{calcite_block()}} components with controls.}
 
-\item{title}{Optional application title}
+\item{title}{Optional application title shown in a navigation header.}
 
-\item{position}{Position of sidebar: "start" (left) or "end" (right)}
+\item{position}{Position of sidebar: \code{"start"} (left) or \code{"end"} (right).}
 
-\item{width}{Width of the sidebar: "s", "m", or "l"}
-
-\item{collapsible}{Whether the sidebar can be collapsed (default TRUE)}
+\item{width}{Width of the sidebar: \code{"s"}, \code{"m"}, or \code{"l"}.}
 
 \item{footer}{Optional footer content}
+
+\item{display_mode}{Display mode for the shell panel: \code{"dock"}, \code{"overlay"},
+\code{"float-content"}, or \code{"float-all"}. Default: \code{"dock"}.}
 }
 \value{
 An object of class \code{calcite_component} containing a configured shell

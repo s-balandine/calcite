@@ -38,8 +38,8 @@ ui <- calcite_shell(
               checked = TRUE
             ),
             calcite_segmented_control_item(value = "party", label = "Party mode")
-          )
-        ),
+        )
+      ),
 
         calcite_label(
           "Effect intensity",

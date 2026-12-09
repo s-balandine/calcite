@@ -28,7 +28,7 @@
         dragDisabled: el.dragDisabled,
         sortHandleOpen: el.sortHandleOpen,
         menuPlacement: el.menuPlacement,
-        overlayPositioning: el.overlayPositioning
+        overlayPositioning: el.overlayPositioning,
       };
     },
 
@@ -40,6 +40,17 @@
     },
 
     subscribe: function(el, callback) {
+      const initializeValue = function() {
+        const initialValue = binding.getValue(el);
+        Shiny.setInputValue(el.id, initialValue);
+      };
+
+      if (el.componentOnReady) {
+        el.componentOnReady().then(initializeValue);
+      } else {
+        setTimeout(initializeValue, 100);
+      }
+
       // Listen for block open event (after animation complete)
       $(el).on("calciteBlockOpen.calciteBlockInputBinding", function() {
         const currentValue = binding.getValue(el);
@@ -75,7 +86,7 @@
 
     getState: function(el) {
       return this.getValue(el);
-    }
+    },
   });
 
   Shiny.inputBindings.register(binding, "calcite.calciteBlock");

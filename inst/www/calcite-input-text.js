@@ -33,7 +33,7 @@
         suffixText: el.suffixText,
         validity: el.validity,
         validationIcon: el.validationIcon,
-        validationMessage: el.validationMessage
+        validationMessage: el.validationMessage,
       };
     },
 
@@ -47,18 +47,29 @@
     },
 
     subscribe: function(el, callback) {
+      const initializeValue = function() {
+        const initialValue = binding.getValue(el);
+        Shiny.setInputValue(el.id, initialValue);
+      };
+
+      if (el.componentOnReady) {
+        el.componentOnReady().then(initializeValue);
+      } else {
+        setTimeout(initializeValue, 100);
+      }
+
       // Listen for input events (during typing)
       $(el).on("calciteInputTextInput.calciteInputTextInputBinding", function() {
-        const currentValue = binding.getValue(el);
-        Shiny.setInputValue(el.id, currentValue);
-        callback(true);
+          const currentValue = binding.getValue(el);
+          Shiny.setInputValue(el.id, currentValue);
+          callback(true);
       });
 
       // Listen for change events (when value is committed)
       $(el).on("calciteInputTextChange.calciteInputTextInputBinding", function() {
-        const currentValue = binding.getValue(el);
-        Shiny.setInputValue(`${el.id}_change`, currentValue, {priority: "event"});
-        callback(true);
+          const currentValue = binding.getValue(el);
+          Shiny.setInputValue(`${el.id}_change`, currentValue, {priority: "event"});
+          callback(true);
       });
 
       // Listen for update events (from server)
@@ -79,7 +90,7 @@
 
     getState: function(el) {
       return this.getValue(el);
-    }
+    },
   });
 
   Shiny.inputBindings.register(binding, "calcite.calciteInputText");

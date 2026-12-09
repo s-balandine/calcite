@@ -1,4 +1,4 @@
-url: http://r.esri.com/calcite/
+url: https://r.esri.com/calcite/
 template:
   bootstrap: 5
 
@@ -23,11 +23,15 @@ reference:
       Input components for collecting user data and form interactions.
     contents:
       - calcite_label
+      - calcite_checkbox
       - calcite_input_text
       - calcite_input_number
       - calcite_input_message
+      - calcite_input_file
       - calcite_slider
       - calcite_switch
+      - calcite_select
+      - calcite_option
       - calcite_date_picker
       - calcite_segmented_control
       - calcite_segmented_control_item
@@ -40,6 +44,14 @@ reference:
       - calcite_link
       - calcite_action
       - calcite_action_group
+      - calcite_action_bar
+
+  - title: "Data Display"
+    desc: >
+      Components for displaying tabular data.
+    contents:
+      - calcite_table
+      - calcite_table_header
 
   - title: "Feedback & Messaging"
     desc: >
@@ -47,6 +59,7 @@ reference:
     contents:
       - calcite_alert
       - calcite_notice
+      - calcite_scrim
 
   - title: "Page Templates"
     desc: >
@@ -119,6 +132,8 @@ reference:
       - calcite_scrim
       - calcite_select
       - calcite_sheet
+      - calcite_shell_center_row
+      - calcite_shell_panel
       - calcite_split_button
       - calcite_stepper
       - calcite_stepper_item
