@@ -26,9 +26,9 @@
         validationMessage: el.validationMessage,
         width: el.width,
         selectedOption: el.selectedOption ? {
-          label: el.selectedOption.label,
-          value: el.selectedOption.value,
-          disabled: el.selectedOption.disabled,
+              label: el.selectedOption.label,
+              value: el.selectedOption.value,
+              disabled: el.selectedOption.disabled,
           selected: el.selectedOption.selected
         } : null
       };
@@ -64,6 +64,17 @@
     },
 
     subscribe: function(el, callback) {
+      const initializeValue = function() {
+        const initialValue = binding.getValue(el);
+        Shiny.setInputValue(el.id, initialValue);
+      };
+
+      if (el.componentOnReady) {
+        el.componentOnReady().then(initializeValue);
+      } else {
+        setTimeout(initializeValue, 100);
+      }
+
       // Listen for calciteSelectChange event
       $(el).on("calciteSelectChange.calciteSelectInputBinding", function(e) {
         callback(true);
@@ -85,7 +96,7 @@
 
     getState: function(el) {
       return this.getValue(el);
-    }
+    },
   });
 
   Shiny.inputBindings.register(binding, "calcite.calciteSelect");

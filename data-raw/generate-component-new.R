@@ -34,14 +34,17 @@ components <- components_raw |>
 components <- filter(components, !(fn_name %in% c(
   'calcite_accordion',
   'calcite_accordion_item',
+  'calcite_action_bar',
   'calcite_action_group',
   'calcite_action',
   'calcite_alert',
   'calcite_block',
   'calcite_button',
+  'calcite_checkbox',
   'calcite_date_picker',
   'calcite_dropdown',
   'calcite_dropdown_item',
+  'calcite_input_file',
   'calcite_input_message',
   'calcite_input_number',
   'calcite_input_text',
@@ -52,14 +55,18 @@ components <- filter(components, !(fn_name %in% c(
   'calcite_notice',
   'calcite_option',
   'calcite_panel',
+  'calcite_scrim',
   'calcite_segmented_control',
   'calcite_segmented_control_item',
   'calcite_select',
   'calcite_shell',
+  'calcite_shell_panel',
   'calcite_slider',
   'calcite_switch',
+  'calcite_table',
   'calcite_tile_group',
-  'calcite_tile'
+  'calcite_tile',
+  'calcite_tree'
 )))
 
 # for now we filter out all of the components that have an API reference page

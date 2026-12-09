@@ -18,7 +18,7 @@
         label: el.label,
         value: el.value,
         disabled: el.disabled,
-        selected: el.selected
+        selected: el.selected,
       };
     },
 
@@ -46,7 +46,7 @@
 
     getState: function(el) {
       return this.getValue(el);
-    }
+    },
   });
 
   Shiny.inputBindings.register(binding, "calcite.calciteOption");

@@ -5,72 +5,50 @@ ui <- calcite_shell(
   calcite_panel(
     heading = "Notice Demo",
 
-    # Buttons to trigger different notices
-    calcite_button(
-      id = "show_success",
-      "Show Success",
-      kind = "brand"
-    ),
-    calcite_button(
-      id = "show_warning",
-      "Show Warning"
-    ),
-    calcite_button(
-      id = "show_info",
-      "Show Info"
-    ),
-    calcite_button(
-      id = "show_danger",
-      "Show Danger",
-      kind = "danger"
-    ),
+    calcite_button(id = "show_success", "Show Success", kind = "brand"),
+    calcite_button(id = "show_warning", "Show Warning"),
+    calcite_button(id = "show_info", "Show Info"),
+    calcite_button(id = "show_danger", "Show Danger", kind = "danger"),
 
-    # Success notice
     calcite_notice(
       id = "success_notice",
       open = FALSE,
       closable = TRUE,
       kind = "success",
       icon = TRUE,
-      div(slot = "title", "Success!"),
-      div(slot = "message", "Your changes have been saved successfully")
+      title = "Success!",
+      message = "Your changes have been saved successfully"
     ),
 
-    # Warning notice
     calcite_notice(
       id = "warning_notice",
       open = FALSE,
       closable = TRUE,
       kind = "warning",
       icon = "exclamation-mark-triangle",
-      div(slot = "title", "Warning"),
-      div(slot = "message", "This action cannot be undone")
+      title = "Warning",
+      message = "This action cannot be undone"
     ),
 
-    # Info notice with link
     calcite_notice(
       id = "info_notice",
       open = FALSE,
       closable = TRUE,
       kind = "info",
       icon = "layers-reference",
-      div(slot = "title", "Try this trick next time"),
-      div(
-        slot = "message",
-        "Level up your skills - Select and take action on multiple layers at once"
-      ),
-      calcite_link(slot = "link", title = "Read more", "Learn more")
+      title = "Try this trick next time",
+      message = "Level up your skills - Select and take action on multiple layers at once",
+      link = calcite_link(text = "Learn more", href = "#")
     ),
 
-    # Danger notice
     calcite_notice(
       id = "danger_notice",
       open = FALSE,
       closable = TRUE,
       kind = "danger",
       icon = TRUE,
-      div(slot = "title", "Error"),
-      div(slot = "message", "There are unresolved errors in the form")
+      title = "Error",
+      message = "There are unresolved errors in the form"
     ),
 
     tags$br(),

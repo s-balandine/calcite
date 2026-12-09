@@ -25,7 +25,7 @@
         selectedItems: el.selectedItems,
         selectionDisplay: el.selectionDisplay,
         selectionMode: el.selectionMode,
-        striped: el.striped
+        striped: el.striped,
       };
     },
 
@@ -37,11 +37,22 @@
     },
 
     subscribe: function(el, callback) {
+      const initializeValue = function() {
+        const initialValue = binding.getValue(el);
+        Shiny.setInputValue(el.id, initialValue);
+      };
+
+      if (el.componentOnReady) {
+        el.componentOnReady().then(initializeValue);
+      } else {
+        setTimeout(initializeValue, 100);
+      }
+
       // Listen for page change events
       $(el).on("calciteTablePageChange.calciteTableInputBinding", function(event) {
-        const currentValue = binding.getValue(el);
-        Shiny.setInputValue(el.id, currentValue, {priority: "event"});
-        callback(true);
+          const currentValue = binding.getValue(el);
+          Shiny.setInputValue(el.id, currentValue, {priority: "event"});
+          callback(true);
       });
 
       // Listen for update events (from server)
@@ -62,7 +73,7 @@
 
     getState: function(el) {
       return this.getValue(el);
-    }
+    },
   });
 
   Shiny.inputBindings.register(binding, "calcite.calciteTable");

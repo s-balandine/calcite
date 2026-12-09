@@ -16,7 +16,7 @@
         status: el.status,
         icon: el.icon,
         iconFlipRtl: el.iconFlipRtl,
-        scale: el.scale
+        scale: el.scale,
       };
     },
 
@@ -44,7 +44,7 @@
 
     getState: function(el) {
       return this.getValue(el);
-    }
+    },
   });
 
   Shiny.inputBindings.register(binding, "calcite.calciteInputMessage");
