@@ -34,8 +34,8 @@
 #'   closable = TRUE,
 #'   kind = "success",
 #'   icon = TRUE,
-#'   div(slot = "title", "Success!"),
-#'   div(slot = "message", "Your changes have been saved.")
+#'   title = "Success!",
+#'   message = "Your changes have been saved."
 #' )
 #'
 #' # In server - detect when user closes the notice
@@ -79,8 +79,8 @@
 #'   open = TRUE,
 #'   icon = TRUE,
 #'   closable = TRUE,
-#'   div(slot = "title", "New feature available"),
-#'   div(slot = "message", "Check out the reporting dashboard")
+#'   title = "New feature available",
+#'   message = "Check out the reporting dashboard"
 #' )
 #'
 #' # Notice with specific icon and kind
@@ -88,17 +88,17 @@
 #'   open = TRUE,
 #'   kind = "danger",
 #'   icon = "exclamation-mark-triangle",
-#'   div(slot = "title", "Error in form"),
-#'   div(slot = "message", "Please correct the highlighted fields")
+#'   title = "Error in form",
+#'   message = "Please correct the highlighted fields"
 #' )
 #'
 #' # Notice with action link
 #' calcite_notice(
 #'   open = TRUE,
 #'   icon = "layers-reference",
-#'   div(slot = "title", "Try this trick"),
-#'   div(slot = "message", "Select multiple layers at once"),
-#'   calcite_link(slot = "link", title = "my action", "Read more")
+#'   title = "Try this trick",
+#'   message = "Select multiple layers at once",
+#'   link = calcite_link(text = "Read more", href = "#")
 #' )
 #'
 #' # Shiny example with server control
@@ -115,8 +115,8 @@
 #'         closable = TRUE,
 #'         kind = "success",
 #'         icon = TRUE,
-#'         div(slot = "title", "Success!"),
-#'         div(slot = "message", "Your action completed successfully")
+#'         title = "Success!",
+#'         message = "Your action completed successfully"
 #'       ),
 #'
 #'       calcite_button(
@@ -129,17 +129,12 @@
 #'   )
 #'
 #'   server <- function(input, output, session) {
-#'     # Show notice when button clicked
-#'     observeEvent(input$show_notice$clicked, {
+#'     observeEvent(input$show_notice$clicks, {
 #'       update_calcite("my_notice", open = TRUE)
 #'     })
 #'
-#'     # Track notice state
 #'     output$notice_status <- renderPrint({
-#'       list(
-#'         is_open = input$my_notice$open,
-#'         kind = input$my_notice$kind
-#'       )
+#'       input$my_notice
 #'     })
 #'   }
 #'
@@ -147,6 +142,10 @@
 #' }
 calcite_notice <- function(
   ...,
+  title = NULL,
+  message = NULL,
+  link = NULL,
+  actions_end = NULL,
   id = NULL,
   open = NULL,
   closable = NULL,
@@ -184,11 +183,18 @@ calcite_notice <- function(
     width = width
   ))
 
-  # Combine with dots
+  slot_content <- compact(list(
+    add_slot(title, "title"),
+    add_slot(message, "message"),
+    add_slot(link, "link"),
+    add_slot(actions_end, "actions-end")
+  ))
+
   attribs_extra <- rlang::dots_list(...)
   attribs <- c(
     attribs,
-    attribs_extra[!names(attribs_extra) %in% names(attribs)]
+    attribs_extra[!names(attribs_extra) %in% names(attribs)],
+    slot_content
   )
 
   attribs <- clean_attribs(attribs)

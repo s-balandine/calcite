@@ -49,7 +49,7 @@
         ticks: el.ticks,
         scale: el.scale,
         precise: el.precise,
-        snap: el.snap
+        snap: el.snap,
       };
     },
 
@@ -61,6 +61,17 @@
     },
 
     subscribe: function(el, callback) {
+      const initializeValue = function() {
+        const initialValue = binding.getValue(el);
+        Shiny.setInputValue(el.id, initialValue);
+      };
+
+      if (el.componentOnReady) {
+        el.componentOnReady().then(initializeValue);
+      } else {
+        setTimeout(initializeValue, 100);
+      }
+
       // Listen for slider change events (when handle is released)
       $(el).on("calciteSliderChange.calciteSliderInputBinding", function() {
         const currentValue = binding.getValue(el);
@@ -96,7 +107,7 @@
 
     getState: function(el) {
       return this.getValue(el);
-    }
+    },
   });
 
   Shiny.inputBindings.register(binding, "calcite.calciteSlider");

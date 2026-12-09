@@ -4,7 +4,7 @@
 
   $.extend(binding, {
     find: function(scope) {
-      return $(scope).find("calcite-action");
+      return $(scope).find("calcite-action[id]");
     },
 
     getId: function(el) {
@@ -18,7 +18,7 @@
       }
 
       return {
-        active: el.active,
+        active: el.active ?? false,
         alignment: el.alignment,
         appearance: el.appearance,
         compact: el.compact,
@@ -30,7 +30,7 @@
         scale: el.scale,
         text: el.text,
         textEnabled: el.textEnabled,
-        clicked: el._clickState
+        clicked: el._clickState,
       };
     },
 
@@ -42,6 +42,17 @@
     },
 
     subscribe: function(el, callback) {
+      const initializeValue = function() {
+        const initialValue = binding.getValue(el);
+        Shiny.setInputValue(el.id, initialValue);
+      };
+
+      if (el.componentOnReady) {
+        el.componentOnReady().then(initializeValue);
+      } else {
+        setTimeout(initializeValue, 100);
+      }
+
       // Listen for click events
       $(el).on("click.calciteActionInputBinding", function() {
         // Toggle click state
@@ -49,6 +60,7 @@
 
         const currentValue = binding.getValue(el);
 
+        console.log("[action] click:", el.id, currentValue);
         // Send to Shiny with priority event
         Shiny.setInputValue(el.id, currentValue, {priority: "event"});
 
@@ -75,7 +87,7 @@
 
     getState: function(el) {
       return this.getValue(el);
-    }
+    },
   });
 
   Shiny.inputBindings.register(binding, "calcite.calciteAction");

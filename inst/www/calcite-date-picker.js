@@ -51,7 +51,7 @@
         headingLevel: el.headingLevel,
         monthStyle: el.monthStyle,
         numberingSystem: el.numberingSystem,
-        proximitySelectionDisabled: el.proximitySelectionDisabled
+        proximitySelectionDisabled: el.proximitySelectionDisabled,
       };
     },
 
@@ -63,20 +63,31 @@
     },
 
     subscribe: function(el, callback) {
+      const initializeValue = function() {
+        const initialValue = binding.getValue(el);
+        Shiny.setInputValue(el.id, initialValue);
+      };
+
+      if (el.componentOnReady) {
+        el.componentOnReady().then(initializeValue);
+      } else {
+        setTimeout(initializeValue, 100);
+      }
+
       // Listen for single date change
       $(el).on("calciteDatePickerChange.calciteDatePickerInputBinding", function(event) {
-        const currentValue = binding.getValue(el);
-        Shiny.setInputValue(`${el.id}_change`, currentValue, {priority: "event"});
+          const currentValue = binding.getValue(el);
+          Shiny.setInputValue(`${el.id}_change`, currentValue, {priority: "event"});
 
-        callback(true);
+          callback(true);
       });
 
       // Listen for range change
       $(el).on("calciteDatePickerRangeChange.calciteDatePickerInputBinding", function(event) {
-        const currentValue = binding.getValue(el);
-        Shiny.setInputValue(`${el.id}_range_change`, currentValue, {priority: "event"});
+          const currentValue = binding.getValue(el);
+          Shiny.setInputValue(`${el.id}_range_change`, currentValue, {priority: "event"});
 
-        callback(true);
+          callback(true);
       });
 
       // Listen for update events (from server)
@@ -98,7 +109,7 @@
 
     getState: function(el) {
       return this.getValue(el);
-    }
+    },
   });
 
   Shiny.inputBindings.register(binding, "calcite.calciteDatePicker");

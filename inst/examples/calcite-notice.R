@@ -32,8 +32,8 @@ ui <- calcite_shell(
       closable = TRUE,
       kind = "success",
       icon = TRUE,
-      div(slot = "title", "Success!"),
-      div(slot = "message", "Your changes have been saved successfully")
+      title = "Success!",
+      message = "Your changes have been saved successfully"
     ),
 
     # Warning notice
@@ -43,8 +43,8 @@ ui <- calcite_shell(
       closable = TRUE,
       kind = "warning",
       icon = "exclamation-mark-triangle",
-      div(slot = "title", "Warning"),
-      div(slot = "message", "This action cannot be undone")
+      title = "Warning",
+      message = "This action cannot be undone"
     ),
 
     # Info notice with link
@@ -54,12 +54,9 @@ ui <- calcite_shell(
       closable = TRUE,
       kind = "info",
       icon = "layers-reference",
-      div(slot = "title", "Try this trick next time"),
-      div(
-        slot = "message",
-        "Level up your skills - Select and take action on multiple layers at once"
-      ),
-      calcite_link(slot = "link", title = "Read more", "Learn more")
+      title = "Try this trick next time",
+      message = "Level up your skills - Select and take action on multiple layers at once",
+      link = calcite_link(text = "Learn more", href = "#")
     ),
 
     # Danger notice
@@ -69,8 +66,8 @@ ui <- calcite_shell(
       closable = TRUE,
       kind = "danger",
       icon = TRUE,
-      div(slot = "title", "Error"),
-      div(slot = "message", "There are unresolved errors in the form")
+      title = "Error",
+      message = "There are unresolved errors in the form"
     ),
 
     tags$br(),

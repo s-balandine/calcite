@@ -23,7 +23,7 @@
         labelText: el.labelText,
         status: el.status,
         validationMessage: el.validationMessage,
-        required: el.required
+        required: el.required,
       };
     },
 
@@ -35,12 +35,23 @@
     },
 
     subscribe: function(el, callback) {
+      const initializeValue = function() {
+        const initialValue = binding.getValue(el);
+        Shiny.setInputValue(el.id, initialValue);
+      };
+
+      if (el.componentOnReady) {
+        el.componentOnReady().then(initializeValue);
+      } else {
+        setTimeout(initializeValue, 100);
+      }
+
       // Listen for selection change events
       $(el).on("calciteSegmentedControlChange.calciteSegmentedControlInputBinding", function() {
-        const currentValue = binding.getValue(el);
-        Shiny.setInputValue(`${el.id}_change`, currentValue, {priority: "event"});
+          const currentValue = binding.getValue(el);
+          Shiny.setInputValue(`${el.id}_change`, currentValue, {priority: "event"});
 
-        callback(true);
+          callback(true);
       });
 
       // Listen for update events (from server)
@@ -62,7 +73,7 @@
 
     getState: function(el) {
       return this.getValue(el);
-    }
+    },
   });
 
   Shiny.inputBindings.register(binding, "calcite.calciteSegmentedControl");
