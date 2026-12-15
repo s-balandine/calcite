@@ -3,7 +3,7 @@
   const binding = new Shiny.InputBinding();
 
   $.extend(binding, {
-    find: function(scope) {
+    find: function (scope) {
       return $(scope).find("calcite-action");
     },
 
@@ -12,9 +12,9 @@
     },
 
     getValue: function(el) {
-      // Initialize click state if needed
-      if (el._clickState === undefined) {
-        el._clickState = false;
+      // Initialize click counter if needed
+      if (el._clickCount === undefined) {
+        el._clickCount = 0;
       }
 
       return {
@@ -30,13 +30,15 @@
         scale: el.scale,
         text: el.text,
         textEnabled: el.textEnabled,
-        clicked: el._clickState
+        clicks: el._clickCount
       };
     },
 
     setValue: function(el, data) {
       Object.entries(data).forEach(([key, value]) => {
-        el[key] = value;
+        if (key !== 'clicks') {
+          el[key] = value;
+        }
       });
       $(el).trigger("calciteActionInputBinding:updated");
     },
@@ -44,13 +46,16 @@
     subscribe: function(el, callback) {
       // Listen for click events
       $(el).on("click.calciteActionInputBinding", function() {
-        // Toggle click state
-        el._clickState = !el._clickState;
+        // Increment click counter
+        el._clickCount = (el._clickCount || 0) + 1;
 
         const currentValue = binding.getValue(el);
 
         // Send to Shiny with priority event
-        Shiny.setInputValue(el.id, currentValue, {priority: "event"});
+        // This creates input$id as a list with all properties accessible as input$id$property
+        if(el._clickCount > 1) {
+          Shiny.setInputValue(el.id, currentValue, {priority: "event"});
+        }
 
         callback(true);
       });
@@ -59,6 +64,7 @@
       $(el).on("calciteActionInputBinding:updated", function() {
         const currentValue = binding.getValue(el);
 
+        // Update the input value without priority
         Shiny.setInputValue(el.id, currentValue);
 
         callback(false);

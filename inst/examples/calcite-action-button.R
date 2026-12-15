@@ -14,8 +14,8 @@ ui <- calcite_shell(
 )
 
 server <- function(input, output, session) {
-  observeEvent(input$test_action, {
-    shinyjs::logjs("hi")
+  observeEvent(input$test_action, ignoreInit = TRUE, {
+    update_calcite(id = "test_action", text = 'Hello')
   })
 
   output$output <- renderPrint({
