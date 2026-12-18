@@ -2166,60 +2166,6 @@ calcite_menu_item <- function(...) {
   class(res) <- c("calcite_component", class(res))
   res
 }
-#' Create a Meter component
-#'
-#' 
-#'
-#' 
-#'
-#' @details
-#' ## Properties
-
-#' The following properties are provided by this component: 
-
-#'  |Name            |Attribute        |Description                                                                                                                                                              |Values                           |Reflects to Attribute |
-#'  |:---------------|:----------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:--------------------------------|:---------------------|
-#'  |appearance      |appearance       |Specifies the appearance of the component.                                                                                                                               |Check API reference              |TRUE                  |
-#'  |disabled        |disabled         |When `true`, interaction is prevented and the component is displayed with lower opacity.                                                                                 |boolean                          |TRUE                  |
-#'  |fillType        |fill-type        |Specifies the component's display.  - `"single"` displays a single color. - `"range"` displays a range of colors based on provided `low`, `high`, `min` or `max` values. |MeterFillType                    |TRUE                  |
-#'  |form            |form             |Specifies the `id` of the component's associated form. When not set, the component is associated with its ancestor form element, if one exists.                          |string &#124; undefined          |TRUE                  |
-#'  |groupSeparator  |group-separator  |When `true`, number values are displayed with a group separator corresponding to the language and country format.                                                        |boolean                          |TRUE                  |
-#'  |high            |high             |Specifies a high value.  When `fillType` is `"range"`, displays a different color when above the specified threshold.                                                    |number &#124; undefined          |TRUE                  |
-#'  |label           |label            |Specifies an accessible label for the component.                                                                                                                         |string                           |FALSE                 |
-#'  |low             |low              |Specifies a low value.  When `fillType` is `"range"`, displays a different color when above the specified threshold.                                                     |number &#124; undefined          |TRUE                  |
-#'  |max             |max              |Specifies the component's highest allowed value.                                                                                                                         |number                           |TRUE                  |
-#'  |min             |min              |Specifies the component's lowest allowed value.                                                                                                                          |number                           |TRUE                  |
-#'  |name            |name             |Specifies the name of the component.  Required to pass the component's `value` on form submission.                                                                       |string &#124; undefined          |TRUE                  |
-#'  |numberingSystem |numbering-system |Specifies the Unicode numeral system used by the component for localization.                                                                                             |NumberingSystem &#124; undefined |FALSE                 |
-#'  |rangeLabels     |range-labels     |When `true`, displays the values of `high`, `low`, `min`, and `max`.                                                                                                     |boolean                          |TRUE                  |
-#'  |rangeLabelType  |range-label-type |When `rangeLabels` is `true`, specifies the format of displayed labels.                                                                                                  |MeterLabelType                   |TRUE                  |
-#'  |scale           |scale            |Specifies the size of the component.                                                                                                                                     |Scale                            |TRUE                  |
-#'  |unitLabel       |unit-label       |When `rangeLabelType` is `"units"` and either `valueLabel` or `rangeLabels` are `true`, displays beside the `value` and/or  `min` values.                                |string                           |FALSE                 |
-#'  |value           |value            |Specifies the component's value.                                                                                                                                         |number &#124; undefined          |FALSE                 |
-#'  |valueLabel      |value-label      |When `true`, displays the `value`.                                                                                                                                       |boolean                          |TRUE                  |
-#'  |valueLabelType  |value-label-type |When `valueLabel` is `true`, specifies the format of displayed label.                                                                                                    |MeterLabelType                   |TRUE                  |
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
-#' @export
-#' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
-#' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/meter/)
-#' @examples
-#' calcite_meter()
-calcite_meter <- function(...) {
-  attribs <- rlang::dots_list(...)
-  attribs <- clean_attribs(attribs)
-
-  res <- htmltools::tag(
-      "calcite-meter",
-      c(
-        attribs,
-        list(calcite_dependency(), calcite_bindings())
-      )
-    )
-
-  class(res) <- c("calcite_component", class(res))
-  res
-}
 #' Create a Navigation component
 #'
 #' 

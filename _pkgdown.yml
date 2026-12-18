@@ -47,6 +47,7 @@ reference:
     contents:
       - calcite_alert
       - calcite_notice
+      - calcite_meter
 
   - title: "Page Templates"
     desc: >
@@ -103,7 +104,6 @@ reference:
       - calcite_loader
       - calcite_menu
       - calcite_menu_item
-      - calcite_meter
       - calcite_modal
       - calcite_navigation
       - calcite_navigation_logo

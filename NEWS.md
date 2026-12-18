@@ -8,6 +8,7 @@
   - `calcite_tile()`
   - `calcite_tile_group()`
   - `calcite_slider()`
+  - `calcite_meter()`
   - `calcite_segmented_control_item()`
   - `calcite_notice()`
   - `calcite_panel()`
@@ -44,6 +45,7 @@ Use `open_example()` to run one yourself!
 - inst/examples/calcite-notice.R
 - inst/examples/calcite-panel.R
 - inst/examples/calcite-segmented-control.R
+- inst/examples/calcite-meter.R
 - inst/examples/calcite-slider.R
 - inst/examples/calcite-switch.R
 - inst/examples/calcite-tile-group.R

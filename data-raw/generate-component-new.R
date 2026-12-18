@@ -49,6 +49,7 @@ components <- filter(components, !(fn_name %in% c(
   'calcite_link',
   'calcite_list',
   'calcite_list_item',
+  'calcite_meter',
   'calcite_notice',
   'calcite_option',
   'calcite_panel',
