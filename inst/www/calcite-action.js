@@ -1,5 +1,5 @@
 // Custom Shiny input binding for calcite-action
-(function() {
+(function () {
   const binding = new Shiny.InputBinding();
 
   $.extend(binding, {
@@ -7,11 +7,11 @@
       return $(scope).find("calcite-action");
     },
 
-    getId: function(el) {
+    getId: function (el) {
       return el.id;
     },
 
-    getValue: function(el) {
+    getValue: function (el) {
       // Initialize click counter if needed
       if (el._clickCount === undefined) {
         el._clickCount = 0;
@@ -34,7 +34,7 @@
       };
     },
 
-    setValue: function(el, data) {
+    setValue: function (el, data) {
       Object.entries(data).forEach(([key, value]) => {
         if (key !== 'clicks') {
           el[key] = value;
@@ -45,7 +45,7 @@
 
     subscribe: function(el, callback) {
       // Listen for click events
-      $(el).on("click.calciteActionInputBinding", function() {
+      $(el).on("click.calciteActionInputBinding", function () {
         // Increment click counter
         el._clickCount = (el._clickCount || 0) + 1;
 
@@ -54,14 +54,14 @@
         // Send to Shiny with priority event
         // This creates input$id as a list with all properties accessible as input$id$property
         if(el._clickCount > 1) {
-          Shiny.setInputValue(el.id, currentValue, {priority: "event"});
+          Shiny.setInputValue(el.id, currentValue, { priority: "event" });
         }
 
         callback(true);
       });
 
       // Listen for update events (from server)
-      $(el).on("calciteActionInputBinding:updated", function() {
+      $(el).on("calciteActionInputBinding:updated", function () {
         const currentValue = binding.getValue(el);
 
         // Update the input value without priority
@@ -71,15 +71,15 @@
       });
     },
 
-    unsubscribe: function(el) {
+    unsubscribe: function (el) {
       $(el).off(".calciteActionInputBinding");
     },
 
-    receiveMessage: function(el, data) {
+    receiveMessage: function (el, data) {
       this.setValue(el, data);
     },
 
-    getState: function(el) {
+    getState: function (el) {
       return this.getValue(el);
     }
   });

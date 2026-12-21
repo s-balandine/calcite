@@ -1,19 +1,19 @@
 // Custom Shiny input binding for calcite-option
 // Note: calcite-option is typically used within calcite-select
 // and doesn't usually need independent binding, but we provide it for completeness
-(function() {
+(function () {
   const binding = new Shiny.InputBinding();
 
   $.extend(binding, {
-    find: function(scope) {
+    find: function (scope) {
       return $(scope).find("calcite-option");
     },
 
-    getId: function(el) {
+    getId: function (el) {
       return el.id;
     },
 
-    getValue: function(el) {
+    getValue: function (el) {
       return {
         label: el.label,
         value: el.value,
@@ -22,7 +22,7 @@
       };
     },
 
-    setValue: function(el, data) {
+    setValue: function (el, data) {
       Object.entries(data).forEach(([key, value]) => {
         el[key] = value;
       });
@@ -31,20 +31,20 @@
 
     subscribe: function(el, callback) {
       // Listen for property changes
-      $(el).on("calciteOptionInputBinding:updated", function() {
+      $(el).on("calciteOptionInputBinding:updated", function () {
         callback(false);
       });
     },
 
-    unsubscribe: function(el) {
+    unsubscribe: function (el) {
       $(el).off(".calciteOptionInputBinding");
     },
 
-    receiveMessage: function(el, data) {
+    receiveMessage: function (el, data) {
       this.setValue(el, data);
     },
 
-    getState: function(el) {
+    getState: function (el) {
       return this.getValue(el);
     }
   });

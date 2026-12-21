@@ -32,7 +32,7 @@
 
       let lastFileList = null;
 
-      const transferFiles = function() {
+      const transferFiles = function () {
         const files = el.files;
 
         // Prevent duplicate uploads by checking if files actually changed

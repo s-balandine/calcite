@@ -1,17 +1,17 @@
 // Custom Shiny input binding for calcite-date-picker
-(function() {
+(function () {
   const binding = new Shiny.InputBinding();
 
   $.extend(binding, {
-    find: function(scope) {
+    find: function (scope) {
       return $(scope).find("calcite-date-picker");
     },
 
-    getId: function(el) {
+    getId: function (el) {
       return el.id;
     },
 
-    initialize: function(el) {
+    initialize: function (el) {
       // Handle initial value from HTML attribute
       const valueAttr = el.getAttribute('value');
       if (valueAttr) {
@@ -26,7 +26,7 @@
       }
     },
 
-    getValue: function(el) {
+    getValue: function (el) {
       // Always return value as an array of strings
       let value = el.value;
       let valueArray = [];
@@ -55,7 +55,7 @@
       };
     },
 
-    setValue: function(el, data) {
+    setValue: function (el, data) {
       Object.entries(data).forEach(([key, value]) => {
         el[key] = value;
       });
@@ -66,7 +66,7 @@
       // Listen for single date change
       $(el).on("calciteDatePickerChange.calciteDatePickerInputBinding", function(event) {
         const currentValue = binding.getValue(el);
-        Shiny.setInputValue(`${el.id}_change`, currentValue, {priority: "event"});
+        Shiny.setInputValue(`${el.id}_change`, currentValue, { priority: "event" });
 
         callback(true);
       });
@@ -74,13 +74,13 @@
       // Listen for range change
       $(el).on("calciteDatePickerRangeChange.calciteDatePickerInputBinding", function(event) {
         const currentValue = binding.getValue(el);
-        Shiny.setInputValue(`${el.id}_range_change`, currentValue, {priority: "event"});
+        Shiny.setInputValue(`${el.id}_range_change`, currentValue, { priority: "event" });
 
         callback(true);
       });
 
       // Listen for update events (from server)
-      $(el).on("calciteDatePickerInputBinding:updated", function() {
+      $(el).on("calciteDatePickerInputBinding:updated", function () {
         const currentValue = binding.getValue(el);
         Shiny.setInputValue(el.id, currentValue);
 
@@ -88,15 +88,15 @@
       });
     },
 
-    unsubscribe: function(el) {
+    unsubscribe: function (el) {
       $(el).off(".calciteDatePickerInputBinding");
     },
 
-    receiveMessage: function(el, data) {
+    receiveMessage: function (el, data) {
       this.setValue(el, data);
     },
 
-    getState: function(el) {
+    getState: function (el) {
       return this.getValue(el);
     }
   });

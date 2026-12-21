@@ -1,11 +1,11 @@
 // Custom Shiny input binding for calcite-list
-(function() {
+(function () {
 
   const binding = new Shiny.InputBinding();
 
   $.extend(binding, {
 
-    find: function(scope) {
+    find: function (scope) {
       return $(scope).find("calcite-list");
     },
 
@@ -13,13 +13,13 @@
     // may not be available yet when Shiny calls `initialize()`.
     // Wait for the custom element to be defined and ready before sending
     // the initial value to Shiny.
-    initialize: function(el) {
+    initialize: function (el) {
       if (!el.id) {
         return;
       }
 
       let sent = false;
-      const sendInitialValue = function() {
+      const sendInitialValue = function () {
         if (sent) {
           return;
         }
@@ -43,7 +43,7 @@
           // the process of being upgraded. Poll until the selected items are
           // available.
           let attempts = 0;
-          const checkReady = function() {
+          const checkReady = function () {
             attempts++;
             if (Array.isArray(el.selectedItems) || attempts > 120) {
               sendInitialValue();
@@ -59,11 +59,11 @@
       setTimeout(sendInitialValue, 1000);
     },
 
-    getId: function(el) {
+    getId: function (el) {
       return el.id;
     },
 
-    getValue: function(el) {
+    getValue: function (el) {
       var selectedItems = Array.isArray(el.selectedItems) ? el.selectedItems : [];
 
       var values = [];
@@ -103,7 +103,7 @@
       };
     },
 
-    setValue: function(el, data) {
+    setValue: function (el, data) {
       Object.entries(data).forEach(function(entry) {
         var key = entry[0];
         var value = entry[1];
@@ -121,39 +121,39 @@
       $(el).off(".calciteListInputBinding");
 
       // Listen for selection changes
-      $(el).on("calciteListChange.calciteListInputBinding", function() {
+      $(el).on("calciteListChange.calciteListInputBinding", function () {
         const currentValue = binding.getValue(el);
         Shiny.setInputValue(el.id, currentValue);
-        Shiny.setInputValue(el.id + '_change', currentValue, {priority: "event"});
+        Shiny.setInputValue(el.id + '_change', currentValue, { priority: "event" });
 
         callback(true);
       });
 
       // Listen for drag start events
-      $(el).on("calciteListDragStart.calciteListInputBinding", function() {
+      $(el).on("calciteListDragStart.calciteListInputBinding", function () {
         const currentValue = binding.getValue(el);
-        Shiny.setInputValue(el.id + '_drag_start', currentValue, {priority: "event"});
+        Shiny.setInputValue(el.id + '_drag_start', currentValue, { priority: "event" });
 
         callback(true);
       });
 
       // Listen for update events (from server)
-      $(el).on("calciteListInputBinding:updated", function() {
+      $(el).on("calciteListInputBinding:updated", function () {
         const currentValue = binding.getValue(el);
         Shiny.setInputValue(el.id, currentValue);
         callback(false);
       });
     },
 
-    unsubscribe: function(el) {
+    unsubscribe: function (el) {
       $(el).off(".calciteListInputBinding");
     },
 
-    receiveMessage: function(el, data) {
+    receiveMessage: function (el, data) {
       this.setValue(el, data);
     },
 
-    getState: function(el) {
+    getState: function (el) {
       return this.getValue(el);
     }
   });

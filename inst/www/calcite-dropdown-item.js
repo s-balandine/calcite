@@ -1,17 +1,17 @@
 // Custom Shiny input binding for calcite-dropdown-item
-(function() {
+(function () {
   const binding = new Shiny.InputBinding();
 
   $.extend(binding, {
-    find: function(scope) {
+    find: function (scope) {
       return $(scope).find("calcite-dropdown-item");
     },
 
-    getId: function(el) {
+    getId: function (el) {
       return el.id;
     },
 
-    getValue: function(el) {
+    getValue: function (el) {
       return {
         id: el.id,
         disabled: el.disabled,
@@ -26,7 +26,7 @@
       };
     },
 
-    setValue: function(el, data) {
+    setValue: function (el, data) {
       Object.entries(data).forEach(([key, value]) => {
         el[key] = value;
       });
@@ -35,15 +35,15 @@
 
     subscribe: function(el, callback) {
 
-      $(el).on("calciteDropdownItemSelect.calciteDropDownItemInputBinding", function() {
+      $(el).on("calciteDropdownItemSelect.calciteDropDownItemInputBinding", function () {
         const currentValue = binding.getValue(el);
-        Shiny.setInputValue(`${el.id}_select`, currentValue, {priority: "event"});
+        Shiny.setInputValue(`${el.id}_select`, currentValue, { priority: "event" });
 
         callback(true);
       });
 
       // Listen for update events (from server)
-      $(el).on("calciteDropDownItemInputBinding:updated", function() {
+      $(el).on("calciteDropDownItemInputBinding:updated", function () {
         const currentValue = binding.getValue(el);
         Shiny.setInputValue(el.id, currentValue);
 
@@ -51,15 +51,15 @@
       });
     },
 
-    unsubscribe: function(el) {
+    unsubscribe: function (el) {
       $(el).off(".calciteDropDownItemInputBinding");
     },
 
-    receiveMessage: function(el, data) {
+    receiveMessage: function (el, data) {
       this.setValue(el, data);
     },
 
-    getState: function(el) {
+    getState: function (el) {
       return this.getValue(el);
     }
   });

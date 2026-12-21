@@ -1,17 +1,17 @@
 // Custom Shiny input binding for calcite-slider
-(function() {
+(function () {
   const binding = new Shiny.InputBinding();
 
   $.extend(binding, {
-    find: function(scope) {
+    find: function (scope) {
       return $(scope).find("calcite-slider");
     },
 
-    getId: function(el) {
+    getId: function (el) {
       return el.id;
     },
 
-    initialize: function(el) {
+    initialize: function (el) {
       // Set histogram from data attribute if present
       const histogramData = $(el).attr("data-histogram");
       if (histogramData) {
@@ -25,7 +25,7 @@
       }
     },
 
-    getValue: function(el) {
+    getValue: function (el) {
       // Convert histogram from array of pairs to x/y arrays
       let histogram = null;
       if (el.histogram && Array.isArray(el.histogram)) {
@@ -53,7 +53,7 @@
       };
     },
 
-    setValue: function(el, data) {
+    setValue: function (el, data) {
       Object.entries(data).forEach(([key, value]) => {
         el[key] = value;
       });
@@ -62,15 +62,15 @@
 
     subscribe: function(el, callback) {
       // Listen for slider change events (when handle is released)
-      $(el).on("calciteSliderChange.calciteSliderInputBinding", function() {
+      $(el).on("calciteSliderChange.calciteSliderInputBinding", function () {
         const currentValue = binding.getValue(el);
-        Shiny.setInputValue(`${el.id}_change`, currentValue, {priority: "event"});
+        Shiny.setInputValue(`${el.id}_change`, currentValue, { priority: "event" });
 
         callback(true);
       });
 
       // Listen for slider input events (during drag)
-      $(el).on("calciteSliderInput.calciteSliderInputBinding", function() {
+      $(el).on("calciteSliderInput.calciteSliderInputBinding", function () {
         const currentValue = binding.getValue(el);
         Shiny.setInputValue(el.id, currentValue);
 
@@ -78,7 +78,7 @@
       });
 
       // Listen for update events (from server)
-      $(el).on("calciteSliderInputBinding:updated", function() {
+      $(el).on("calciteSliderInputBinding:updated", function () {
         const currentValue = binding.getValue(el);
         Shiny.setInputValue(el.id, currentValue);
 
@@ -86,15 +86,15 @@
       });
     },
 
-    unsubscribe: function(el) {
+    unsubscribe: function (el) {
       $(el).off(".calciteSliderInputBinding");
     },
 
-    receiveMessage: function(el, data) {
+    receiveMessage: function (el, data) {
       this.setValue(el, data);
     },
 
-    getState: function(el) {
+    getState: function (el) {
       return this.getValue(el);
     }
   });

@@ -1,17 +1,17 @@
 // Custom Shiny input binding for calcite-tile-group
-(function() {
+(function () {
   const binding = new Shiny.InputBinding();
 
   $.extend(binding, {
-    find: function(scope) {
+    find: function (scope) {
       return $(scope).find("calcite-tile-group");
     },
 
-    getId: function(el) {
+    getId: function (el) {
       return el.id;
     },
 
-    getValue: function(el) {
+    getValue: function (el) {
       // Get selected items as an array of IDs
       const selectedItems = el.selectedItems || [];
       const selectedIds = Array.from(selectedItems).map(item => item.id).filter(id => id);
@@ -28,7 +28,7 @@
       };
     },
 
-    setValue: function(el, data) {
+    setValue: function (el, data) {
       Object.entries(data).forEach(([key, value]) => {
         el[key] = value;
       });
@@ -39,13 +39,13 @@
       // Listen for tile group select events
       $(el).on("calciteTileGroupSelect.calciteTileGroupInputBinding", function(event) {
         const currentValue = binding.getValue(el);
-        Shiny.setInputValue(`${el.id}_select`, currentValue, {priority: "event"});
+        Shiny.setInputValue(`${el.id}_select`, currentValue, { priority: "event" });
 
         callback(true);
       });
 
       // Listen for update events (from server)
-      $(el).on("calciteTileGroupInputBinding:updated", function() {
+      $(el).on("calciteTileGroupInputBinding:updated", function () {
         const currentValue = binding.getValue(el);
         Shiny.setInputValue(el.id, currentValue);
 
@@ -53,15 +53,15 @@
       });
     },
 
-    unsubscribe: function(el) {
+    unsubscribe: function (el) {
       $(el).off(".calciteTileGroupInputBinding");
     },
 
-    receiveMessage: function(el, data) {
+    receiveMessage: function (el, data) {
       this.setValue(el, data);
     },
 
-    getState: function(el) {
+    getState: function (el) {
       return this.getValue(el);
     }
   });
