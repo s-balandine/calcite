@@ -76,6 +76,22 @@ actionbar_app <- page_actionbar(
       calcite_label(
         "Effect intensity",
         calcite_slider()
+      ),
+
+      calcite_label(
+        "Storage used",
+        calcite_meter(
+          id = "storage_meter",
+          label = "Storage used",
+          value = 60,
+          min = 0,
+          max = 100,
+          low = 25,
+          high = 75,
+          value_label = TRUE,
+          value_label_type = "units",
+          unit_label = "GB"
+        )
       )
     ),
 

@@ -186,12 +186,6 @@ createCalciteInputBinding("calciteFab", "calcite-fab", ["appearance", "disabled"
 // Component: calcite-filter
 createCalciteInputBinding("calciteFilter", "calcite-filter", ["disabled", "filterProps", "filteredItems", "items", "messageOverrides", "placeholder", "scale", "value"], ["calciteFilterChange"])
 
-// Component: calcite-flow-item
-createCalciteInputBinding("calciteFlowItem", "calcite-flow-item", ["beforeBack", "beforeClose", "closable", "closed", "collapsed", "collapsible", "description", "disabled", "heading", "headingLevel", "loading", "menuOpen", "messageOverrides", "overlayPositioning", "scale"], ["calciteFlowItemBack", "calciteFlowItemClose", "calciteFlowItemScroll", "calciteFlowItemToggle"])
-
-// Component: calcite-flow
-createCalciteInputBinding("calciteFlow", "calcite-flow", [], [])
-
 // Component: calcite-functional
 createCalciteInputBinding("calciteFunctional", "calcite-functional", [], [])
 
