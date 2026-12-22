@@ -2,6 +2,24 @@
 (function () {
   const binding = new Shiny.InputBinding();
 
+  const properties = [
+      "appearance",
+      "closable",
+      "icon",
+      "iconFlipRtl",
+      "kind",
+      "messageOverrides",
+      "open",
+      "scale",
+      "width"
+    ];
+  const events = [
+      "calciteNoticeBeforeClose",
+      "calciteNoticeBeforeOpen",
+      "calciteNoticeClose",
+      "calciteNoticeOpen"
+    ];
+
   $.extend(binding, {
     find: function (scope) {
       return $(scope).find("calcite-notice");
@@ -12,46 +30,40 @@
     },
 
     getValue: function (el) {
-      return {
-        open: el.open,
-        closable: el.closable,
-        icon: el.icon,
-        iconFlipRtl: el.iconFlipRtl,
-        kind: el.kind,
-        scale: el.scale,
-        width: el.width
-      };
+      const values = {};
+      properties.forEach((prop) => {
+        values[prop] = el[prop] ?? el.getAttribute(prop);
+      });
+      return values;
     },
 
     setValue: function (el, data) {
       Object.entries(data).forEach(([key, value]) => {
-        el[key] = value;
+        if (properties.includes(key)) {
+          el[key] = value;
+        }
       });
       $(el).trigger("calciteNoticeInputBinding:updated");
     },
 
-    subscribe: function(el, callback) {
-      // Listen for notice open event (after animation complete)
-      $(el).on("calciteNoticeOpen.calciteNoticeInputBinding", function () {
-        const currentValue = binding.getValue(el);
-        Shiny.setInputValue(`${el.id}_open`, currentValue, { priority: "event" });
-
-        callback(true);
+    subscribe: function (el, callback) {
+      events.forEach((event) => {
+        $(el).on(`${event}.calciteNoticeInputBinding`, function () {
+          const currentValue = binding.getValue(el);
+          Shiny.setInputValue(el.id, currentValue);
+          for (const [key, value] of Object.entries(currentValue)) {
+            Shiny.setInputValue(`${el.id}_${key}`, { values: value });
+          }
+          callback(true);
+        });
       });
 
-      // Listen for notice close event (after animation complete)
-      $(el).on("calciteNoticeClose.calciteNoticeInputBinding", function () {
-        const currentValue = binding.getValue(el);
-        Shiny.setInputValue(`${el.id}_close`, currentValue, { priority: "event" });
-
-        callback(true);
-      });
-
-      // Listen for update events (from server)
       $(el).on("calciteNoticeInputBinding:updated", function () {
         const currentValue = binding.getValue(el);
         Shiny.setInputValue(el.id, currentValue);
-
+        for (const [key, value] of Object.entries(currentValue)) {
+          Shiny.setInputValue(`${el.id}_${key}`, { values: value });
+        }
         callback(false);
       });
     },
@@ -71,3 +83,4 @@
 
   Shiny.inputBindings.register(binding, "calcite.calciteNotice");
 })();
+

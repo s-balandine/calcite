@@ -32,8 +32,8 @@ ui <- calcite_shell(
       closable = TRUE,
       kind = "success",
       icon = TRUE,
-      div(slot = "title", "Success!"),
-      div(slot = "message", "Your changes have been saved successfully")
+      title = "Success!",
+      message = "Your changes have been saved successfully"
     ),
 
     # Warning notice
@@ -81,23 +81,23 @@ ui <- calcite_shell(
 
 server <- function(input, output, session) {
   # Show success notice
-  observeEvent(input$show_success$clicked, {
-    update_calcite("success_notice", open = input$show_success$clicked)
+  observeEvent(input$show_success_click, {
+    update_calcite("success_notice", open = TRUE)
   })
 
   # Show warning notice
-  observeEvent(input$show_warning$clicked, {
-    update_calcite("warning_notice", open = input$show_warning$clicked)
+  observeEvent(input$show_warning_click, {
+    update_calcite("warning_notice", open = TRUE)
   })
 
   # Show info notice
-  observeEvent(input$show_info$clicked, {
-    update_calcite("info_notice", open = input$show_info$clicked)
+  observeEvent(input$show_info_click, {
+    update_calcite("info_notice", open = TRUE)
   })
 
   # Show danger notice
-  observeEvent(input$show_danger$clicked, {
-    update_calcite("danger_notice", open = input$show_danger$clicked)
+  observeEvent(input$show_danger_click, {
+    update_calcite("danger_notice", open = TRUE)
   })
 
   # Track notice states

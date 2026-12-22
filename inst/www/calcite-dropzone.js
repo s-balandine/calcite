@@ -86,7 +86,7 @@
     const progressArea = el.querySelector(".calcite-dz-progress-area");
     const progressBar = el.querySelector("calcite-progress");
     const cancelBtn = el.querySelector('calcite-button[data-role="cancel"]');
-    const noticeEl = document.getElementById(el.id + "-notice");
+    const messageEl = document.getElementById(el.id + "-message");
 
     // Shiny input names for a module: NS(id)("dropzone_chunk") produces
     // "<namespace>-dropzone_chunk", i.e. el.id + "_chunk" (underscore, NOT
@@ -105,7 +105,7 @@
       progressArea: progressArea,
       progressBar: progressBar,
       cancelBtn: cancelBtn,
-      noticeEl: noticeEl,
+      messageEl: messageEl,
       ackEventName: ackEventName,
       chunkInputId: chunkInputId,
       cancelInputId: cancelInputId,
@@ -117,18 +117,17 @@
       retryCount: 0,
       watchdogTimer: null,
 
-      showNotice: function (kind, title, message) {
-        if (!this.noticeEl) return;
-        this.noticeEl.setAttribute("kind", kind);
-        const titleSlot = this.noticeEl.querySelector('[slot="title"]');
-        const messageSlot = this.noticeEl.querySelector('[slot="message"]');
-        if (titleSlot) titleSlot.textContent = title;
-        if (messageSlot) messageSlot.textContent = message;
-        this.noticeEl.setAttribute("open", "");
+      showMessage: function (status, icon, text) {
+        if (!this.messageEl) return;
+        this.messageEl.setAttribute("status", status);
+        this.messageEl.setAttribute("icon", icon);
+        this.messageEl.textContent = text;
+        this.messageEl.style.display = "block";
       },
 
-      hideNotice: function () {
-        if (this.noticeEl) this.noticeEl.removeAttribute("open");
+      hideMessage: function () {
+        if (!this.messageEl) return;
+        this.messageEl.style.display = "none";
       },
 
       resetToIdle: function (icon, title, subtitle) {
@@ -152,7 +151,7 @@
         this.isCancelled = false;
         this.retryCount = 0;
 
-        this.hideNotice();
+        this.hideMessage();
         this.el.classList.add("dz-uploading");
         if (this.iconEl) this.iconEl.setAttribute("icon", iconForFile(file));
         if (this.progressArea) this.progressArea.style.display = "block";
@@ -160,6 +159,7 @@
 
         if (this.progressBar) {
           this.progressBar.setAttribute("type", "determinate");
+          this.progressBar.value = 0;
           this.progressBar.setAttribute("value", "0");
           this.progressBar.setAttribute("text", "0 %");
         }
@@ -200,6 +200,17 @@
             WATCHDOG_TIMEOUT,
           );
 
+          if (window.console && window.console.debug) {
+            console.debug(
+              "[calcite-dropzone] sending chunk",
+              self.chunkIndex + "/" + self.totalChunks,
+              "to",
+              self.chunkInputId,
+              "isLast:",
+              isLast,
+            );
+          }
+
           Shiny.setInputValue(
             self.chunkInputId,
             {
@@ -238,10 +249,10 @@
             "Échec du transfert",
             "Cliquez ou glissez un fichier pour réessayer",
           );
-          this.showNotice(
-            "danger",
-            "Erreur réseau",
-            "Impossible de joindre le serveur après 3 tentatives.",
+          this.showMessage(
+            "invalid",
+            "exclamation-mark-triangle",
+            "Erreur réseau : impossible de joindre le serveur après 3 tentatives.",
           );
         }
       },
@@ -254,10 +265,10 @@
           "Transfert annulé",
           "Cliquez ou glissez un fichier pour recommencer",
         );
-        this.showNotice(
-          "warning",
-          "Transfert interrompu",
-          "Le fichier partiel a été supprimé du serveur.",
+        this.showMessage(
+          "invalid",
+          "x-circle",
+          "Transfert interrompu : le fichier partiel a été supprimé du serveur.",
         );
 
         Shiny.setInputValue(
@@ -268,6 +279,17 @@
       },
 
       handleAck: function (msg) {
+        if (window.console && window.console.debug) {
+          console.debug(
+            "[calcite-dropzone] ack received for",
+            this.el.id,
+            msg,
+            "currentFile:",
+            this.currentFile ? this.currentFile.name : null,
+            "cancelled:",
+            this.isCancelled,
+          );
+        }
         if (this.isCancelled || !this.currentFile) return;
         clearTimeout(this.watchdogTimer);
 
@@ -289,7 +311,9 @@
           Math.round((this.chunkIndex / this.totalChunks) * 100),
         );
         if (this.progressBar) {
-          this.progressBar.setAttribute("value", String(percent / 100));
+          // calcite-progress displays `value` on a 0..100 scale (100 = 100%).
+          this.progressBar.value = percent;
+          this.progressBar.setAttribute("value", String(percent));
           this.progressBar.setAttribute(
             "text",
             percent +
@@ -319,8 +343,16 @@
               "Glissez un nouveau fichier pour remplacer";
           }
           if (this.progressBar) {
+            this.progressBar.value = 100;
+            this.progressBar.setAttribute("value", "100");
             this.progressBar.setAttribute("text", "100 % - Transfert complet");
           }
+
+          this.showMessage(
+            "valid",
+            "check-circle",
+            "Fichier importé : " + finishedName,
+          );
 
           Shiny.setInputValue(
             this.chunkInputId.replace(/_chunk$/, "_done"),
@@ -430,16 +462,20 @@
   }
 
   // Shiny and jQuery may not be loaded yet when this script executes.
-  $(function () {
-    registerResetHandler();
-    initAllDropzones();
+  // Guard against jQuery being unavailable so a ReferenceError here does not
+  // prevent the reset handler and re-init hooks from being registered.
+  if (window.jQuery && window.Shiny) {
+    $(function () {
+      registerResetHandler();
+      initAllDropzones();
 
-    $(document).on("shiny:connected", initAllDropzones);
-    $(document).on("shiny:value", function () {
-      // Deferred: let Shiny insert the new DOM before we look for dropzones
-      setTimeout(initAllDropzones, 0);
+      $(document).on("shiny:connected", initAllDropzones);
+      $(document).on("shiny:value", function () {
+        // Deferred: let Shiny insert the new DOM before we look for dropzones
+        setTimeout(initAllDropzones, 0);
+      });
     });
-  });
+  }
 
   // Expose for manual use and for the HTML script tag emitted by the UI
   window.initCalciteDropzone = initDropzone;

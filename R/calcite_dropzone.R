@@ -71,6 +71,12 @@ calcite_dropzone_ui <- function(
   subtitle = "Fichiers volumineux découpés automatiquement",
   accept = NULL
 ) {
+  # Validate arguments
+  checkmate::assertString(id)
+  checkmate::assertString(label, null.ok = TRUE)
+  checkmate::assertString(subtitle, null.ok = TRUE)
+  checkmate::assertCharacter(accept, null.ok = TRUE)
+
   ns <- shiny::NS(id)
 
   dropzone_binding <- htmltools::htmlDependency(
@@ -122,20 +128,24 @@ calcite_dropzone_ui <- function(
     )
   )
 
-  notice <- htmltools::tag(
-    "calcite-notice",
+  # Validation message following the calcite input pattern: a
+  # <calcite-input-message> driven by a `status` ("idle"/"valid"/"invalid")
+  # and an `icon`, hidden until the JS reports a state.
+  validation <- htmltools::tag(
+    "calcite-input-message",
     list(
-      id = paste0(ns("dropzone"), "-notice"),
+      id = paste0(ns("dropzone"), "-message"),
+      status = "idle",
       icon = "information",
-      closable = "",
-      htmltools::div(slot = "title"),
-      htmltools::div(slot = "message")
+      scale = "s",
+      style = "display: none;",
+      ""
     )
   )
 
   res <- htmltools::tagList(
     zone,
-    notice,
+    validation,
     dropzone_binding,
     calcite_dependency()
   )
@@ -147,6 +157,9 @@ calcite_dropzone_ui <- function(
 #' @export
 #' @rdname calcite_dropzone_ui
 calcite_dropzone_server <- function(id) {
+  # Validate arguments
+  checkmate::assertString(id)
+
   shiny::moduleServer(id, function(input, output, session) {
     completed_file <- shiny::reactiveVal(NULL)
     current_temp_path <- shiny::reactiveVal(NULL)

@@ -52,9 +52,9 @@ ui <- calcite_shell(
 )
 
 server <- function(input, output, session) {
-  # output$list_output <- renderPrint({
-  #   input$transportation_list
-  # })
+  output$list_output <- renderPrint({
+    input$transportation_list
+  })
 
   output$watercraft_output <- renderPrint({
     input$watercraft_item

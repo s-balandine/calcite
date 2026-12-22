@@ -2,6 +2,29 @@
 (function () {
   const binding = new Shiny.InputBinding();
 
+  const properties = [
+      "bordered",
+      "caption",
+      "currentPage",
+      "groupSeparator",
+      "interactionMode",
+      "layout",
+      "messageOverrides",
+      "numbered",
+      "numberingSystem",
+      "pageSize",
+      "scale",
+      "selectedItems",
+      "selectionDisplay",
+      "selectionMode",
+      "stickyHeader",
+      "striped"
+    ];
+  const events = [
+      "calciteTablePageChange",
+      "calciteTableSelect"
+    ];
+
   $.extend(binding, {
     find: function (scope) {
       return $(scope).find("calcite-table");
@@ -12,42 +35,40 @@
     },
 
     getValue: function (el) {
-      return {
-        bordered: el.bordered,
-        caption: el.caption,
-        groupSeparator: el.groupSeparator,
-        interactionMode: el.interactionMode,
-        layout: el.layout,
-        numbered: el.numbered,
-        numberingSystem: el.numberingSystem,
-        pageSize: el.pageSize,
-        scale: el.scale,
-        selectedItems: el.selectedItems,
-        selectionDisplay: el.selectionDisplay,
-        selectionMode: el.selectionMode,
-        striped: el.striped
-      };
+      const values = {};
+      properties.forEach((prop) => {
+        values[prop] = el[prop] ?? el.getAttribute(prop);
+      });
+      return values;
     },
 
     setValue: function (el, data) {
       Object.entries(data).forEach(([key, value]) => {
-        el[key] = value;
+        if (properties.includes(key)) {
+          el[key] = value;
+        }
       });
       $(el).trigger("calciteTableInputBinding:updated");
     },
 
-    subscribe: function(el, callback) {
-      // Listen for page change events
-      $(el).on("calciteTablePageChange.calciteTableInputBinding", function(event) {
-        const currentValue = binding.getValue(el);
-        Shiny.setInputValue(el.id, currentValue, { priority: "event" });
-        callback(true);
+    subscribe: function (el, callback) {
+      events.forEach((event) => {
+        $(el).on(`${event}.calciteTableInputBinding`, function () {
+          const currentValue = binding.getValue(el);
+          Shiny.setInputValue(el.id, currentValue);
+          for (const [key, value] of Object.entries(currentValue)) {
+            Shiny.setInputValue(`${el.id}_${key}`, { values: value });
+          }
+          callback(true);
+        });
       });
 
-      // Listen for update events (from server)
       $(el).on("calciteTableInputBinding:updated", function () {
         const currentValue = binding.getValue(el);
         Shiny.setInputValue(el.id, currentValue);
+        for (const [key, value] of Object.entries(currentValue)) {
+          Shiny.setInputValue(`${el.id}_${key}`, { values: value });
+        }
         callback(false);
       });
     },
@@ -67,3 +88,4 @@
 
   Shiny.inputBindings.register(binding, "calcite.calciteTable");
 })();
+

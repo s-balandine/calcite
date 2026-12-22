@@ -1,200 +1,134 @@
-#' Create a Calcite Notice Component
+#' Create a Notice component
 #'
-#' Creates a notice component for displaying informative, contextually relevant
-#' messages. Best for persistent information that can be open at page load or
-#' displayed as a result of user action.
+#' 
 #'
-#' @param ... Child content for slots (title, message, link, actions-end)
+#' Notices are intended to be used to present users with important-but-not-crucial contextual tips or copy. Because notices are displayed inline, a common use case is displaying them on page-load to present users with short hints or contextual copy. They are optionally closable - useful for keeping track of whether or not a user has closed the notice. You can also choose not to display a notice on page load and set the "active" attribute as needed to contextually provide inline messaging to users.
+#'
+#' @param ... named attributes passed to `htmltools::tag()`
 #' @param id Component ID (required for Shiny reactivity)
-#' @param open Whether the notice is visible (default: FALSE)
-#' @param closable Whether to show a close button (default: FALSE)
-#' @param icon Show default icon (TRUE) or specific icon name (string)
-#' @param icon_flip_rtl Flip icon in RTL languages (default: FALSE)
-#' @param kind Type of notice: "brand", "danger", "info", "success", or "warning"
-#' @param scale Size of the component: "s" (small), "m" (medium), or "l" (large)
-#' @param width Width behavior: "auto" or "full" (note: "half" is deprecated)
+#' @param appearance Specifies the appearance of the component.
+#' @param closable When `true`, displays a close button in the component.
+#' @param icon When `true`, shows a default recommended icon. Alternatively, pass a Calcite UI Icon name to display a specific icon.
+#' @param icon_flip_rtl When `true`, the icon will be flipped when the element direction is right-to-left (`"rtl"`).
+#' @param kind Specifies the kind of the component, which will apply to the top border and icon.
+#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
+#' @param open When `true`, the component is visible.
+#' @param scale Specifies the size of the component.
+#' @param width Specifies the width of the component. [Deprecated] The `"half"` value is deprecated in v3.0.0, removal target v6.0.0 - use `"full"` instead.
+#' @param title A slot for adding a title.
+#' @param message A slot for adding a message.
+#' @param link A slot for adding a `calcite-action` to take, such as: "undo", "try again", "link to page", etc.
+#' @param actions_end A slot for adding `calcite-action`s to the end of the component. It is recommended to use two or less `calcite-action`s.
 #'
 #' @details
-#' ## Shiny Integration
-#'
-#' The notice emits events when opened or closed, making it easy to track state
-#' and respond to user dismissals.
-#'
-#' **Available properties in `input$id`:**
-#' - `$open` - Whether the notice is currently visible
-#' - `$closable` - Whether the notice can be closed
-#' - `$kind` - The type of notice
-#' - Other component properties
-#'
-#' **Basic usage:**
-#' ```r
-#' calcite_notice(
-#'   id = "my_notice",
-#'   open = TRUE,
-#'   closable = TRUE,
-#'   kind = "success",
-#'   icon = TRUE,
-#'   div(slot = "title", "Success!"),
-#'   div(slot = "message", "Your changes have been saved.")
-#' )
-#'
-#' # In server - detect when user closes the notice
-#' observeEvent(input$my_notice$open, {
-#'   if (!input$my_notice$open) {
-#'     message("User dismissed the notice")
-#'   }
-#' })
-#' ```
-#'
-#' **Show/hide from server:**
-#' ```r
-#' # Show a notice
-#' update_calcite("my_notice", open = TRUE)
-#'
-#' # Hide a notice
-#' update_calcite("my_notice", open = FALSE)
-#' ```
-#'
+#' ## Properties
+
+#' The following properties are provided by this component: 
+
+#'  |Name             |Attribute     |Description                                                                                                                |Values                                   |Reflects to Attribute |
+#'  |:----------------|:-------------|:--------------------------------------------------------------------------------------------------------------------------|:----------------------------------------|:---------------------|
+#'  |appearance       |appearance    |Specifies the appearance of the component.                                                                                 |Check API reference                      |TRUE                  |
+#'  |closable         |closable      |When `true`, displays a close button in the component.                                                                     |boolean                                  |TRUE                  |
+#'  |icon             |icon          |When `true`, shows a default recommended icon. Alternatively, pass a Calcite UI Icon name to display a specific icon.      |IconName &#124; boolean &#124; undefined |TRUE                  |
+#'  |iconFlipRtl      |icon-flip-rtl |When `true`, the icon will be flipped when the element direction is right-to-left (`"rtl"`).                               |boolean                                  |TRUE                  |
+#'  |kind             |kind          |Specifies the kind of the component, which will apply to the top border and icon.                                          |Check API reference                      |TRUE                  |
+#'  |messageOverrides |NA            |Replace localized message strings with your own strings.  _**Note**: Individual message keys may change between releases._ |Check API reference                      |FALSE                 |
+#'  |open             |open          |When `true`, the component is visible.                                                                                     |boolean                                  |TRUE                  |
+#'  |scale            |scale         |Specifies the size of the component.                                                                                       |Scale                                    |TRUE                  |
+#'  |width            |width         |Check API reference                                                                                                        |Check API reference                      |TRUE                  |
+
+#' ## Events
+
+#' The following events are observed by shiny:
+
+#'  |Event                    |Description                                                                                              |
+#'  |:------------------------|:--------------------------------------------------------------------------------------------------------|
+#'  |calciteNoticeBeforeClose |Fires when the component is requested to be closed and before the closing transition begins.             |
+#'  |calciteNoticeBeforeOpen  |Fires when the component is added to the DOM but not rendered, and before the opening transition begins. |
+#'  |calciteNoticeClose       |Fires when the component is closed and animation is complete.                                            |
+#'  |calciteNoticeOpen        |Fires when the component is open and animation is complete.                                              |
+
 #' ## Slots
-#'
-#' The notice supports several slots for organizing content:
-#' - **title**: The notice title
-#' - **message**: The notice message
-#' - **link**: A calcite-action for links like "Read more"
-#' - **actions-end**: Additional actions (recommended: 2 or fewer)
-#'
-#' ## Best Practices
-#'
-#' - Use for informative, contextually relevant information
-#' - Can be open at page load or shown based on user action
-#' - Can be persistent or closable
-#' - Use appropriate `kind` to convey message severity
+
+#' The following slots are provided by this component: 
+
+#'  |Slot        |Description                                                                                                              |
+#'  |:-----------|:------------------------------------------------------------------------------------------------------------------------|
+#'  |title       |A slot for adding a title.                                                                                               |
+#'  |message     |A slot for adding a message.                                                                                             |
+#'  |link        |A slot for adding a `calcite-action` to take, such as: "undo", "try again", "link to page", etc.                         |
+#'  |actions-end |A slot for adding `calcite-action`s to the end of the component. It is recommended to use two or less `calcite-action`s. |
 #'
 #' @export
-#' @return An object of class `calcite_component`
+#'
+#' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/notice/)
+#'
 #' @examples
-#' # Basic notice
 #' calcite_notice(
-#'   open = TRUE,
 #'   icon = TRUE,
-#'   closable = TRUE,
-#'   div(slot = "title", "New feature available"),
-#'   div(slot = "message", "Check out the reporting dashboard")
-#' )
-#'
-#' # Notice with specific icon and kind
-#' calcite_notice(
 #'   open = TRUE,
-#'   kind = "danger",
-#'   icon = "exclamation-mark-triangle",
-#'   div(slot = "title", "Error in form"),
-#'   div(slot = "message", "Please correct the highlighted fields")
+#'   scale = 'm',
+#'   title = 'title content',
+#'   message = 'message content',
+#'   link = 'link content',
+#'   actions_end = 'actions-end content'
 #' )
-#'
-#' # Notice with action link
-#' calcite_notice(
-#'   open = TRUE,
-#'   icon = "layers-reference",
-#'   div(slot = "title", "Try this trick"),
-#'   div(slot = "message", "Select multiple layers at once"),
-#'   calcite_link(slot = "link", title = "my action", "Read more")
-#' )
-#'
-#' # Shiny example with server control
-#' if (interactive()) {
-#'   library(shiny)
-#'
-#'   ui <- calcite_shell(
-#'     calcite_panel(
-#'       heading = "Notice Demo",
-#'
-#'       calcite_notice(
-#'         id = "my_notice",
-#'         open = FALSE,
-#'         closable = TRUE,
-#'         kind = "success",
-#'         icon = TRUE,
-#'         div(slot = "title", "Success!"),
-#'         div(slot = "message", "Your action completed successfully")
-#'       ),
-#'
-#'       calcite_button(
-#'         id = "show_notice",
-#'         "Show Notice"
-#'       ),
-#'
-#'       verbatimTextOutput("notice_status")
-#'     )
-#'   )
-#'
-#'   server <- function(input, output, session) {
-#'     # Show notice when button clicked
-#'     observeEvent(input$show_notice$clicked, {
-#'       update_calcite("my_notice", open = TRUE)
-#'     })
-#'
-#'     # Track notice state
-#'     output$notice_status <- renderPrint({
-#'       list(
-#'         is_open = input$my_notice$open,
-#'         kind = input$my_notice$kind
-#'       )
-#'     })
-#'   }
-#'
-#'   shinyApp(ui, server)
-#' }
 calcite_notice <- function(
   ...,
   id = NULL,
-  open = NULL,
+  appearance = NULL,
   closable = NULL,
   icon = NULL,
   icon_flip_rtl = NULL,
   kind = NULL,
-  scale = 's',
-  width = NULL
+  message_overrides = NULL,
+  open = NULL,
+  scale = NULL,
+  width = NULL,
+  title = NULL,
+  message = NULL,
+  link = NULL,
+  actions_end = NULL
 ) {
-  # Validate kind if provided
-  if (!is.null(kind)) {
-    kind <- rlang::arg_match(kind, c("brand", "danger", "info", "success", "warning"))
-  }
 
-  # Validate scale if provided
-  if (!is.null(scale)) {
-    scale <- rlang::arg_match(scale, c("s", "m", "l"))
-  }
-
-  # Validate width if provided
-  if (!is.null(width)) {
-    width <- rlang::arg_match(width, c("auto", "full"))
-  }
+  # Validate arguments
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertFlag(closable, null.ok = TRUE)
+checkmate::assertFlag(icon_flip_rtl, null.ok = TRUE)
+checkmate::assertFlag(open, null.ok = TRUE)
+checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
 
   # Build attributes list
-  # For boolean attributes, only include them if TRUE (omit if FALSE/NULL)
   attribs <- compact(list(
     id = id,
-    open = if (isTRUE(open)) TRUE else NULL,
-    closable = if (isTRUE(closable)) TRUE else NULL,
+    appearance = appearance,
+    closable = closable,
     icon = icon,
-    `icon-flip-rtl` = if (isTRUE(icon_flip_rtl)) TRUE else NULL,
+    `icon-flip-rtl` = icon_flip_rtl,
     kind = kind,
+    message_overrides = message_overrides,
+    open = open,
     scale = scale,
     width = width
   ))
 
-  # Combine with dots
+  # Get extra content from dots
   attribs_extra <- rlang::dots_list(...)
-  attribs <- c(
-    attribs,
-    attribs_extra[!names(attribs_extra) %in% names(attribs)]
-  )
-
+  attribs <- c(attribs, attribs_extra[!names(attribs_extra) %in% names(attribs)])
   attribs <- clean_attribs(attribs)
 
-  # Custom binding for notice
-  notice_binding <- htmltools::htmlDependency(
+  # Collect slot content
+  slot_content <- compact(list(
+    add_slot(title, "title"),
+    add_slot(message, "message"),
+    add_slot(link, "link"),
+    add_slot(actions_end, "actions-end")
+  ))
+
+  # Custom binding for the component
+  component_binding <- htmltools::htmlDependency(
     name = "calcite-notice-binding",
     version = calcite_version(),
     src = c(file = system.file("www", package = "calcite")),
@@ -202,9 +136,13 @@ calcite_notice <- function(
   )
 
   res <- htmltools::tag(
-    "calcite-notice",
-    c(attribs, list(calcite_dependency(), notice_binding))
-  )
+      "calcite-notice",
+      c(
+        attribs,
+        slot_content,
+        list(calcite_dependency(), component_binding)
+      )
+    )
 
   class(res) <- c("calcite_component", class(res))
   res
