@@ -4,6 +4,14 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param label Specifies an accessible label for the component.
+#' @param reversed When `true` and type is `"indeterminate"`, reverses the animation direction.
+#' @param text Text that displays under the component's indicator.
+#' @param type Specifies the component type. Use `"indeterminate"` if finding actual progress value is impossible.
+#' @param value When `type` is `"determinate"`, specifies the component's value with a range of 0 to 100.
+#'
 #' @details
 #' ## Properties
 
@@ -17,17 +25,12 @@
 #'  |type     |type      |Specifies the component type.  Use `"indeterminate"` if finding actual progress value is impossible. |"indeterminate" &#124; "determinate" |TRUE                  |
 #'  |value    |value     |When `type` is `"determinate"`, specifies the component's value with a range of 0 to 100.            |number                               |FALSE                 |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param label Specifies an accessible label for the component.
-#' @param reversed When `true` and type is `"indeterminate"`, reverses the animation direction.
-#' @param text Text that displays under the component's indicator.
-#' @param type Specifies the component type. Use `"indeterminate"` if finding actual progress value is impossible.
-#' @param value When `type` is `"determinate"`, specifies the component's value with a range of 0 to 100.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/progress/)
+#'
 #' @examples
 #' calcite_progress(
 #'   label = 'example'
@@ -43,12 +46,12 @@ calcite_progress <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertString(label, null.ok = TRUE)
-  checkmate::assertFlag(reversed, null.ok = TRUE)
-  checkmate::assertString(text, null.ok = TRUE)
-  checkmate::assertChoice(type, choices = c("indeterminate", "determinate"), null.ok = TRUE)
-  checkmate::assertNumber(value, null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertString(label, null.ok = TRUE)
+checkmate::assertFlag(reversed, null.ok = TRUE)
+checkmate::assertString(text, null.ok = TRUE)
+checkmate::assertChoice(type, choices = c("indeterminate", "determinate"), null.ok = TRUE)
+checkmate::assertNumber(value, null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

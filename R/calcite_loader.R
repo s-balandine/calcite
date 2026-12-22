@@ -4,6 +4,15 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param inline When `true`, the component displays smaller.
+#' @param label Specifies an accessible label for the component.
+#' @param scale Specifies the size of the component.
+#' @param text When not `inline`, displays text under the component's indicator.
+#' @param type Specifies the component type. Use `"indeterminate"` if finding actual progress value is impossible. Otherwise, use `"determinate"` to have the value indicate the progress or `"determinate-value"` to have the value label displayed along the progress.
+#' @param value The component's value. Valid only for `"determinate"` indicators. Percent complete of 100.
+#'
 #' @details
 #' ## Properties
 
@@ -18,18 +27,12 @@
 #'  |type   |type      |Specifies the component type.  Use `"indeterminate"` if finding actual progress value is impossible. Otherwise, use `"determinate"` to have the value indicate the progress or `"determinate-value"` to have the value label displayed along the progress. |"indeterminate" &#124; "determinate" &#124; "determinate-value" |TRUE                  |
 #'  |value  |value     |The component's value. Valid only for `"determinate"` indicators. Percent complete of 100.                                                                                                                                                                 |number                                                          |FALSE                 |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param inline When `true`, the component displays smaller.
-#' @param label Specifies an accessible label for the component.
-#' @param scale Specifies the size of the component.
-#' @param text When not `inline`, displays text under the component's indicator.
-#' @param type Specifies the component type. Use `"indeterminate"` if finding actual progress value is impossible. Otherwise, use `"determinate"` to have the value indicate the progress or `"determinate-value"` t...
-#' @param value The component's value. Valid only for `"determinate"` indicators. Percent complete of 100.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/loader/)
+#'
 #' @examples
 #' calcite_loader(
 #'   label = 'example',
@@ -47,13 +50,13 @@ calcite_loader <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertFlag(inline, null.ok = TRUE)
-  checkmate::assertString(label, null.ok = TRUE)
-  checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
-  checkmate::assertString(text, null.ok = TRUE)
-  checkmate::assertChoice(type, choices = c("indeterminate", "determinate", "determinate-value"), null.ok = TRUE)
-  checkmate::assertNumber(value, null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertFlag(inline, null.ok = TRUE)
+checkmate::assertString(label, null.ok = TRUE)
+checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertString(text, null.ok = TRUE)
+checkmate::assertChoice(type, choices = c("indeterminate", "determinate", "determinate-value"), null.ok = TRUE)
+checkmate::assertNumber(value, null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

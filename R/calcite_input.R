@@ -4,6 +4,50 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param accept When `type` is `"file"`, specifies a comma separated list of unique file type specifiers for limiting accepted file types. Read the native attribute's documentation on MDN for more info.
+#' @param alignment Specifies the text alignment of the component's `value`.
+#' @param autocomplete Specifies the type of content to autocomplete, for use in forms. Read the native attribute's documentation on MDN for more info.
+#' @param clearable When `true` and the component has a `value`, a clear button is displayed. The clear button shows by default for `"search"`, `"time"`, and `"date"` types.
+#' @param disabled When `true`, prevents interaction and decreases the component's opacity.
+#' @param files When `type` is `"file"`, specifies the component's selected files.
+#' @param form Specifies the `id` of the component's associated form. When not set, the component is associated with its ancestor form element, if one exists.
+#' @param group_separator When `true`, number values are displayed with a group separator corresponding to the language and country format.
+#' @param icon When `true`, displays a default recommended icon. Alternatively, pass a Calcite UI Icon name to display a specific icon.
+#' @param icon_flip_rtl When `true` and the element direction is right-to-left (`"rtl"`), flips the component`s `icon`.
+#' @param inline_edit Enables inline editing. When not editing, the component displays without a border. When `true`, edits must be saved or cancelled via controls. When `"controls-disabled"` is specified, edits are saved on blur.
+#' @param inline_editing When `true` and `inlineEdit` is defined, the component is editable.
+#' @param inline_editing_before_confirm When `inlineEdit` is `true`, specifies a callback to be run when changes are saved.
+#' @param label Specifies an accessible label for the component.
+#' @param label_text Specifies the component's label text.
+#' @param loading When `true`, a busy indicator is displayed.
+#' @param max When the component resides in a form, specifies the maximum value for `type="number"`.
+#' @param max_length When the component resides in a form, specifies the maximum length of text for the component's `value`.
+#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
+#' @param min When the component resides in a form, specifies the minimum value for `type="number"`.
+#' @param min_length When the component resides in a form, specifies the minimum length of text for the component's `value`.
+#' @param multiple When `true` and `type` is `"email"` or `"file"`, the component can accept more than one value. Read the native attribute's documentation on MDN for more info.
+#' @param name Specifies the name of the component. Required to pass the component's `value` on form submission.
+#' @param number_button_type When `type="number"`, specifies the placement of the buttons.
+#' @param numbering_system Specifies the Unicode numeral system used by the component for localization.
+#' @param pattern When the component resides in a form, specifies a regular expression (regex) pattern the component's `value` must match for validation. Read the native attribute's documentation on MDN for more info.
+#' @param placeholder Specifies the component's placeholder text.
+#' @param prefix_text Specifies text to display at the start of the component.
+#' @param read_only When `true`, the component's `value` can be read, but cannot be modified.
+#' @param required When `true` and the component resides in a form, the component must have a `value` in order for the form to submit.
+#' @param scale Specifies the size of the component.
+#' @param status Specifies the input field's status, which determines message and icons.
+#' @param step Specifies the granularity the component's `value` must adhere to.
+#' @param suffix_text Specifies text to display at the end of the component.
+#' @param type Specifies the component type. Note that the following `type`s add type-specific icons by default: `"date"`, `"email"`, `"password"`, `"search"`, `"tel"`, `"time"`.
+#' @param validation_icon Specifies the validation icon to display under the component.
+#' @param validation_message Specifies the validation message to display under the component.
+#' @param validity The component's current validation state.
+#' @param value The component's value.
+#' @param action A slot for positioning a `calcite-action` or other interactive content adjacent to the component.
+#' @param label_content A slot for rendering content next to the component's `labelText`.
+#'
 #' @details
 #' ## Properties
 
@@ -72,53 +116,12 @@
 #'  |action        |A slot for positioning a `calcite-action` or other interactive content adjacent to the component. |
 #'  |label-content |A slot for rendering content next to the component's `labelText`.                                 |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param accept When `type` is `"file"`, specifies a comma separated list of unique file type specifiers for limiting accepted file types. Read the native attribute's documentation on MDN for more info.
-#' @param alignment Specifies the text alignment of the component's `value`.
-#' @param autocomplete Specifies the type of content to autocomplete, for use in forms. Read the native attribute's documentation on MDN for more info.
-#' @param clearable When `true` and the component has a `value`, a clear button is displayed. The clear button shows by default for `"search"`, `"time"`, and `"date"` types.
-#' @param disabled When `true`, prevents interaction and decreases the component's opacity.
-#' @param files When `type` is `"file"`, specifies the component's selected files.
-#' @param form Specifies the `id` of the component's associated form. When not set, the component is associated with its ancestor form element, if one exists.
-#' @param group_separator When `true`, number values are displayed with a group separator corresponding to the language and country format.
-#' @param icon When `true`, displays a default recommended icon. Alternatively, pass a Calcite UI Icon name to display a specific icon.
-#' @param icon_flip_rtl When `true` and the element direction is right-to-left (`"rtl"`), flips the component`s `icon`.
-#' @param inline_edit Enables inline editing. When not editing, the component displays without a border. When `true`, edits must be saved or cancelled via controls. When `"controls-disabled"` is specified, edits are sav...
-#' @param inline_editing When `true` and `inlineEdit` is defined, the component is editable.
-#' @param inline_editing_before_confirm When `inlineEdit` is `true`, specifies a callback to be run when changes are saved.
-#' @param label Specifies an accessible label for the component.
-#' @param label_text Specifies the component's label text.
-#' @param loading When `true`, a busy indicator is displayed.
-#' @param max When the component resides in a form, specifies the maximum value for `type="number"`.
-#' @param max_length When the component resides in a form, specifies the maximum length of text for the component's `value`.
-#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
-#' @param min When the component resides in a form, specifies the minimum value for `type="number"`.
-#' @param min_length When the component resides in a form, specifies the minimum length of text for the component's `value`.
-#' @param multiple When `true` and `type` is `"email"` or `"file"`, the component can accept more than one value. Read the native attribute's documentation on MDN for more info.
-#' @param name Specifies the name of the component. Required to pass the component's `value` on form submission.
-#' @param number_button_type When `type="number"`, specifies the placement of the buttons.
-#' @param numbering_system Specifies the Unicode numeral system used by the component for localization.
-#' @param pattern When the component resides in a form, specifies a regular expression (regex) pattern the component's `value` must match for validation. Read the native attribute's documentation on MDN for more info.
-#' @param placeholder Specifies the component's placeholder text.
-#' @param prefix_text Specifies text to display at the start of the component.
-#' @param read_only When `true`, the component's `value` can be read, but cannot be modified.
-#' @param required When `true` and the component resides in a form, the component must have a `value` in order for the form to submit.
-#' @param scale Specifies the size of the component.
-#' @param status Specifies the input field's status, which determines message and icons.
-#' @param step Specifies the granularity the component's `value` must adhere to.
-#' @param suffix_text Specifies text to display at the end of the component.
-#' @param type Specifies the component type. Note that the following `type`s add type-specific icons by default: `"date"`, `"email"`, `"password"`, `"search"`, `"tel"`, `"time"`.
-#' @param validation_icon Specifies the validation icon to display under the component.
-#' @param validation_message Specifies the validation message to display under the component.
-#' @param validity The component's current validation state.
-#' @param value The component's value.
-#' @param action A slot for positioning a `calcite-action` or other interactive content adjacent to the component.
-#' @param label_content A slot for rendering content next to the component's `labelText`.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/input/)
+#'
 #' @examples
 #' calcite_input(
 #'   disabled = TRUE,
@@ -175,36 +178,36 @@ calcite_input <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertString(accept, null.ok = TRUE)
-  checkmate::assertFlag(clearable, null.ok = TRUE)
-  checkmate::assertFlag(disabled, null.ok = TRUE)
-  checkmate::assertString(form, null.ok = TRUE)
-  checkmate::assertFlag(group_separator, null.ok = TRUE)
-  checkmate::assertFlag(icon_flip_rtl, null.ok = TRUE)
-  checkmate::assertFlag(inline_editing, null.ok = TRUE)
-  checkmate::assertString(label, null.ok = TRUE)
-  checkmate::assertString(label_text, null.ok = TRUE)
-  checkmate::assertFlag(loading, null.ok = TRUE)
-  checkmate::assertNumber(max, null.ok = TRUE)
-  checkmate::assertNumber(max_length, null.ok = TRUE)
-  checkmate::assertNumber(min, null.ok = TRUE)
-  checkmate::assertNumber(min_length, null.ok = TRUE)
-  checkmate::assertFlag(multiple, null.ok = TRUE)
-  checkmate::assertString(name, null.ok = TRUE)
-  checkmate::assertChoice(number_button_type, choices = c("start", "end"), null.ok = TRUE)
-  checkmate::assertChoice(numbering_system, choices = c("arab", "arabext", "latn"), null.ok = TRUE)
-  checkmate::assertString(pattern, null.ok = TRUE)
-  checkmate::assertString(placeholder, null.ok = TRUE)
-  checkmate::assertString(prefix_text, null.ok = TRUE)
-  checkmate::assertFlag(read_only, null.ok = TRUE)
-  checkmate::assertFlag(required, null.ok = TRUE)
-  checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
-  checkmate::assertChoice(status, choices = c("invalid", "valid", "idle"), null.ok = TRUE)
-  checkmate::assertString(suffix_text, null.ok = TRUE)
-  checkmate::assertChoice(type, choices = c("color", "date", "datetime-local", "email", "file", "image", "month", "number", "password", "search", "tel", "text", "time", "url", "week"), null.ok = TRUE)
-  checkmate::assertString(validation_message, null.ok = TRUE)
-  checkmate::assertString(value, null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertString(accept, null.ok = TRUE)
+checkmate::assertFlag(clearable, null.ok = TRUE)
+checkmate::assertFlag(disabled, null.ok = TRUE)
+checkmate::assertString(form, null.ok = TRUE)
+checkmate::assertFlag(group_separator, null.ok = TRUE)
+checkmate::assertFlag(icon_flip_rtl, null.ok = TRUE)
+checkmate::assertFlag(inline_editing, null.ok = TRUE)
+checkmate::assertString(label, null.ok = TRUE)
+checkmate::assertString(label_text, null.ok = TRUE)
+checkmate::assertFlag(loading, null.ok = TRUE)
+checkmate::assertNumber(max, null.ok = TRUE)
+checkmate::assertNumber(max_length, null.ok = TRUE)
+checkmate::assertNumber(min, null.ok = TRUE)
+checkmate::assertNumber(min_length, null.ok = TRUE)
+checkmate::assertFlag(multiple, null.ok = TRUE)
+checkmate::assertString(name, null.ok = TRUE)
+checkmate::assertChoice(number_button_type, choices = c("start", "end"), null.ok = TRUE)
+checkmate::assertChoice(numbering_system, choices = c("arab", "arabext", "latn"), null.ok = TRUE)
+checkmate::assertString(pattern, null.ok = TRUE)
+checkmate::assertString(placeholder, null.ok = TRUE)
+checkmate::assertString(prefix_text, null.ok = TRUE)
+checkmate::assertFlag(read_only, null.ok = TRUE)
+checkmate::assertFlag(required, null.ok = TRUE)
+checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertChoice(status, choices = c("invalid", "valid", "idle"), null.ok = TRUE)
+checkmate::assertString(suffix_text, null.ok = TRUE)
+checkmate::assertChoice(type, choices = c("color", "date", "datetime-local", "email", "file", "image", "month", "number", "password", "search", "tel", "text", "time", "url", "week"), null.ok = TRUE)
+checkmate::assertString(validation_message, null.ok = TRUE)
+checkmate::assertString(value, null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

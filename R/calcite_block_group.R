@@ -4,6 +4,19 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param can_pull When provided, the method will be called to determine whether the element can be moved from the component.
+#' @param can_put When provided, the method will be called to determine whether the element can be added from another `calcite-block-group`.
+#' @param disabled When `true`, interaction is prevented and the component is displayed with lower opacity.
+#' @param drag_enabled When `true`, `calcite-block`s are sortable via a draggable button.
+#' @param expand_mode Specifies the expansion mode of the component, where: `"multiple"` allows any number of `calcite-block`s to be expanded, `"single"` allows only one `calcite-block` to be expanded, and `"single-persist"` allows one `calcite-block` to be expanded and prevents collapsing.
+#' @param group Specifies the component's group identifier. To drag elements from one `calcite-block-group` into another, both must have the same group value.
+#' @param label Specifies an accessible label for the component. When `dragEnabled` is `true` and multiple group sorting is enabled with `group`, specifies the component's name for dragging between groups.
+#' @param loading When `true`, a busy indicator is displayed.
+#' @param scale Specifies the size of the component.
+#' @param sort_disabled When `true`, and a `group` is defined, `calcite-block`s are no longer sortable.
+#'
 #' @details
 #' ## Properties
 
@@ -41,22 +54,12 @@
 #'  |:-----------------|:-------------------------------------------|
 #'  |Default (unnamed) |A slot for adding `calcite-block` elements. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param can_pull When provided, the method will be called to determine whether the element can be moved from the component.
-#' @param can_put When provided, the method will be called to determine whether the element can be added from another `calcite-block-group`.
-#' @param disabled When `true`, interaction is prevented and the component is displayed with lower opacity.
-#' @param drag_enabled When `true`, `calcite-block`s are sortable via a draggable button.
-#' @param expand_mode Specifies the expansion mode of the component, where: `"multiple"` allows any number of `calcite-block`s to be expanded, `"single"` allows only one `calcite-block` to be expanded, and `"single-pers...
-#' @param group Specifies the component's group identifier. To drag elements from one `calcite-block-group` into another, both must have the same group value.
-#' @param label Specifies an accessible label for the component. When `dragEnabled` is `true` and multiple group sorting is enabled with `group`, specifies the component's name for dragging between groups.
-#' @param loading When `true`, a busy indicator is displayed.
-#' @param scale Specifies the size of the component.
-#' @param sort_disabled When `true`, and a `group` is defined, `calcite-block`s are no longer sortable.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/block-group/)
+#'
 #' @examples
 #' calcite_block_group(
 #'   disabled = TRUE,
@@ -79,14 +82,14 @@ calcite_block_group <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertFlag(disabled, null.ok = TRUE)
-  checkmate::assertFlag(drag_enabled, null.ok = TRUE)
-  checkmate::assertString(group, null.ok = TRUE)
-  checkmate::assertString(label, null.ok = TRUE)
-  checkmate::assertFlag(loading, null.ok = TRUE)
-  checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
-  checkmate::assertFlag(sort_disabled, null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertFlag(disabled, null.ok = TRUE)
+checkmate::assertFlag(drag_enabled, null.ok = TRUE)
+checkmate::assertString(group, null.ok = TRUE)
+checkmate::assertString(label, null.ok = TRUE)
+checkmate::assertFlag(loading, null.ok = TRUE)
+checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertFlag(sort_disabled, null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

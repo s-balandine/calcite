@@ -4,6 +4,19 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param expanded When `true`, expands the component and its contents.
+#' @param icon_end Specifies an icon to display at the end of the component.
+#' @param icon_flip_rtl Displays the `iconStart` and/or `iconEnd` as flipped when the element direction is right-to-left (`"rtl"`).
+#' @param icon_start Specifies an icon to display at the start of the component.
+#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
+#' @param open When `true`, expands the component and its contents.
+#' @param scale Specifies the size of the component.
+#' @param status Displays a status-related indicator icon.
+#' @param text The component header text.
+#' @param toggle_display Specifies how the component's toggle is displayed. - `"button"` sets the toggle to a selectable header. - `"switch"` sets the toggle to a switch.
+#'
 #' @details
 #' ## Properties
 
@@ -40,22 +53,12 @@
 #'  |:-----------------|:---------------------------------|
 #'  |Default (unnamed) |A slot for adding custom content. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param expanded When `true`, expands the component and its contents.
-#' @param icon_end Specifies an icon to display at the end of the component.
-#' @param icon_flip_rtl Displays the `iconStart` and/or `iconEnd` as flipped when the element direction is right-to-left (`"rtl"`).
-#' @param icon_start Specifies an icon to display at the start of the component.
-#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
-#' @param open When `true`, expands the component and its contents.
-#' @param scale Specifies the size of the component.
-#' @param status Displays a status-related indicator icon.
-#' @param text The component header text.
-#' @param toggle_display Specifies how the component's toggle is displayed. - `"button"` sets the toggle to a selectable header. - `"switch"` sets the toggle to a switch.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/block-section/)
+#'
 #' @examples
 #' calcite_block_section(
 #'   open = TRUE,
@@ -77,15 +80,13 @@ calcite_block_section <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertFlag(expanded, null.ok = TRUE)
-  checkmate::assertString(icon_end, null.ok = TRUE)
-  checkmate::assertChoice(icon_flip_rtl, choices = c("both", "start", "end"), null.ok = TRUE)
-  checkmate::assertString(icon_start, null.ok = TRUE)
-  checkmate::assertFlag(open, null.ok = TRUE)
-  checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
-  checkmate::assertChoice(status, choices = c("invalid", "valid", "idle"), null.ok = TRUE)
-  checkmate::assertString(text, null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertFlag(expanded, null.ok = TRUE)
+checkmate::assertChoice(icon_flip_rtl, choices = c("both", "start", "end"), null.ok = TRUE)
+checkmate::assertFlag(open, null.ok = TRUE)
+checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertChoice(status, choices = c("invalid", "valid", "idle"), null.ok = TRUE)
+checkmate::assertString(text, null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

@@ -4,6 +4,14 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param flip_rtl When `true` and the element direction is right-to-left (`"rtl"`), flips the component's `icon`.
+#' @param icon Specifies an icon to display.
+#' @param preload When `true`, preloads the `icon` data.
+#' @param scale Specifies the size of the component.
+#' @param text_label Specifies the component's accessible name. It is recommended to set this value if your icon is semantic.
+#'
 #' @details
 #' ## Properties
 
@@ -17,17 +25,12 @@
 #'  |scale     |scale      |Specifies the size of the component.                                                                      |Scale                     |TRUE                  |
 #'  |textLabel |text-label |Specifies the component's accessible name.  It is recommended to set this value if your icon is semantic. |string &#124; undefined   |FALSE                 |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param flip_rtl When `true` and the element direction is right-to-left (`"rtl"`), flips the component's `icon`.
-#' @param icon Specifies an icon to display.
-#' @param preload When `true`, preloads the `icon` data.
-#' @param scale Specifies the size of the component.
-#' @param text_label Specifies the component's accessible name. It is recommended to set this value if your icon is semantic.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/icon/)
+#'
 #' @examples
 #' calcite_icon(
 #'   icon = 'example',
@@ -44,12 +47,11 @@ calcite_icon <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertFlag(flip_rtl, null.ok = TRUE)
-  checkmate::assertString(icon, null.ok = TRUE)
-  checkmate::assertFlag(preload, null.ok = TRUE)
-  checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
-  checkmate::assertString(text_label, null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertFlag(flip_rtl, null.ok = TRUE)
+checkmate::assertFlag(preload, null.ok = TRUE)
+checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertString(text_label, null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

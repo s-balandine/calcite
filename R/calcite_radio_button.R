@@ -4,6 +4,20 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param checked When `true`, the component is checked.
+#' @param disabled When `true`, interaction is prevented and the component is displayed with lower opacity.
+#' @param form Specifies the `id` of the component's associated form. When not set, the component is associated with its ancestor form element, if one exists.
+#' @param label_text Specifies the component's label text.
+#' @param name Specifies the name of the component. Required to pass the component's `value` on form submission.
+#' @param required When `true` and the component resides in a form, the component must have a value selected from the `calcite-radio-button-group` in order for the form to submit.
+#' @param scale Specifies the size of the component inherited from the `calcite-radio-button-group`.
+#' @param status Specifies the status of the input field, which determines message and icons.
+#' @param validation_message The component's validation message.
+#' @param validity The component's current validation state.
+#' @param value The component's value.
+#'
 #' @details
 #' ## Properties
 
@@ -31,23 +45,12 @@
 #'  |:------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 #'  |calciteRadioButtonChange |Fires only when the radio button is checked.  This behavior is identical to the native HTML input element. Since this event does not fire when the radio button is unchecked, it's not recommended to attach a listener for this event directly on the element, but instead either attach it to a node that contains all of the radio buttons in the group or use the `calciteRadioButtonGroupChange` event if using this with `calcite-radio-button-group`. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param checked When `true`, the component is checked.
-#' @param disabled When `true`, interaction is prevented and the component is displayed with lower opacity.
-#' @param form Specifies the `id` of the component's associated form. When not set, the component is associated with its ancestor form element, if one exists.
-#' @param label_text Specifies the component's label text.
-#' @param name Specifies the name of the component. Required to pass the component's `value` on form submission.
-#' @param required When `true` and the component resides in a form, the component must have a value selected from the `calcite-radio-button-group` in order for the form to submit.
-#' @param scale Specifies the size of the component inherited from the `calcite-radio-button-group`.
-#' @param status Specifies the status of the input field, which determines message and icons.
-#' @param validation_message The component's validation message.
-#' @param validity The component's current validation state.
-#' @param value The component's value.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/radio-button/)
+#'
 #' @examples
 #' calcite_radio_button(
 #'   disabled = TRUE,
@@ -70,16 +73,16 @@ calcite_radio_button <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertFlag(checked, null.ok = TRUE)
-  checkmate::assertFlag(disabled, null.ok = TRUE)
-  checkmate::assertString(form, null.ok = TRUE)
-  checkmate::assertString(label_text, null.ok = TRUE)
-  checkmate::assertString(name, null.ok = TRUE)
-  checkmate::assertFlag(required, null.ok = TRUE)
-  checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
-  checkmate::assertChoice(status, choices = c("invalid", "valid", "idle"), null.ok = TRUE)
-  checkmate::assertString(validation_message, null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertFlag(checked, null.ok = TRUE)
+checkmate::assertFlag(disabled, null.ok = TRUE)
+checkmate::assertString(form, null.ok = TRUE)
+checkmate::assertString(label_text, null.ok = TRUE)
+checkmate::assertString(name, null.ok = TRUE)
+checkmate::assertFlag(required, null.ok = TRUE)
+checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertChoice(status, choices = c("invalid", "valid", "idle"), null.ok = TRUE)
+checkmate::assertString(validation_message, null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

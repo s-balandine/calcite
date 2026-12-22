@@ -4,6 +4,17 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param complete When `true`, completes the step.
+#' @param description Specifies a description for the component. Displays below the `heading`.
+#' @param disabled When `true`, prevents interaction and decreases the component's opacity.
+#' @param error When `true`, the component contains an error that requires resolution from the user.
+#' @param heading Specifies the component's heading text.
+#' @param icon_flip_rtl When `true`, the icon will be flipped when the element direction is right-to-left (`"rtl"`).
+#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
+#' @param selected When `true`, the component is selected.
+#'
 #' @details
 #' ## Properties
 
@@ -36,20 +47,12 @@
 #'  |:-----------------|:---------------------------------|
 #'  |Default (unnamed) |A slot for adding custom content. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param complete When `true`, completes the step.
-#' @param description Specifies a description for the component. Displays below the `heading`.
-#' @param disabled When `true`, prevents interaction and decreases the component's opacity.
-#' @param error When `true`, the component contains an error that requires resolution from the user.
-#' @param heading Specifies the component's heading text.
-#' @param icon_flip_rtl When `true`, the icon will be flipped when the element direction is right-to-left (`"rtl"`).
-#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
-#' @param selected When `true`, the component is selected.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/stepper-item/)
+#'
 #' @examples
 #' calcite_stepper_item(
 #'   description = 'example',
@@ -70,14 +73,14 @@ calcite_stepper_item <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertFlag(complete, null.ok = TRUE)
-  checkmate::assertString(description, null.ok = TRUE)
-  checkmate::assertFlag(disabled, null.ok = TRUE)
-  checkmate::assertFlag(error, null.ok = TRUE)
-  checkmate::assertString(heading, null.ok = TRUE)
-  checkmate::assertFlag(icon_flip_rtl, null.ok = TRUE)
-  checkmate::assertFlag(selected, null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertFlag(complete, null.ok = TRUE)
+checkmate::assertString(description, null.ok = TRUE)
+checkmate::assertFlag(disabled, null.ok = TRUE)
+checkmate::assertFlag(error, null.ok = TRUE)
+checkmate::assertString(heading, null.ok = TRUE)
+checkmate::assertFlag(icon_flip_rtl, null.ok = TRUE)
+checkmate::assertFlag(selected, null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

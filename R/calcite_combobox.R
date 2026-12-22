@@ -4,6 +4,43 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param allow_custom_values When `true`, allows entry of custom values, which are not in the original set of items.
+#' @param clear_disabled When `true`, disables value-clearing.
+#' @param disabled When `true`, prevents interaction and decreases the component's opacity.
+#' @param filtered_items The component's filtered items.
+#' @param filter_props Specifies the properties to match against when filtering. If not set, all properties will be matched (`description`, `label`, `metadata`, `shortHeading`).
+#' @param filter_text The component's filter input field text.
+#' @param flip_placements Specifies the component's fallback `placement` for slotted content when its initial or specified `placement` has insufficient space available.
+#' @param form Specifies the `id` of the component's associated form. When not set, the component is associated with its ancestor form element, if one exists.
+#' @param label Specifies an accessible label for the component.
+#' @param label_text Specifies the component's label text.
+#' @param max_items Specifies the maximum number of `calcite-combobox-item-group`s & `calcite-combobox-item`s (including nested children) to display before displaying a scrollbar.
+#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
+#' @param name Specifies the name of the component. Required to pass the component's `value` on form submission.
+#' @param open When `true`, displays and positions the component.
+#' @param overlay_positioning Specifies the type of positioning to use for overlaid content. - `"absolute"` works for most cases - positioning the component inside of overflowing parent containers, which affects the container's layout. - `"fixed"` is used to escape an overflowing parent container, or when the reference element's `position` CSS property is `"fixed"`.
+#' @param placeholder Specifies the input's placeholder text.
+#' @param placeholder_icon Specifies the input's placeholder icon.
+#' @param placeholder_icon_flip_rtl When `true` and the element direction is right-to-left (`"rtl"`), flips the input's `placeholderIcon`.
+#' @param placement Specifies the component's position relative to the `referenceElement`.
+#' @param read_only When `true`, the component's value can be read, but controls are not accessible and the value cannot be modified.
+#' @param required When `true` and the component resides in a form, the component must have a value in order for the form to submit.
+#' @param scale Specifies the size of the component.
+#' @param select_all_enabled When `true` and `selectionMode` is `"multiple"` or `"ancestors"`, displays a checkbox for selecting all `calcite-combobox-item`s.
+#' @param selected_items The component's selected items.
+#' @param selection_appearance Specifies the selection appearance. - `"icon"` displays a checkmark or dot. - `"highlight"` displays a background highlight.
+#' @param selection_display When `selectionMode` is `"ancestors"` or `"multiple"`, specifies the display of multiple `calcite-combobox-item` selections. - `"all"` displays all selections with individual `calcite-chip`s. - `"fit"` displays individual `calcite-chip`s that scale to the component's size, including a non-closable `calcite-chip`, which provides the number of additional `calcite-combobox-item` selections not visually displayed. - `"single"` displays one `calcite-chip` with the total number of selections.
+#' @param selection_mode Specifies the selection mode of the component. - `"multiple"` allows any number of selections. - `"single"` allows only one selection. - `"single-persist"` allows one selection and prevents de-selection. - `"ancestors"` allows multiple selections, but shows ancestors of selected items as selected, with only deepest children shown in chips.
+#' @param status Specifies the input field's status, which determines message and icons.
+#' @param top_layer_disabled When `true` and the component is `open`, disables top layer placement. Only set this if you need complex z-index control or if top layer placement causes conflicts with third-party components.
+#' @param validation_icon Specifies the validation icon to display under the component.
+#' @param validation_message Specifies the validation message to display under the component.
+#' @param validity The component's current validation state.
+#' @param value The component's value(s) from the selected `calcite-combobox-item`(s).
+#' @param label_content A slot for rendering content next to the component's `labelText`.
+#'
 #' @details
 #' ## Properties
 
@@ -68,46 +105,12 @@
 #'  |Default (unnamed) |A slot for adding `calcite-combobox-item`s.                       |
 #'  |label-content     |A slot for rendering content next to the component's `labelText`. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param allow_custom_values When `true`, allows entry of custom values, which are not in the original set of items.
-#' @param clear_disabled When `true`, disables value-clearing.
-#' @param disabled When `true`, prevents interaction and decreases the component's opacity.
-#' @param filtered_items The component's filtered items.
-#' @param filter_props Specifies the properties to match against when filtering. If not set, all properties will be matched (`description`, `label`, `metadata`, `shortHeading`).
-#' @param filter_text The component's filter input field text.
-#' @param flip_placements Specifies the component's fallback `placement` for slotted content when its initial or specified `placement` has insufficient space available.
-#' @param form Specifies the `id` of the component's associated form. When not set, the component is associated with its ancestor form element, if one exists.
-#' @param label Specifies an accessible label for the component.
-#' @param label_text Specifies the component's label text.
-#' @param max_items Specifies the maximum number of `calcite-combobox-item-group`s & `calcite-combobox-item`s (including nested children) to display before displaying a scrollbar.
-#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
-#' @param name Specifies the name of the component. Required to pass the component's `value` on form submission.
-#' @param open When `true`, displays and positions the component.
-#' @param overlay_positioning Specifies the type of positioning to use for overlaid content.
-#' @param placeholder Specifies the input's placeholder text.
-#' @param placeholder_icon Specifies the input's placeholder icon.
-#' @param placeholder_icon_flip_rtl When `true` and the element direction is right-to-left (`"rtl"`), flips the input's `placeholderIcon`.
-#' @param placement Specifies the component's position relative to the `referenceElement`.
-#' @param read_only When `true`, the component's value can be read, but controls are not accessible and the value cannot be modified.
-#' @param required When `true` and the component resides in a form, the component must have a value in order for the form to submit.
-#' @param scale Specifies the size of the component.
-#' @param select_all_enabled When `true` and `selectionMode` is `"multiple"` or `"ancestors"`, displays a checkbox for selecting all `calcite-combobox-item`s.
-#' @param selected_items The component's selected items.
-#' @param selection_appearance Specifies the selection appearance. - `"icon"` displays a checkmark or dot. - `"highlight"` displays a background highlight.
-#' @param selection_display When `selectionMode` is `"ancestors"` or `"multiple"`, specifies the display of multiple `calcite-combobox-item` selections.
-#' @param selection_mode Specifies the selection mode of the component.
-#' @param status Specifies the input field's status, which determines message and icons.
-#' @param top_layer_disabled When `true` and the component is `open`, disables top layer placement. Only set this if you need complex z-index control or if top layer placement causes conflicts with third-party components.
-#' @param validation_icon Specifies the validation icon to display under the component.
-#' @param validation_message Specifies the validation message to display under the component.
-#' @param validity The component's current validation state.
-#' @param value The component's value(s) from the selected `calcite-combobox-item`(s).
-#' @param label_content A slot for rendering content next to the component's `labelText`.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/combobox/)
+#'
 #' @examples
 #' calcite_combobox(
 #'   disabled = TRUE,
@@ -156,29 +159,28 @@ calcite_combobox <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertFlag(allow_custom_values, null.ok = TRUE)
-  checkmate::assertFlag(clear_disabled, null.ok = TRUE)
-  checkmate::assertFlag(disabled, null.ok = TRUE)
-  checkmate::assertString(filter_text, null.ok = TRUE)
-  checkmate::assertString(form, null.ok = TRUE)
-  checkmate::assertString(label, null.ok = TRUE)
-  checkmate::assertString(label_text, null.ok = TRUE)
-  checkmate::assertNumber(max_items, null.ok = TRUE)
-  checkmate::assertString(name, null.ok = TRUE)
-  checkmate::assertFlag(open, null.ok = TRUE)
-  checkmate::assertChoice(overlay_positioning, choices = c("absolute", "fixed"), null.ok = TRUE)
-  checkmate::assertString(placeholder, null.ok = TRUE)
-  checkmate::assertString(placeholder_icon, null.ok = TRUE)
-  checkmate::assertFlag(placeholder_icon_flip_rtl, null.ok = TRUE)
-  checkmate::assertChoice(placement, choices = c("top", "top-start", "top-end", "bottom", "bottom-start", "bottom-end", "left", "right"), null.ok = TRUE)
-  checkmate::assertFlag(read_only, null.ok = TRUE)
-  checkmate::assertFlag(required, null.ok = TRUE)
-  checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
-  checkmate::assertFlag(select_all_enabled, null.ok = TRUE)
-  checkmate::assertChoice(status, choices = c("invalid", "valid", "idle"), null.ok = TRUE)
-  checkmate::assertFlag(top_layer_disabled, null.ok = TRUE)
-  checkmate::assertString(validation_message, null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertFlag(allow_custom_values, null.ok = TRUE)
+checkmate::assertFlag(clear_disabled, null.ok = TRUE)
+checkmate::assertFlag(disabled, null.ok = TRUE)
+checkmate::assertString(filter_text, null.ok = TRUE)
+checkmate::assertString(form, null.ok = TRUE)
+checkmate::assertString(label, null.ok = TRUE)
+checkmate::assertString(label_text, null.ok = TRUE)
+checkmate::assertNumber(max_items, null.ok = TRUE)
+checkmate::assertString(name, null.ok = TRUE)
+checkmate::assertFlag(open, null.ok = TRUE)
+checkmate::assertChoice(overlay_positioning, choices = c("absolute", "fixed"), null.ok = TRUE)
+checkmate::assertString(placeholder, null.ok = TRUE)
+checkmate::assertFlag(placeholder_icon_flip_rtl, null.ok = TRUE)
+checkmate::assertChoice(placement, choices = c("top", "top-start", "top-end", "bottom", "bottom-start", "bottom-end", "left", "right"), null.ok = TRUE)
+checkmate::assertFlag(read_only, null.ok = TRUE)
+checkmate::assertFlag(required, null.ok = TRUE)
+checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertFlag(select_all_enabled, null.ok = TRUE)
+checkmate::assertChoice(status, choices = c("invalid", "valid", "idle"), null.ok = TRUE)
+checkmate::assertFlag(top_layer_disabled, null.ok = TRUE)
+checkmate::assertString(validation_message, null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

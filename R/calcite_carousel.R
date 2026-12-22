@@ -4,6 +4,19 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param arrow_type Specifies how and if the "previous" and "next" arrows are displayed.
+#' @param autoplay When `true`, the carousel will autoplay and controls will be displayed. When "paused" at time of initialization, the carousel will not autoplay, but controls will be displayed.
+#' @param autoplay_duration When `autoplay` is `true`, specifies in milliseconds the length of time to display each Carousel Item.
+#' @param control_overlay Specifies if the component's controls are positioned absolutely on top of slotted Carousel Items.
+#' @param disabled When `true`, interaction is prevented and the component is displayed with lower opacity.
+#' @param label Specifies an accessible label for the component.
+#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
+#' @param pagination_disabled When `true`, the component's pagination controls are hidden.
+#' @param pagination_position Specifies the position of the component's pagination controls.
+#' @param selected_item The component's selected `calcite-carousel-item`.
+#'
 #' @details
 #' ## Properties
 
@@ -42,22 +55,12 @@
 #'  |:-----------------|:-------------------------------------------|
 #'  |Default (unnamed) |A slot for adding `calcite-carousel-item`s. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param arrow_type Specifies how and if the "previous" and "next" arrows are displayed.
-#' @param autoplay When `true`, the carousel will autoplay and controls will be displayed. When "paused" at time of initialization, the carousel will not autoplay, but controls will be displayed.
-#' @param autoplay_duration When `autoplay` is `true`, specifies in milliseconds the length of time to display each Carousel Item.
-#' @param control_overlay Specifies if the component's controls are positioned absolutely on top of slotted Carousel Items.
-#' @param disabled When `true`, interaction is prevented and the component is displayed with lower opacity.
-#' @param label Specifies an accessible label for the component.
-#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
-#' @param pagination_disabled When `true`, the component's pagination controls are hidden.
-#' @param pagination_position Specifies the position of the component's pagination controls.
-#' @param selected_item The component's selected `calcite-carousel-item`.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/carousel/)
+#'
 #' @examples
 #' calcite_carousel(
 #'   disabled = TRUE,
@@ -79,15 +82,15 @@ calcite_carousel <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertChoice(arrow_type, choices = c("full", "partial", "none"), null.ok = TRUE)
-  checkmate::assertChoice(autoplay, choices = c("on", "off", "paused"), null.ok = TRUE)
-  checkmate::assertNumber(autoplay_duration, null.ok = TRUE)
-  checkmate::assertFlag(control_overlay, null.ok = TRUE)
-  checkmate::assertFlag(disabled, null.ok = TRUE)
-  checkmate::assertString(label, null.ok = TRUE)
-  checkmate::assertFlag(pagination_disabled, null.ok = TRUE)
-  checkmate::assertChoice(pagination_position, choices = c("top", "bottom"), null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertChoice(arrow_type, choices = c("full", "partial", "none"), null.ok = TRUE)
+checkmate::assertChoice(autoplay, choices = c("on", "off", "paused"), null.ok = TRUE)
+checkmate::assertNumber(autoplay_duration, null.ok = TRUE)
+checkmate::assertFlag(control_overlay, null.ok = TRUE)
+checkmate::assertFlag(disabled, null.ok = TRUE)
+checkmate::assertString(label, null.ok = TRUE)
+checkmate::assertFlag(pagination_disabled, null.ok = TRUE)
+checkmate::assertChoice(pagination_position, choices = c("top", "bottom"), null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

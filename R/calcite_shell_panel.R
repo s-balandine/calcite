@@ -4,6 +4,21 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param collapsed When `true`, hides the component's content area.
+#' @param display_mode Specifies the component's display mode. - `"dock"` displays at full height adjacent to center content. - `"overlay"` displays at full height on top of center content. - `"float-content"` does not display at full height with content separately detached from `calcite-action-bar` on top of center content. - `"float-all"` detaches the `calcite-panel` and `calcite-action-bar` on top of center content. - `"float"` does not display at full height with content separately detached from `calcite-action-bar` on top of center content. [Deprecated] in v2.11.0, removal target v6.0.0 - use `"float-content"` instead.
+#' @param height Specifies the component's height.
+#' @param height_scale When `layout` is `horizontal`, specifies the component's maximum height.
+#' @param layout Specifies the component's direction.
+#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
+#' @param position Specifies the component's position. Will be flipped when the element direction is right-to-left (`"rtl"`).
+#' @param resizable When `true` and `displayMode` is `"dock"` or `"overlay"`, the component's content area is resizable.
+#' @param shell_sizing_data_provider Component property.
+#' @param width Specifies the component's width.
+#' @param width_scale When `layout` is `vertical`, specifies the component's width.
+#' @param action_bar A slot for adding a `calcite-action-bar` to the component.
+#'
 #' @details
 #' ## Properties
 
@@ -41,24 +56,12 @@
 #'  |Default (unnamed) |A slot for adding custom content.                          |
 #'  |action-bar        |A slot for adding a `calcite-action-bar` to the component. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param collapsed When `true`, hides the component's content area.
-#' @param display_mode Check API reference
-#' @param height Specifies the component's height.
-#' @param height_scale When `layout` is `horizontal`, specifies the component's maximum height.
-#' @param layout Specifies the component's direction.
-#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
-#' @param position Specifies the component's position. Will be flipped when the element direction is right-to-left (`"rtl"`).
-#' @param resizable When `true` and `displayMode` is `"dock"` or `"overlay"`, the component's content area is resizable.
-#' @param shell_sizing_data_provider Component property.
-#' @param width Specifies the component's width.
-#' @param width_scale When `layout` is `vertical`, specifies the component's width.
-#' @param action_bar A slot for adding a `calcite-action-bar` to the component.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/shell-panel/)
+#'
 #' @examples
 #' calcite_shell_panel(
 #'   action_bar = 'action-bar content'
@@ -81,12 +84,12 @@ calcite_shell_panel <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertFlag(collapsed, null.ok = TRUE)
-  checkmate::assertChoice(display_mode, choices = c("float", "overlay", "dock"), null.ok = TRUE)
-  checkmate::assertChoice(height_scale, choices = c("s", "m", "l"), null.ok = TRUE)
-  checkmate::assertFlag(resizable, null.ok = TRUE)
-  checkmate::assertChoice(width_scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertFlag(collapsed, null.ok = TRUE)
+checkmate::assertChoice(display_mode, choices = c("float", "overlay", "dock"), null.ok = TRUE)
+checkmate::assertChoice(height_scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertFlag(resizable, null.ok = TRUE)
+checkmate::assertChoice(width_scale, choices = c("s", "m", "l"), null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

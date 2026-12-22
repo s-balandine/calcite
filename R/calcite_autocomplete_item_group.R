@@ -4,6 +4,13 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param heading Specifies the component's heading text.
+#' @param items Specifies the `calcite-autocomplete-item`s in the group.
+#' @param label Specifies an accessible label for the component.
+#' @param position Specifies the position of the group in the autocomplete menu.
+#'
 #' @details
 #' ## Properties
 
@@ -24,16 +31,12 @@
 #'  |:-----------------|:-----------------------------------------------|
 #'  |Default (unnamed) |A slot for adding `calcite-autocomplete-item`s. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param heading Specifies the component's heading text.
-#' @param items Specifies the `calcite-autocomplete-item`s in the group.
-#' @param label Specifies an accessible label for the component.
-#' @param position Specifies the position of the group in the autocomplete menu.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/autocomplete-item-group/)
+#'
 #' @examples
 #' calcite_autocomplete_item_group(
 #'   heading = 'example'
@@ -48,9 +51,9 @@ calcite_autocomplete_item_group <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertString(heading, null.ok = TRUE)
-  checkmate::assertNumber(position, null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertString(heading, null.ok = TRUE)
+checkmate::assertNumber(position, null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

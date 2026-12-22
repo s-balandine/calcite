@@ -4,6 +4,19 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param actions_end_group_label Specifies the accessible label for the last `calcite-action-group`.
+#' @param expand_disabled When `true`, the expand-toggling behavior is disabled.
+#' @param expanded When `true`, expands the component and its contents.
+#' @param layout Specifies the layout of the component.
+#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
+#' @param overlay_positioning Specifies the type of positioning to use for overlaid content. - `"absolute"` works for most cases - positioning the component inside of overflowing parent containers, which affects the container's layout. - `"fixed"` is used to escape an overflowing parent container, or when the reference element's `position` CSS property is `"fixed"`.
+#' @param position Specifies the position of the component depending on the element's `dir` property.
+#' @param scale Specifies the size of the expand `calcite-action`.
+#' @param selection_appearance Specifies the selection appearance of the component
+#' @param expand_tooltip A slot to set the `calcite-tooltip` for the expand toggle.
+#'
 #' @details
 #' ## Properties
 
@@ -40,22 +53,12 @@
 #'  |Default (unnamed) |A slot for adding `calcite-action`s to the component.      |
 #'  |expand-tooltip    |A slot to set the `calcite-tooltip` for the expand toggle. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param actions_end_group_label Specifies the accessible label for the last `calcite-action-group`.
-#' @param expand_disabled When `true`, the expand-toggling behavior is disabled.
-#' @param expanded When `true`, expands the component and its contents.
-#' @param layout Specifies the layout of the component.
-#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
-#' @param overlay_positioning Specifies the type of positioning to use for overlaid content.
-#' @param position Specifies the position of the component depending on the element's `dir` property.
-#' @param scale Specifies the size of the expand `calcite-action`.
-#' @param selection_appearance Specifies the selection appearance of the component
-#' @param expand_tooltip A slot to set the `calcite-tooltip` for the expand toggle.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/action-pad/)
+#'
 #' @examples
 #' calcite_action_pad(
 #'   scale = 'm',
@@ -77,12 +80,12 @@ calcite_action_pad <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertString(actions_end_group_label, null.ok = TRUE)
-  checkmate::assertFlag(expand_disabled, null.ok = TRUE)
-  checkmate::assertFlag(expanded, null.ok = TRUE)
-  checkmate::assertChoice(overlay_positioning, choices = c("absolute", "fixed"), null.ok = TRUE)
-  checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertString(actions_end_group_label, null.ok = TRUE)
+checkmate::assertFlag(expand_disabled, null.ok = TRUE)
+checkmate::assertFlag(expanded, null.ok = TRUE)
+checkmate::assertChoice(overlay_positioning, choices = c("absolute", "fixed"), null.ok = TRUE)
+checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

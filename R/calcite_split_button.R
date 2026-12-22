@@ -4,6 +4,30 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param appearance Specifies the appearance style of the component.
+#' @param disabled When `true`, interaction is prevented and the component is displayed with lower opacity.
+#' @param download Prompts the user to save the linked URL instead of navigating to it. Can be used with or without a value: Without a value, the browser will suggest a filename/extension.
+#' @param dropdown_icon_type Specifies the icon used for the dropdown menu.
+#' @param dropdown_label Accessible name for the dropdown menu.
+#' @param flip_placements Specifies the component's fallback `placement` for slotted content when its initial or specified `placement` has insufficient space available.
+#' @param href Specifies the URL of the linked resource, which can be set as an absolute or relative path.
+#' @param kind Specifies the kind of the component, which will apply to border and background, if applicable.
+#' @param loading When `true`, a busy indicator is displayed on the primary button.
+#' @param overlay_positioning Specifies the type of positioning to use for overlaid content. - `"absolute"` works for most cases - positioning the component inside of overflowing parent containers, which affects the container's layout. - `"fixed"` is used to escape an overflowing parent container, or when the reference element's `position` CSS property is `"fixed"`.
+#' @param placement Determines where the component will be positioned relative to the container element.
+#' @param primary_icon_end Specifies an icon to display at the end of the primary button.
+#' @param primary_icon_flip_rtl Displays the `primaryIconStart` and/or `primaryIconEnd` as flipped when the element direction is right-to-left (`"rtl"`).
+#' @param primary_icon_start Specifies an icon to display at the start of the primary button.
+#' @param primary_label Specifies an accessible name for the primary button.
+#' @param primary_text Specifies the text displayed in the primary button.
+#' @param rel Defines the relationship between the `href` value and the current document.
+#' @param scale Specifies the component's size.
+#' @param target Specifies where to open the linked document defined in the `href` property.
+#' @param top_layer_disabled When `true` and the component is `open`, disables top layer placement. Only set this if you need complex z-index control or if top layer placement causes conflicts with third-party components.
+#' @param width Specifies the width of the component. [Deprecated] The `"half"` value is deprecated in v3.0.0, removal target v6.0.0 - use `"full"` instead.
+#'
 #' @details
 #' ## Properties
 
@@ -50,33 +74,12 @@
 #'  |:-----------------|:---------------------------------------------|
 #'  |Default (unnamed) |A slot for adding `calcite-dropdown` content. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param appearance Specifies the appearance style of the component.
-#' @param disabled When `true`, interaction is prevented and the component is displayed with lower opacity.
-#' @param download Prompts the user to save the linked URL instead of navigating to it. Can be used with or without a value: Without a value, the browser will suggest a filename/extension.
-#' @param dropdown_icon_type Specifies the icon used for the dropdown menu.
-#' @param dropdown_label Accessible name for the dropdown menu.
-#' @param flip_placements Specifies the component's fallback `placement` for slotted content when its initial or specified `placement` has insufficient space available.
-#' @param href Specifies the URL of the linked resource, which can be set as an absolute or relative path.
-#' @param kind Specifies the kind of the component, which will apply to border and background, if applicable.
-#' @param loading When `true`, a busy indicator is displayed on the primary button.
-#' @param overlay_positioning Specifies the type of positioning to use for overlaid content.
-#' @param placement Determines where the component will be positioned relative to the container element.
-#' @param primary_icon_end Specifies an icon to display at the end of the primary button.
-#' @param primary_icon_flip_rtl Displays the `primaryIconStart` and/or `primaryIconEnd` as flipped when the element direction is right-to-left (`"rtl"`).
-#' @param primary_icon_start Specifies an icon to display at the start of the primary button.
-#' @param primary_label Specifies an accessible name for the primary button.
-#' @param primary_text Specifies the text displayed in the primary button.
-#' @param rel Defines the relationship between the `href` value and the current document.
-#' @param scale Specifies the component's size.
-#' @param target Specifies where to open the linked document defined in the `href` property.
-#' @param top_layer_disabled When `true` and the component is `open`, disables top layer placement. Only set this if you need complex z-index control or if top layer placement causes conflicts with third-party components.
-#' @param width Check API reference
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/split-button/)
+#'
 #' @examples
 #' calcite_split_button(
 #'   disabled = TRUE,
@@ -109,22 +112,20 @@ calcite_split_button <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertFlag(disabled, null.ok = TRUE)
-  checkmate::assertString(dropdown_label, null.ok = TRUE)
-  checkmate::assertString(href, null.ok = TRUE)
-  checkmate::assertFlag(loading, null.ok = TRUE)
-  checkmate::assertChoice(overlay_positioning, choices = c("absolute", "fixed"), null.ok = TRUE)
-  checkmate::assertChoice(placement, choices = c("top", "top-start", "top-end", "bottom", "bottom-start", "bottom-end", "left", "right"), null.ok = TRUE)
-  checkmate::assertString(primary_icon_end, null.ok = TRUE)
-  checkmate::assertChoice(primary_icon_flip_rtl, choices = c("both", "start", "end"), null.ok = TRUE)
-  checkmate::assertString(primary_icon_start, null.ok = TRUE)
-  checkmate::assertString(primary_label, null.ok = TRUE)
-  checkmate::assertString(primary_text, null.ok = TRUE)
-  checkmate::assertString(rel, null.ok = TRUE)
-  checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
-  checkmate::assertString(target, null.ok = TRUE)
-  checkmate::assertFlag(top_layer_disabled, null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertFlag(disabled, null.ok = TRUE)
+checkmate::assertString(dropdown_label, null.ok = TRUE)
+checkmate::assertString(href, null.ok = TRUE)
+checkmate::assertFlag(loading, null.ok = TRUE)
+checkmate::assertChoice(overlay_positioning, choices = c("absolute", "fixed"), null.ok = TRUE)
+checkmate::assertChoice(placement, choices = c("top", "top-start", "top-end", "bottom", "bottom-start", "bottom-end", "left", "right"), null.ok = TRUE)
+checkmate::assertChoice(primary_icon_flip_rtl, choices = c("both", "start", "end"), null.ok = TRUE)
+checkmate::assertString(primary_label, null.ok = TRUE)
+checkmate::assertString(primary_text, null.ok = TRUE)
+checkmate::assertString(rel, null.ok = TRUE)
+checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertString(target, null.ok = TRUE)
+checkmate::assertFlag(top_layer_disabled, null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

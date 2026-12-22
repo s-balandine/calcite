@@ -4,6 +4,11 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param loading When `true`, a busy indicator is displayed.
+#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
+#'
 #' @details
 #' ## Properties
 
@@ -22,14 +27,12 @@
 #'  |:-----------------|:----------------------------------------------------------------|
 #'  |Default (unnamed) |A slot for adding custom content, primarily loading information. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param loading When `true`, a busy indicator is displayed.
-#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/scrim/)
+#'
 #' @examples
 #' calcite_scrim()
 calcite_scrim <- function(
@@ -40,8 +43,8 @@ calcite_scrim <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertFlag(loading, null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertFlag(loading, null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

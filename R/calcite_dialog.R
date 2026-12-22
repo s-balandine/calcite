@@ -4,6 +4,49 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param before_close Specifies a function to run before the component closes.
+#' @param close_disabled When `true`, disables the component's close button.
+#' @param description Specifies a description for the component.
+#' @param drag_enabled When `true`, the component is draggable.
+#' @param escape_disabled When `true`, disables the default close on escape behavior. By default, an open dialog can be dismissed by pressing the Esc key.
+#' @param focus_trap_disabled When `true` and `modal` is `false`, prevents focus trapping.
+#' @param focus_trap_options Specifies custom focus trap configuration on the component. - `"allowOutsideClick`" allows outside clicks. - `"initialFocus"` enables initial focus. - `"returnFocusOnDeactivate"` returns focus when not active. - `"extraContainers"` specifies additional focusable elements external to the trap, such as 3rd-party components appending elements to the document body. - `"setReturnFocus"` customizes the element to which focus is returned when the trap is deactivated. Return `false` to prevent focus return, or `undefined` to use the default behavior (returning focus to the element focused before activation).
+#' @param fullscreen_disabled When `true`, the component will not display at fullscreen, which may be desired in limited display areas, such as mobile devices.
+#' @param heading Specifies the component's heading text.
+#' @param heading_level Specifies the heading level number of the component's `heading` for proper document structure, without affecting visual styling.
+#' @param icon Specifies an icon to display.
+#' @param icon_flip_rtl When `true` and the element direction is right-to-left (`"rtl"`), flips the component's `icon`.
+#' @param kind Specifies the component's kind, which determines the top border styling.
+#' @param loading When `true`, a busy indicator is displayed.
+#' @param menu_open When `true`, the action menu items in the `header-menu-actions` slot are open.
+#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
+#' @param modal When `true`, displays a scrim blocking interaction underneath the component.
+#' @param open When `true`, displays and positions the component.
+#' @param outside_close_disabled When `true` and `modal` is `true`, disables the closing of the component when clicked outside.
+#' @param overlay_positioning Specifies the type of positioning to use for overlaid content. - `"absolute"` works for most cases - positioning the component inside of overflowing parent containers, which affects the container's layout. - `"fixed"` is used to escape an overflowing parent container, or when the reference element's `position` CSS property is `"fixed"`.
+#' @param placement Specifies the component's placement.
+#' @param resizable When `true`, the component is resizable.
+#' @param scale Specifies the size of the component.
+#' @param top_layer_disabled When `true` and the component is `open`, disables top layer placement. Only set this if you need complex z-index control or if top layer placement causes conflicts with third-party components.
+#' @param width Specifies the component's width.
+#' @param width_scale Specifies the component's width.
+#' @param custom_content A slot for displaying custom content. Will prevent the rendering of any default component UI, except for `box-shadow` and `corner-radius`.
+#' @param action_bar A slot for adding a `calcite-action-bar` to the component.
+#' @param alerts A slot for adding `calcite-alert`s to the component.
+#' @param content_bottom A slot for adding content below the unnamed (default) slot and - if populated - the `footer` slot.
+#' @param content_top A slot for adding content above the unnamed (default) slot and - if populated - below the `action-bar` slot.
+#' @param header_actions_start A slot for adding actions or content to the starting side of the component's header.
+#' @param header_actions_end A slot for adding actions or content to the ending side of the component's header.
+#' @param header_content A slot for adding custom content to the component's header.
+#' @param header_top A slot for adding custom content above the header actions and content.
+#' @param header_menu_actions A slot for adding an overflow menu with actions inside a `calcite-dropdown`.
+#' @param fab A slot for adding a `calcite-fab` (floating action button) to perform an action.
+#' @param footer A slot for adding custom content to the component's footer. Should not be used with the `footer-start` or `footer-end` slots.
+#' @param footer_end A slot for adding a trailing footer custom content. Should not be used with the `footer` slot.
+#' @param footer_start A slot for adding a leading footer custom content. Should not be used with the `footer` slot.
+#'
 #' @details
 #' ## Properties
 
@@ -74,52 +117,12 @@
 #'  |footer-end           |A slot for adding a trailing footer custom content. Should not be used with the `footer` slot.                                             |
 #'  |footer-start         |A slot for adding a leading footer custom content. Should not be used with the `footer` slot.                                              |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param before_close Specifies a function to run before the component closes.
-#' @param close_disabled When `true`, disables the component's close button.
-#' @param description Specifies a description for the component.
-#' @param drag_enabled When `true`, the component is draggable.
-#' @param escape_disabled When `true`, disables the default close on escape behavior. By default, an open dialog can be dismissed by pressing the Esc key.
-#' @param focus_trap_disabled When `true` and `modal` is `false`, prevents focus trapping.
-#' @param focus_trap_options Specifies custom focus trap configuration on the component.
-#' @param fullscreen_disabled When `true`, the component will not display at fullscreen, which may be desired in limited display areas, such as mobile devices.
-#' @param heading Specifies the component's heading text.
-#' @param heading_level Specifies the heading level number of the component's `heading` for proper document structure, without affecting visual styling.
-#' @param icon Specifies an icon to display.
-#' @param icon_flip_rtl When `true` and the element direction is right-to-left (`"rtl"`), flips the component's `icon`.
-#' @param kind Specifies the component's kind, which determines the top border styling.
-#' @param loading When `true`, a busy indicator is displayed.
-#' @param menu_open When `true`, the action menu items in the `header-menu-actions` slot are open.
-#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
-#' @param modal When `true`, displays a scrim blocking interaction underneath the component.
-#' @param open When `true`, displays and positions the component.
-#' @param outside_close_disabled When `true` and `modal` is `true`, disables the closing of the component when clicked outside.
-#' @param overlay_positioning Specifies the type of positioning to use for overlaid content.
-#' @param placement Specifies the component's placement.
-#' @param resizable When `true`, the component is resizable.
-#' @param scale Specifies the size of the component.
-#' @param top_layer_disabled When `true` and the component is `open`, disables top layer placement. Only set this if you need complex z-index control or if top layer placement causes conflicts with third-party components.
-#' @param width Specifies the component's width.
-#' @param width_scale Specifies the component's width.
-#' @param custom_content A slot for displaying custom content. Will prevent the rendering of any default component UI, except for `box-shadow` and `corner-radius`.
-#' @param action_bar A slot for adding a `calcite-action-bar` to the component.
-#' @param alerts A slot for adding `calcite-alert`s to the component.
-#' @param content_bottom A slot for adding content below the unnamed (default) slot and - if populated - the `footer` slot.
-#' @param content_top A slot for adding content above the unnamed (default) slot and - if populated - below the `action-bar` slot.
-#' @param header_actions_start A slot for adding actions or content to the starting side of the component's header.
-#' @param header_actions_end A slot for adding actions or content to the ending side of the component's header.
-#' @param header_content A slot for adding custom content to the component's header.
-#' @param header_top A slot for adding custom content above the header actions and content.
-#' @param header_menu_actions A slot for adding an overflow menu with actions inside a `calcite-dropdown`.
-#' @param fab A slot for adding a `calcite-fab` (floating action button) to perform an action.
-#' @param footer A slot for adding custom content to the component's footer. Should not be used with the `footer-start` or `footer-end` slots.
-#' @param footer_end A slot for adding a trailing footer custom content. Should not be used with the `footer` slot.
-#' @param footer_start A slot for adding a leading footer custom content. Should not be used with the `footer` slot.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/dialog/)
+#'
 #' @examples
 #' calcite_dialog(
 #'   description = 'example',
@@ -188,27 +191,26 @@ calcite_dialog <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertFlag(close_disabled, null.ok = TRUE)
-  checkmate::assertString(description, null.ok = TRUE)
-  checkmate::assertFlag(drag_enabled, null.ok = TRUE)
-  checkmate::assertFlag(escape_disabled, null.ok = TRUE)
-  checkmate::assertFlag(focus_trap_disabled, null.ok = TRUE)
-  checkmate::assertFlag(fullscreen_disabled, null.ok = TRUE)
-  checkmate::assertString(heading, null.ok = TRUE)
-  checkmate::assertChoice(heading_level, choices = c("1", "2", "3", "4", "5", "6"), null.ok = TRUE)
-  checkmate::assertString(icon, null.ok = TRUE)
-  checkmate::assertFlag(icon_flip_rtl, null.ok = TRUE)
-  checkmate::assertFlag(loading, null.ok = TRUE)
-  checkmate::assertFlag(menu_open, null.ok = TRUE)
-  checkmate::assertFlag(modal, null.ok = TRUE)
-  checkmate::assertFlag(open, null.ok = TRUE)
-  checkmate::assertFlag(outside_close_disabled, null.ok = TRUE)
-  checkmate::assertChoice(overlay_positioning, choices = c("absolute", "fixed"), null.ok = TRUE)
-  checkmate::assertFlag(resizable, null.ok = TRUE)
-  checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
-  checkmate::assertFlag(top_layer_disabled, null.ok = TRUE)
-  checkmate::assertChoice(width_scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertFlag(close_disabled, null.ok = TRUE)
+checkmate::assertString(description, null.ok = TRUE)
+checkmate::assertFlag(drag_enabled, null.ok = TRUE)
+checkmate::assertFlag(escape_disabled, null.ok = TRUE)
+checkmate::assertFlag(focus_trap_disabled, null.ok = TRUE)
+checkmate::assertFlag(fullscreen_disabled, null.ok = TRUE)
+checkmate::assertString(heading, null.ok = TRUE)
+checkmate::assertChoice(heading_level, choices = c("1", "2", "3", "4", "5", "6"), null.ok = TRUE)
+checkmate::assertFlag(icon_flip_rtl, null.ok = TRUE)
+checkmate::assertFlag(loading, null.ok = TRUE)
+checkmate::assertFlag(menu_open, null.ok = TRUE)
+checkmate::assertFlag(modal, null.ok = TRUE)
+checkmate::assertFlag(open, null.ok = TRUE)
+checkmate::assertFlag(outside_close_disabled, null.ok = TRUE)
+checkmate::assertChoice(overlay_positioning, choices = c("absolute", "fixed"), null.ok = TRUE)
+checkmate::assertFlag(resizable, null.ok = TRUE)
+checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertFlag(top_layer_disabled, null.ok = TRUE)
+checkmate::assertChoice(width_scale, choices = c("s", "m", "l"), null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

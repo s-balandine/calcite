@@ -4,6 +4,20 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param label When `navigationAction` is `true`, specifies an accessible label for the `calcite-action`.
+#' @param navigation_action When `true`, displays a `calcite-action` and emits a `calciteNavActionSelect` event on selection change.
+#' @param scale Specifies the size of the component.
+#' @param logo A slot for adding a `calcite-logo` component to the primary navigation level.
+#' @param user A slot for adding a `calcite-user` component to the primary navigation level.
+#' @param progress A slot for adding a `calcite-progress` component to the primary navigation level.
+#' @param content_start A slot for adding a `calcite-menu`, `calcite-action`, or other interactive elements in the start position of any navigation level.
+#' @param content_center A slot for adding a `calcite-menu`, `calcite-action`, or other interactive elements in the center position of the primary navigation level.
+#' @param content_end A slot for adding a `calcite-menu`, `calcite-action`, or other interactive elements in the end position of any navigation level.
+#' @param navigation_secondary A slot for adding a `calcite-navigation` component in the secondary navigation level. Components rendered here will not display `calcite-navigation-logo` or `calcite-navigation-user` components.
+#' @param navigation_tertiary A slot for adding a `calcite-navigation` component in the tertiary navigation level. Components rendered here will not display `calcite-navigation-logo` or `calcite-navigation-user` components.
+#'
 #' @details
 #' ## Properties
 
@@ -39,23 +53,12 @@
 #'  |navigation-secondary |A slot for adding a `calcite-navigation` component in the secondary navigation level. Components rendered here will not display `calcite-navigation-logo` or `calcite-navigation-user` components. |
 #'  |navigation-tertiary  |A slot for adding a `calcite-navigation` component in the tertiary navigation level.  Components rendered here will not display `calcite-navigation-logo` or `calcite-navigation-user` components. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param label When `navigationAction` is `true`, specifies an accessible label for the `calcite-action`.
-#' @param navigation_action When `true`, displays a `calcite-action` and emits a `calciteNavActionSelect` event on selection change.
-#' @param scale Specifies the size of the component.
-#' @param logo A slot for adding a `calcite-logo` component to the primary navigation level.
-#' @param user A slot for adding a `calcite-user` component to the primary navigation level.
-#' @param progress A slot for adding a `calcite-progress` component to the primary navigation level.
-#' @param content_start A slot for adding a `calcite-menu`, `calcite-action`, or other interactive elements in the start position of any navigation level.
-#' @param content_center A slot for adding a `calcite-menu`, `calcite-action`, or other interactive elements in the center position of the primary navigation level.
-#' @param content_end A slot for adding a `calcite-menu`, `calcite-action`, or other interactive elements in the end position of any navigation level.
-#' @param navigation_secondary A slot for adding a `calcite-navigation` component in the secondary navigation level. Components rendered here will not display `calcite-navigation-logo` or `calcite-navigation-user` components.
-#' @param navigation_tertiary A slot for adding a `calcite-navigation` component in the tertiary navigation level. Components rendered here will not display `calcite-navigation-logo` or `calcite-navigation-user` components.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/navigation/)
+#'
 #' @examples
 #' calcite_navigation(
 #'   label = 'example',
@@ -86,10 +89,10 @@ calcite_navigation <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertString(label, null.ok = TRUE)
-  checkmate::assertFlag(navigation_action, null.ok = TRUE)
-  checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertString(label, null.ok = TRUE)
+checkmate::assertFlag(navigation_action, null.ok = TRUE)
+checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

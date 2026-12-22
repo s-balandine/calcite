@@ -4,6 +4,18 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param disabled When `true`, prevents interaction and decreases the component's opacity.
+#' @param filtered_items The component's resulting items after filtering.
+#' @param filter_props When `value` is an object, specifies the properties to match against when filtering. If not set, all properties will be matched.
+#' @param items Specifies the items to filter. The component uses the values as the starting point, and returns items that contain the string entered in the input, using a partial match and recursive search. This property is needed to conduct filtering.
+#' @param label Specifies an accessible label for the component.
+#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
+#' @param placeholder Specifies the component's input placeholder text.
+#' @param scale Specifies the size of the component.
+#' @param value The component's value.
+#'
 #' @details
 #' ## Properties
 
@@ -29,21 +41,12 @@
 #'  |:-------------------|:-----------------------------------|
 #'  |calciteFilterChange |Fires when the filter text changes. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param disabled When `true`, prevents interaction and decreases the component's opacity.
-#' @param filtered_items The component's resulting items after filtering.
-#' @param filter_props When `value` is an object, specifies the properties to match against when filtering. If not set, all properties will be matched.
-#' @param items Specifies the items to filter. The component uses the values as the starting point, and returns items that contain the string entered in the input, using a partial match and recursive search. This ...
-#' @param label Specifies an accessible label for the component.
-#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
-#' @param placeholder Specifies the component's input placeholder text.
-#' @param scale Specifies the size of the component.
-#' @param value The component's value.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/filter/)
+#'
 #' @examples
 #' calcite_filter(
 #'   disabled = TRUE,
@@ -65,12 +68,12 @@ calcite_filter <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertFlag(disabled, null.ok = TRUE)
-  checkmate::assertString(label, null.ok = TRUE)
-  checkmate::assertString(placeholder, null.ok = TRUE)
-  checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
-  checkmate::assertString(value, null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertFlag(disabled, null.ok = TRUE)
+checkmate::assertString(label, null.ok = TRUE)
+checkmate::assertString(placeholder, null.ok = TRUE)
+checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertString(value, null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

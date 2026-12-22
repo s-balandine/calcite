@@ -4,6 +4,16 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param group_separator When `true`, number values are displayed with a group separator corresponding to the language and country format.
+#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
+#' @param numbering_system Specifies the Unicode numeral system used by the component for localization.
+#' @param page_size Specifies the number of items per page.
+#' @param scale Specifies the size of the component.
+#' @param start_item Specifies the starting item number.
+#' @param total_items Specifies the total number of items.
+#'
 #' @details
 #' ## Properties
 
@@ -27,19 +37,12 @@
 #'  |:-----------------------|:-------------------------------------|
 #'  |calcitePaginationChange |Emits when the selected page changes. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param group_separator When `true`, number values are displayed with a group separator corresponding to the language and country format.
-#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
-#' @param numbering_system Specifies the Unicode numeral system used by the component for localization.
-#' @param page_size Specifies the number of items per page.
-#' @param scale Specifies the size of the component.
-#' @param start_item Specifies the starting item number.
-#' @param total_items Specifies the total number of items.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/pagination/)
+#'
 #' @examples
 #' calcite_pagination(
 #'   scale = 'm'
@@ -57,13 +60,13 @@ calcite_pagination <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertFlag(group_separator, null.ok = TRUE)
-  checkmate::assertChoice(numbering_system, choices = c("arab", "arabext", "latn"), null.ok = TRUE)
-  checkmate::assertNumber(page_size, null.ok = TRUE)
-  checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
-  checkmate::assertNumber(start_item, null.ok = TRUE)
-  checkmate::assertNumber(total_items, null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertFlag(group_separator, null.ok = TRUE)
+checkmate::assertChoice(numbering_system, choices = c("arab", "arabext", "latn"), null.ok = TRUE)
+checkmate::assertNumber(page_size, null.ok = TRUE)
+checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertNumber(start_item, null.ok = TRUE)
+checkmate::assertNumber(total_items, null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

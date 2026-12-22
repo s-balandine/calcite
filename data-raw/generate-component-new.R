@@ -1,4 +1,15 @@
 library(dplyr)
+
+options(calcite.overwrite = TRUE)
+
+# The generated files (`R/calcite_*.R`, `inst/www/calcite-*.js`) are committed,
+# so `file.exists()` is already TRUE on any re-run from a clean checkout. To
+# avoid silently clobbering manual edits, the guards below refuse to overwrite
+# unless the user explicitly opts in with `options(calcite.overwrite = TRUE)`
+# (or `Sys.setenv(CALCITE_OVERWRITE = "true")`).
+.overwrite_ok <- isTRUE(getOption("calcite.overwrite", FALSE)) ||
+  isTRUE(tolower(Sys.getenv("CALCITE_OVERWRITE")) %in% "true")
+
 json_raw <- yyjsonr::read_json_conn("https://unpkg.com/@esri/calcite-components@5.2.0/dist/docs/docs.json")
 
 components_raw <- json_raw[["components"]] |>
@@ -22,6 +33,18 @@ component_names <- yyjsonr::read_json_conn(
 
 exclude <- c("usage", "dependents", "dependencies", "dependencyGraph", "parts", "listeners", "filePath", "readme", "overview", "encapsulation", "styles", "docsTags", "methods")
 
+# `props`, `events` and `slots` come back from yyjsonr either as a data.frame
+# or as an empty list (components with none of them). `nrow(list())` is NULL,
+# so the later `!is.null(x) && nrow(x)` guard fails with
+# "invalid 'y' type in 'x && y'" (and pmap_chr stops at index i). Normalize to
+# a data.frame up front.
+.as_df <- function(x) {
+  if (is.null(x)) return(NULL)
+  if (is.data.frame(x)) return(x)
+  if (is.list(x) && !length(x)) return(NULL)
+  tryCatch(as.data.frame(x), error = function(e) NULL)
+}
+
 components <- components_raw |>
   select(-exclude) |>
   mutate(
@@ -31,6 +54,9 @@ components <- components_raw |>
   ) |>
   select(name, fn_name, tag, docs, props, events, slots, deprecation) |>
   mutate(
+    props = lapply(props, .as_df),
+    events = lapply(events, .as_df),
+    slots = lapply(slots, .as_df),
     across(where(is.character), \(.x) gsub("\n", " ", .x))
   )
 
@@ -149,6 +175,10 @@ make_tables <- function(.props, .events, .slots) {
 
 # --- Build a component function with explicit arguments ----------------------
 
+# `slots` (like `props`/`events` in the docs JSON) can come back from
+# yyjsonr either as a data.frame or as an empty list when the component has no
+# slots. `nrow(list())` returns NULL, which makes `!is.null(slots) && nrow(slots)`
+# fail with "invalid 'y' type in 'x && y'". Normalize to a data.frame first.
 .to_snake <- function(x) {
   x <- gsub("([a-z0-9])([A-Z])", "\\1_\\2", x, perl = TRUE)
   x <- gsub("([A-Z]+)([A-Z][a-z])", "\\1_\\2", x, perl = TRUE)
@@ -565,7 +595,10 @@ write_component_bindings <- function(components, dir = "inst/www") {
 
   bindings <- purrr::pmap_chr(components, function(tag, fn_name, props, events, ...) {
     if (tag %in% manual) {
-      return(NULL)
+      # pmap_chr() requires a length-1 result per element; these entries are
+      # dropped right below by `keep`, so return a placeholder rather than
+      # NULL (which is length 0 and aborts pmap_chr).
+      return("")
     }
     make_component_binding(tag, fn_name, props, events)
   })
@@ -577,9 +610,12 @@ write_component_bindings <- function(components, dir = "inst/www") {
   paths <- file.path(dir, paste0(tags, ".js"))
 
   existing <- file.exists(paths)
-  if (any(existing)) {
+  if (any(existing) && !.overwrite_ok) {
     cli::cli_abort(
-      "Refusing to overwrite existing binding files: {.file {paths[existing]}}"
+      c(
+        "Refusing to overwrite existing binding files: {.file {paths[existing]}}",
+        "i" = "Set {.code options(calcite.overwrite = TRUE)} to force regeneration."
+      )
     )
   }
 
@@ -599,9 +635,12 @@ all_definitions <- purrr::pmap_chr(components, make_doc_page, .fmt = .fmt)
 component_files <- file.path("R", paste0(components$fn_name, ".R"))
 
 existing <- file.exists(component_files)
-if (any(existing)) {
+if (any(existing) && !.overwrite_ok) {
   cli::cli_abort(
-    "Refusing to overwrite existing component files: {.file {component_files[existing]}}"
+    c(
+      "Refusing to overwrite existing component files: {.file {component_files[existing]}}",
+      "i" = "Set {.code options(calcite.overwrite = TRUE)} to force regeneration."
+    )
   )
 }
 

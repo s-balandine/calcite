@@ -4,6 +4,43 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param alignment Specifies the text alignment of the component's value.
+#' @param autocomplete Specifies the type of content to autocomplete, for use in forms. Read the native attribute's documentation on MDN for more info.
+#' @param disabled When `true`, interaction is prevented and the component is displayed with lower opacity.
+#' @param flip_placements Specifies the component's fallback `placement` for slotted content when its initial or specified `placement` has insufficient space available.
+#' @param form Specifies the `id` of the component's associated form. When not set, the component is associated with its ancestor form element, if one exists.
+#' @param icon When `true` or not set, shows a default recommended icon. Alternatively, pass a Calcite UI Icon name to display a specific icon. To hide the default icon, set the property to `false` using JavaScript.
+#' @param icon_flip_rtl When `true`, the icon will be flipped when the element direction is right-to-left (`"rtl"`).
+#' @param input_value Specifies the text typed into the component and is used to filter slotted `autocomplete-item`s.
+#' @param label Specifies an accessible label for the component.
+#' @param label_text Specifies the component's label text.
+#' @param loading When `true`, a busy indicator is displayed.
+#' @param max_length When the component resides in a form, specifies the maximum length of text for the component's value.
+#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
+#' @param min_length When the component resides in a form, specifies the minimum length of text for the component's value.
+#' @param name Specifies the name of the component. Required to pass the component's `value` on form submission.
+#' @param open When `true`, displays and positions the component.
+#' @param overlay_positioning Specifies the type of positioning to use for overlaid content. - `"absolute"` works for most cases - positioning the component inside of overflowing parent containers, which affects the container's layout. - `"fixed"` is used to escape an overflowing parent container, or when the reference element's `position` CSS property is `"fixed"`.
+#' @param pattern When the component resides in a form, specifies a regular expression (regex) pattern the component's `value` must match for validation. Read the native attribute's documentation on MDN for more info.
+#' @param placeholder Specifies placeholder text for the component.
+#' @param placement Determines where the component will be positioned relative to the container element.
+#' @param prefix_text Specifies the component's prefix text.
+#' @param read_only When `true`, the component's value can be read, but cannot be modified.
+#' @param required When `true` and the component resides in a form, the component must have a value in order for the form to submit.
+#' @param scale Specifies the size of the component.
+#' @param status Specifies the status of the input field, which determines message and icons.
+#' @param suffix_text Specifies the component's suffix text.
+#' @param top_layer_disabled When `true` and the component is `open`, disables top layer placement. Only set this if you need complex z-index control or if top layer placement causes conflicts with third-party components.
+#' @param validation_icon Specifies the validation icon to display under the component.
+#' @param validation_message Specifies the validation message to display under the component.
+#' @param validity The component's current validation state.
+#' @param value Specifies the value of the selected `autocomplete-item`. When the component resides in a form, the `value` is submitted with the form.
+#' @param content_bottom A slot for adding content below `calcite-autocomplete-item` elements.
+#' @param content_top A slot for adding content above `calcite-autocomplete-item` elements.
+#' @param label_content A slot for rendering content next to the component's `labelText`.
+#'
 #' @details
 #' ## Properties
 
@@ -68,46 +105,12 @@
 #'  |content-top       |A slot for adding content above `calcite-autocomplete-item` elements. |
 #'  |label-content     |A slot for rendering content next to the component's `labelText`.     |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param alignment Specifies the text alignment of the component's value.
-#' @param autocomplete Specifies the type of content to autocomplete, for use in forms. Read the native attribute's documentation on MDN for more info.
-#' @param disabled When `true`, interaction is prevented and the component is displayed with lower opacity.
-#' @param flip_placements Specifies the component's fallback `placement` for slotted content when its initial or specified `placement` has insufficient space available.
-#' @param form Specifies the `id` of the component's associated form. When not set, the component is associated with its ancestor form element, if one exists.
-#' @param icon When `true` or not set, shows a default recommended icon. Alternatively, pass a Calcite UI Icon name to display a specific icon. To hide the default icon, set the property to `false` using JavaScript.
-#' @param icon_flip_rtl When `true`, the icon will be flipped when the element direction is right-to-left (`"rtl"`).
-#' @param input_value Specifies the text typed into the component and is used to filter slotted `autocomplete-item`s.
-#' @param label Specifies an accessible label for the component.
-#' @param label_text Specifies the component's label text.
-#' @param loading When `true`, a busy indicator is displayed.
-#' @param max_length When the component resides in a form, specifies the maximum length of text for the component's value.
-#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
-#' @param min_length When the component resides in a form, specifies the minimum length of text for the component's value.
-#' @param name Specifies the name of the component. Required to pass the component's `value` on form submission.
-#' @param open When `true`, displays and positions the component.
-#' @param overlay_positioning Specifies the type of positioning to use for overlaid content.
-#' @param pattern When the component resides in a form, specifies a regular expression (regex) pattern the component's `value` must match for validation. Read the native attribute's documentation on MDN for more info.
-#' @param placeholder Specifies placeholder text for the component.
-#' @param placement Determines where the component will be positioned relative to the container element.
-#' @param prefix_text Specifies the component's prefix text.
-#' @param read_only When `true`, the component's value can be read, but cannot be modified.
-#' @param required When `true` and the component resides in a form, the component must have a value in order for the form to submit.
-#' @param scale Specifies the size of the component.
-#' @param status Specifies the status of the input field, which determines message and icons.
-#' @param suffix_text Specifies the component's suffix text.
-#' @param top_layer_disabled When `true` and the component is `open`, disables top layer placement. Only set this if you need complex z-index control or if top layer placement causes conflicts with third-party components.
-#' @param validation_icon Specifies the validation icon to display under the component.
-#' @param validation_message Specifies the validation message to display under the component.
-#' @param validity The component's current validation state.
-#' @param value Specifies the value of the selected `autocomplete-item`. When the component resides in a form, the `value` is submitted with the form.
-#' @param content_bottom A slot for adding content below `calcite-autocomplete-item` elements.
-#' @param content_top A slot for adding content above `calcite-autocomplete-item` elements.
-#' @param label_content A slot for rendering content next to the component's `labelText`.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/autocomplete/)
+#'
 #' @examples
 #' calcite_autocomplete(
 #'   disabled = TRUE,
@@ -159,31 +162,31 @@ calcite_autocomplete <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertFlag(disabled, null.ok = TRUE)
-  checkmate::assertString(form, null.ok = TRUE)
-  checkmate::assertFlag(icon_flip_rtl, null.ok = TRUE)
-  checkmate::assertString(input_value, null.ok = TRUE)
-  checkmate::assertString(label, null.ok = TRUE)
-  checkmate::assertString(label_text, null.ok = TRUE)
-  checkmate::assertFlag(loading, null.ok = TRUE)
-  checkmate::assertNumber(max_length, null.ok = TRUE)
-  checkmate::assertNumber(min_length, null.ok = TRUE)
-  checkmate::assertString(name, null.ok = TRUE)
-  checkmate::assertFlag(open, null.ok = TRUE)
-  checkmate::assertChoice(overlay_positioning, choices = c("absolute", "fixed"), null.ok = TRUE)
-  checkmate::assertString(pattern, null.ok = TRUE)
-  checkmate::assertString(placeholder, null.ok = TRUE)
-  checkmate::assertChoice(placement, choices = c("top", "top-start", "top-end", "bottom", "bottom-start", "bottom-end", "left", "left-start", "left-end", "right", "right-start", "right-end"), null.ok = TRUE)
-  checkmate::assertString(prefix_text, null.ok = TRUE)
-  checkmate::assertFlag(read_only, null.ok = TRUE)
-  checkmate::assertFlag(required, null.ok = TRUE)
-  checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
-  checkmate::assertChoice(status, choices = c("invalid", "valid", "idle"), null.ok = TRUE)
-  checkmate::assertString(suffix_text, null.ok = TRUE)
-  checkmate::assertFlag(top_layer_disabled, null.ok = TRUE)
-  checkmate::assertString(validation_message, null.ok = TRUE)
-  checkmate::assertString(value, null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertFlag(disabled, null.ok = TRUE)
+checkmate::assertString(form, null.ok = TRUE)
+checkmate::assertFlag(icon_flip_rtl, null.ok = TRUE)
+checkmate::assertString(input_value, null.ok = TRUE)
+checkmate::assertString(label, null.ok = TRUE)
+checkmate::assertString(label_text, null.ok = TRUE)
+checkmate::assertFlag(loading, null.ok = TRUE)
+checkmate::assertNumber(max_length, null.ok = TRUE)
+checkmate::assertNumber(min_length, null.ok = TRUE)
+checkmate::assertString(name, null.ok = TRUE)
+checkmate::assertFlag(open, null.ok = TRUE)
+checkmate::assertChoice(overlay_positioning, choices = c("absolute", "fixed"), null.ok = TRUE)
+checkmate::assertString(pattern, null.ok = TRUE)
+checkmate::assertString(placeholder, null.ok = TRUE)
+checkmate::assertChoice(placement, choices = c("top", "top-start", "top-end", "bottom", "bottom-start", "bottom-end", "left", "left-start", "left-end", "right", "right-start", "right-end"), null.ok = TRUE)
+checkmate::assertString(prefix_text, null.ok = TRUE)
+checkmate::assertFlag(read_only, null.ok = TRUE)
+checkmate::assertFlag(required, null.ok = TRUE)
+checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertChoice(status, choices = c("invalid", "valid", "idle"), null.ok = TRUE)
+checkmate::assertString(suffix_text, null.ok = TRUE)
+checkmate::assertFlag(top_layer_disabled, null.ok = TRUE)
+checkmate::assertString(validation_message, null.ok = TRUE)
+checkmate::assertString(value, null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

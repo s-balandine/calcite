@@ -4,6 +4,16 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param hour_format Specifies the component's hour format. - `"user"` displays the user's locale format. - `"12"` displays a 12-hour format. - `"24"` displays a 24-hour format.
+#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
+#' @param numbering_system Specifies the Unicode numeral system used by the component for localization.
+#' @param scale Specifies the component's size.
+#' @param step Specifies the granularity the `value` must adhere to (in seconds).
+#' @param time Component property.
+#' @param value The component's value in UTC (always 24-hour format).
+#'
 #' @details
 #' ## Properties
 
@@ -27,19 +37,12 @@
 #'  |:-----------------------|:----------------------------------------------|
 #'  |calciteTimePickerChange |Fires when a user changes the component's time |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param hour_format Specifies the component's hour format. - `"user"` displays the user's locale format. - `"12"` displays a 12-hour format. - `"24"` displays a 24-hour format.
-#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
-#' @param numbering_system Specifies the Unicode numeral system used by the component for localization.
-#' @param scale Specifies the component's size.
-#' @param step Specifies the granularity the `value` must adhere to (in seconds).
-#' @param time Component property.
-#' @param value The component's value in UTC (always 24-hour format).
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/time-picker/)
+#'
 #' @examples
 #' calcite_time_picker(
 #'   scale = 'm'
@@ -57,11 +60,11 @@ calcite_time_picker <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertChoice(hour_format, choices = c("user", "12", "24"), null.ok = TRUE)
-  checkmate::assertChoice(numbering_system, choices = c("arab", "arabext", "latn"), null.ok = TRUE)
-  checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
-  checkmate::assertNumber(step, null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertChoice(hour_format, choices = c("user", "12", "24"), null.ok = TRUE)
+checkmate::assertChoice(numbering_system, choices = c("arab", "arabext", "latn"), null.ok = TRUE)
+checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertNumber(step, null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

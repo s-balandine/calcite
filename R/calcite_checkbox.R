@@ -4,6 +4,22 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param checked When `true`, the component is checked.
+#' @param disabled When `true`, interaction is prevented and the component is displayed with lower opacity.
+#' @param form Specifies the `id` of the component's associated form. When not set, the component is associated with its ancestor form element, if one exists.
+#' @param indeterminate When `true`, the component is initially indeterminate, which is independent from its `checked` value. The state is visual only, and can look different across browsers.
+#' @param label Specifies an accessible label for the component.
+#' @param label_text Specifies the component's label text.
+#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
+#' @param name Specifies the name of the component. Required to pass the component's `value` on form submission.
+#' @param required When `true` and the component resides in a form, the component must have a value in order for the form to submit.
+#' @param scale Specifies the size of the component.
+#' @param status Specifies the status of the input field, which determines message and icons.
+#' @param validity The component's current validation state.
+#' @param value The component's value.
+#'
 #' @details
 #' ## Properties
 
@@ -33,25 +49,12 @@
 #'  |:---------------------|:----------------------------------------------------|
 #'  |calciteCheckboxChange |Fires when the component's `checked` status changes. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param checked When `true`, the component is checked.
-#' @param disabled When `true`, interaction is prevented and the component is displayed with lower opacity.
-#' @param form Specifies the `id` of the component's associated form. When not set, the component is associated with its ancestor form element, if one exists.
-#' @param indeterminate When `true`, the component is initially indeterminate, which is independent from its `checked` value. The state is visual only, and can look different across browsers.
-#' @param label Specifies an accessible label for the component.
-#' @param label_text Specifies the component's label text.
-#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
-#' @param name Specifies the name of the component. Required to pass the component's `value` on form submission.
-#' @param required When `true` and the component resides in a form, the component must have a value in order for the form to submit.
-#' @param scale Specifies the size of the component.
-#' @param status Specifies the status of the input field, which determines message and icons.
-#' @param validity The component's current validation state.
-#' @param value The component's value.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/checkbox/)
+#'
 #' @examples
 #' calcite_checkbox(
 #'   disabled = TRUE,
@@ -77,17 +80,17 @@ calcite_checkbox <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertFlag(checked, null.ok = TRUE)
-  checkmate::assertFlag(disabled, null.ok = TRUE)
-  checkmate::assertString(form, null.ok = TRUE)
-  checkmate::assertFlag(indeterminate, null.ok = TRUE)
-  checkmate::assertString(label, null.ok = TRUE)
-  checkmate::assertString(label_text, null.ok = TRUE)
-  checkmate::assertString(name, null.ok = TRUE)
-  checkmate::assertFlag(required, null.ok = TRUE)
-  checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
-  checkmate::assertChoice(status, choices = c("invalid", "valid", "idle"), null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertFlag(checked, null.ok = TRUE)
+checkmate::assertFlag(disabled, null.ok = TRUE)
+checkmate::assertString(form, null.ok = TRUE)
+checkmate::assertFlag(indeterminate, null.ok = TRUE)
+checkmate::assertString(label, null.ok = TRUE)
+checkmate::assertString(label_text, null.ok = TRUE)
+checkmate::assertString(name, null.ok = TRUE)
+checkmate::assertFlag(required, null.ok = TRUE)
+checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertChoice(status, choices = c("invalid", "valid", "idle"), null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

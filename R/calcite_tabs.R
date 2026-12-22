@@ -4,6 +4,15 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param bordered When `true`, displays the component with a folder style menu.
+#' @param last_tab_closable When `true`, allows the last visible closable tab to keep its close button.
+#' @param layout Specifies the layout of the `calcite-tab-nav`, justifying the `calcite-tab-title`s to the start (`"inline"`), or across and centered (`"center"`).
+#' @param position Specifies the position of `calcite-tab-nav` and `calcite-tab-title` components in relation to the `calcite-tabs`.
+#' @param scale Specifies the size of the component.
+#' @param title_group A slot for adding a `calcite-tab-nav`.
+#'
 #' @details
 #' ## Properties
 
@@ -26,18 +35,12 @@
 #'  |Default (unnamed) |A slot for adding `calcite-tab`s.      |
 #'  |title-group       |A slot for adding a `calcite-tab-nav`. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param bordered When `true`, displays the component with a folder style menu.
-#' @param last_tab_closable When `true`, allows the last visible closable tab to keep its close button.
-#' @param layout Specifies the layout of the `calcite-tab-nav`, justifying the `calcite-tab-title`s to the start (`"inline"`), or across and centered (`"center"`).
-#' @param position Specifies the position of `calcite-tab-nav` and `calcite-tab-title` components in relation to the `calcite-tabs`.
-#' @param scale Specifies the size of the component.
-#' @param title_group A slot for adding a `calcite-tab-nav`.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/tabs/)
+#'
 #' @examples
 #' calcite_tabs(
 #'   scale = 'm',
@@ -55,12 +58,12 @@ calcite_tabs <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertFlag(bordered, null.ok = TRUE)
-  checkmate::assertFlag(last_tab_closable, null.ok = TRUE)
-  checkmate::assertChoice(layout, choices = c("inline", "center"), null.ok = TRUE)
-  checkmate::assertChoice(position, choices = c("top", "bottom"), null.ok = TRUE)
-  checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertFlag(bordered, null.ok = TRUE)
+checkmate::assertFlag(last_tab_closable, null.ok = TRUE)
+checkmate::assertChoice(layout, choices = c("inline", "center"), null.ok = TRUE)
+checkmate::assertChoice(position, choices = c("top", "bottom"), null.ok = TRUE)
+checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

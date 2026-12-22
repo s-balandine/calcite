@@ -4,6 +4,11 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param disabled When `true`, interaction is prevented and the component is displayed with lower opacity.
+#' @param label Specifies an accessible label for the component.
+#'
 #' @details
 #' ## Properties
 
@@ -22,14 +27,12 @@
 #'  |:-----------------|:------------------------------------|
 #'  |Default (unnamed) |A slot for adding `calcite-option`s. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param disabled When `true`, interaction is prevented and the component is displayed with lower opacity.
-#' @param label Specifies an accessible label for the component.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/option-group/)
+#'
 #' @examples
 #' calcite_option_group(
 #'   disabled = TRUE,
@@ -43,9 +46,9 @@ calcite_option_group <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertFlag(disabled, null.ok = TRUE)
-  checkmate::assertString(label, null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertFlag(disabled, null.ok = TRUE)
+checkmate::assertString(label, null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

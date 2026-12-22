@@ -4,6 +4,44 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param calendars When `range` is `true`, specifies the number of calendars displayed.
+#' @param clearable When `true`, displays a clear button when the component has a value.
+#' @param disabled When `true`, prevents interaction and decreases the component's opacity.
+#' @param flip_placements Specifies the component's fallback `placement` for slotted content when its initial or specified `placement` has insufficient space available.
+#' @param focus_trap_disabled When `true`, prevents focus trapping.
+#' @param form Specifies the `id` of the component's associated form. When not set, the component is associated with its ancestor form element, if one exists.
+#' @param heading_level Specifies the heading level number of the component's `heading` for proper document structure, without affecting visual styling.
+#' @param label Specifies an accessible label for the component.
+#' @param label_text Specifies the component's label text.
+#' @param layout Defines the component's layout.
+#' @param max When the component resides in a form, specifies the latest allowed date ("yyyy-mm-dd").
+#' @param max_as_date Specifies the latest allowed date as a full date object.
+#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
+#' @param min When the component resides in a form, specifies the earliest allowed date ("yyyy-mm-dd").
+#' @param min_as_date Specifies the earliest allowed date as a full date object.
+#' @param month_style Specifies the component's month style.
+#' @param name Specifies the name of the component. Required to pass the component's `value` on form submission.
+#' @param numbering_system Specifies the Unicode numeral system used by the component for localization. This property cannot be dynamically changed.
+#' @param open When `true`, displays the `calcite-date-picker` component.
+#' @param overlay_positioning Specifies the type of positioning to use for overlaid content. - `"absolute"` works for most cases - positioning the component inside of overflowing parent containers, which affects the container's layout. - `"fixed"` is used to escape an overflowing parent container, or when the reference element's `position` CSS property is `"fixed"`.
+#' @param placeholder Specifies placeholder text for the component.
+#' @param placement Determines the `calcite-date-picker`'s placement relative to the input.
+#' @param proximity_selection_disabled When `true`, disables the default behavior on the third click of narrowing or extending the range. Instead starts a new range.
+#' @param range When `true`, activates a range for the component.
+#' @param read_only When `true`, the component's `value` can be read, but controls are not accessible and the `value` cannot be modified.
+#' @param required When `true` and the component resides in a form, the component must have a `value` in order for the form to submit.
+#' @param scale Specifies the size of the component.
+#' @param status Specifies the input field's status, which determines message and icons.
+#' @param top_layer_disabled When `true` and the component is `open`, disables top layer placement. Only set this if you need complex z-index control or if top layer placement causes conflicts with third-party components.
+#' @param validation_icon Specifies the validation icon to display under the component.
+#' @param validation_message Specifies the validation message to display under the component.
+#' @param validity The component's current validation state.
+#' @param value Selected date as a string in ISO format (`"yyyy-mm-dd"`).
+#' @param value_as_date The component's `value` as a full date object.
+#' @param label_content A slot for rendering content next to the component's `labelText`.
+#'
 #' @details
 #' ## Properties
 
@@ -66,47 +104,12 @@
 #'  |:-------------|:-----------------------------------------------------------------|
 #'  |label-content |A slot for rendering content next to the component's `labelText`. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param calendars When `range` is `true`, specifies the number of calendars displayed.
-#' @param clearable When `true`, displays a clear button when the component has a value.
-#' @param disabled When `true`, prevents interaction and decreases the component's opacity.
-#' @param flip_placements Specifies the component's fallback `placement` for slotted content when its initial or specified `placement` has insufficient space available.
-#' @param focus_trap_disabled When `true`, prevents focus trapping.
-#' @param form Specifies the `id` of the component's associated form. When not set, the component is associated with its ancestor form element, if one exists.
-#' @param heading_level Specifies the heading level number of the component's `heading` for proper document structure, without affecting visual styling.
-#' @param label Specifies an accessible label for the component.
-#' @param label_text Specifies the component's label text.
-#' @param layout Defines the component's layout.
-#' @param max When the component resides in a form, specifies the latest allowed date ("yyyy-mm-dd").
-#' @param max_as_date Specifies the latest allowed date as a full date object.
-#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
-#' @param min When the component resides in a form, specifies the earliest allowed date ("yyyy-mm-dd").
-#' @param min_as_date Specifies the earliest allowed date as a full date object.
-#' @param month_style Specifies the component's month style.
-#' @param name Specifies the name of the component. Required to pass the component's `value` on form submission.
-#' @param numbering_system Specifies the Unicode numeral system used by the component for localization. This property cannot be dynamically changed.
-#' @param open When `true`, displays the `calcite-date-picker` component.
-#' @param overlay_positioning Specifies the type of positioning to use for overlaid content.
-#' @param placeholder Specifies placeholder text for the component.
-#' @param placement Determines the `calcite-date-picker`'s placement relative to the input.
-#' @param proximity_selection_disabled When `true`, disables the default behavior on the third click of narrowing or extending the range. Instead starts a new range.
-#' @param range When `true`, activates a range for the component.
-#' @param read_only When `true`, the component's `value` can be read, but controls are not accessible and the `value` cannot be modified.
-#' @param required When `true` and the component resides in a form, the component must have a `value` in order for the form to submit.
-#' @param scale Specifies the size of the component.
-#' @param status Specifies the input field's status, which determines message and icons.
-#' @param top_layer_disabled When `true` and the component is `open`, disables top layer placement. Only set this if you need complex z-index control or if top layer placement causes conflicts with third-party components.
-#' @param validation_icon Specifies the validation icon to display under the component.
-#' @param validation_message Specifies the validation message to display under the component.
-#' @param validity The component's current validation state.
-#' @param value Selected date as a string in ISO format (`"yyyy-mm-dd"`).
-#' @param value_as_date The component's `value` as a full date object.
-#' @param label_content A slot for rendering content next to the component's `labelText`.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/input-date-picker/)
+#'
 #' @examples
 #' calcite_input_date_picker(
 #'   disabled = TRUE,
@@ -156,32 +159,32 @@ calcite_input_date_picker <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertFlag(clearable, null.ok = TRUE)
-  checkmate::assertFlag(disabled, null.ok = TRUE)
-  checkmate::assertFlag(focus_trap_disabled, null.ok = TRUE)
-  checkmate::assertString(form, null.ok = TRUE)
-  checkmate::assertChoice(heading_level, choices = c("1", "2", "3", "4", "5", "6"), null.ok = TRUE)
-  checkmate::assertString(label, null.ok = TRUE)
-  checkmate::assertString(label_text, null.ok = TRUE)
-  checkmate::assertChoice(layout, choices = c("horizontal", "vertical"), null.ok = TRUE)
-  checkmate::assertString(max, null.ok = TRUE)
-  checkmate::assertString(min, null.ok = TRUE)
-  checkmate::assertChoice(month_style, choices = c("abbreviated", "wide"), null.ok = TRUE)
-  checkmate::assertString(name, null.ok = TRUE)
-  checkmate::assertChoice(numbering_system, choices = c("arab", "arabext", "latn"), null.ok = TRUE)
-  checkmate::assertFlag(open, null.ok = TRUE)
-  checkmate::assertChoice(overlay_positioning, choices = c("absolute", "fixed"), null.ok = TRUE)
-  checkmate::assertString(placeholder, null.ok = TRUE)
-  checkmate::assertChoice(placement, choices = c("top", "top-start", "top-end", "bottom", "bottom-start", "bottom-end", "left", "left-start", "left-end", "right", "right-start", "right-end"), null.ok = TRUE)
-  checkmate::assertFlag(proximity_selection_disabled, null.ok = TRUE)
-  checkmate::assertFlag(range, null.ok = TRUE)
-  checkmate::assertFlag(read_only, null.ok = TRUE)
-  checkmate::assertFlag(required, null.ok = TRUE)
-  checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
-  checkmate::assertChoice(status, choices = c("invalid", "valid", "idle"), null.ok = TRUE)
-  checkmate::assertFlag(top_layer_disabled, null.ok = TRUE)
-  checkmate::assertString(validation_message, null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertFlag(clearable, null.ok = TRUE)
+checkmate::assertFlag(disabled, null.ok = TRUE)
+checkmate::assertFlag(focus_trap_disabled, null.ok = TRUE)
+checkmate::assertString(form, null.ok = TRUE)
+checkmate::assertChoice(heading_level, choices = c("1", "2", "3", "4", "5", "6"), null.ok = TRUE)
+checkmate::assertString(label, null.ok = TRUE)
+checkmate::assertString(label_text, null.ok = TRUE)
+checkmate::assertChoice(layout, choices = c("horizontal", "vertical"), null.ok = TRUE)
+checkmate::assertString(max, null.ok = TRUE)
+checkmate::assertString(min, null.ok = TRUE)
+checkmate::assertChoice(month_style, choices = c("abbreviated", "wide"), null.ok = TRUE)
+checkmate::assertString(name, null.ok = TRUE)
+checkmate::assertChoice(numbering_system, choices = c("arab", "arabext", "latn"), null.ok = TRUE)
+checkmate::assertFlag(open, null.ok = TRUE)
+checkmate::assertChoice(overlay_positioning, choices = c("absolute", "fixed"), null.ok = TRUE)
+checkmate::assertString(placeholder, null.ok = TRUE)
+checkmate::assertChoice(placement, choices = c("top", "top-start", "top-end", "bottom", "bottom-start", "bottom-end", "left", "left-start", "left-end", "right", "right-start", "right-end"), null.ok = TRUE)
+checkmate::assertFlag(proximity_selection_disabled, null.ok = TRUE)
+checkmate::assertFlag(range, null.ok = TRUE)
+checkmate::assertFlag(read_only, null.ok = TRUE)
+checkmate::assertFlag(required, null.ok = TRUE)
+checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertChoice(status, choices = c("invalid", "valid", "idle"), null.ok = TRUE)
+checkmate::assertFlag(top_layer_disabled, null.ok = TRUE)
+checkmate::assertString(validation_message, null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

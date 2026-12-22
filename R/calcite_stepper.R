@@ -4,6 +4,16 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param icon When `true`, displays a status icon in the `calcite-stepper-item` heading.
+#' @param layout Defines the component's layout.
+#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
+#' @param numbered When `true`, displays the step number in the `calcite-stepper-item` heading.
+#' @param numbering_system Specifies the Unicode numeral system used by the component for localization.
+#' @param scale Specifies the component's size.
+#' @param selected_item Specifies the component's selected item.
+#'
 #' @details
 #' ## Properties
 
@@ -35,19 +45,12 @@
 #'  |:-----------------|:------------------------------------------|
 #'  |Default (unnamed) |A slot for adding `calcite-stepper-item`s. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param icon When `true`, displays a status icon in the `calcite-stepper-item` heading.
-#' @param layout Defines the component's layout.
-#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
-#' @param numbered When `true`, displays the step number in the `calcite-stepper-item` heading.
-#' @param numbering_system Specifies the Unicode numeral system used by the component for localization.
-#' @param scale Specifies the component's size.
-#' @param selected_item Specifies the component's selected item.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/stepper/)
+#'
 #' @examples
 #' calcite_stepper(
 #'   icon = TRUE,
@@ -66,11 +69,11 @@ calcite_stepper <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertFlag(icon, null.ok = TRUE)
-  checkmate::assertFlag(numbered, null.ok = TRUE)
-  checkmate::assertChoice(numbering_system, choices = c("arab", "arabext", "latn"), null.ok = TRUE)
-  checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertFlag(icon, null.ok = TRUE)
+checkmate::assertFlag(numbered, null.ok = TRUE)
+checkmate::assertChoice(numbering_system, choices = c("arab", "arabext", "latn"), null.ok = TRUE)
+checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

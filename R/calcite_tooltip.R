@@ -4,6 +4,20 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param close_on_click Closes the component when the `referenceElement` is clicked.
+#' @param label Specifies an accessible label for the component.
+#' @param offset_distance Specifies the distance to position the component away from the `referenceElement`.
+#' @param offset_skidding Specifies the distance to position the component along the `referenceElement`.
+#' @param open When `true`, the component is open.
+#' @param overlay_positioning Specifies the type of positioning to use for overlaid content. - `"absolute"` works for most cases - positioning the component inside of overflowing parent containers, which affects the container's layout. - `"fixed"` is used to escape an overflowing parent container, or when the reference element's `position` CSS property is `"fixed"`.
+#' @param placement Determines where the component will be positioned relative to the `referenceElement`.
+#' @param pointer_disabled When `true`, removes the caret pointer.
+#' @param reference_element The `referenceElement` is used to position the component according to its `placement` value. Setting the value to an `HTMLElement` is preferred so the component does not need to query the DOM. However, a string `id` of the reference element can also be used. The component should not be placed within its own `referenceElement` to avoid unintended behavior.
+#' @param scale Specifies the size of the component.
+#' @param top_layer_disabled When `true` and the component is `open`, disables top layer placement. Only set this if you need complex z-index control or if top layer placement causes conflicts with third-party components.
+#'
 #' @details
 #' ## Properties
 
@@ -42,23 +56,12 @@
 #'  |:-----------------|:-----------------------|
 #'  |Default (unnamed) |A slot for adding text. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param close_on_click Closes the component when the `referenceElement` is clicked.
-#' @param label Specifies an accessible label for the component.
-#' @param offset_distance Specifies the distance to position the component away from the `referenceElement`.
-#' @param offset_skidding Specifies the distance to position the component along the `referenceElement`.
-#' @param open When `true`, the component is open.
-#' @param overlay_positioning Specifies the type of positioning to use for overlaid content.
-#' @param placement Determines where the component will be positioned relative to the `referenceElement`.
-#' @param pointer_disabled When `true`, removes the caret pointer.
-#' @param reference_element The `referenceElement` is used to position the component according to its `placement` value.
-#' @param scale Specifies the size of the component.
-#' @param top_layer_disabled When `true` and the component is `open`, disables top layer placement. Only set this if you need complex z-index control or if top layer placement causes conflicts with third-party components.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/tooltip/)
+#'
 #' @examples
 #' calcite_tooltip(
 #'   label = 'example',
@@ -82,17 +85,17 @@ calcite_tooltip <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertFlag(close_on_click, null.ok = TRUE)
-  checkmate::assertString(label, null.ok = TRUE)
-  checkmate::assertNumber(offset_distance, null.ok = TRUE)
-  checkmate::assertNumber(offset_skidding, null.ok = TRUE)
-  checkmate::assertFlag(open, null.ok = TRUE)
-  checkmate::assertChoice(overlay_positioning, choices = c("absolute", "fixed"), null.ok = TRUE)
-  checkmate::assertChoice(placement, choices = c("top", "top-start", "top-end", "bottom", "bottom-start", "bottom-end", "left", "right"), null.ok = TRUE)
-  checkmate::assertFlag(pointer_disabled, null.ok = TRUE)
-  checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
-  checkmate::assertFlag(top_layer_disabled, null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertFlag(close_on_click, null.ok = TRUE)
+checkmate::assertString(label, null.ok = TRUE)
+checkmate::assertNumber(offset_distance, null.ok = TRUE)
+checkmate::assertNumber(offset_skidding, null.ok = TRUE)
+checkmate::assertFlag(open, null.ok = TRUE)
+checkmate::assertChoice(overlay_positioning, choices = c("absolute", "fixed"), null.ok = TRUE)
+checkmate::assertChoice(placement, choices = c("top", "top-start", "top-end", "bottom", "bottom-start", "bottom-end", "left", "right"), null.ok = TRUE)
+checkmate::assertFlag(pointer_disabled, null.ok = TRUE)
+checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertFlag(top_layer_disabled, null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

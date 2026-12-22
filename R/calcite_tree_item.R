@@ -4,6 +4,17 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param disabled When `true`, interaction is prevented and the component is displayed with lower opacity.
+#' @param expanded When `true`, expands the component and its contents.
+#' @param icon_flip_rtl When `true`, the icon will be flipped when the element direction is right-to-left (`"rtl"`).
+#' @param icon_start Specifies an icon to display at the start of the component.
+#' @param label Specifies an accessible label for the component.
+#' @param selected When `true`, the component is selected.
+#' @param children A slot for adding nested `calcite-tree` elements.
+#' @param actions_end A slot for adding actions to the end of the component. It is recommended to use two or fewer actions.
+#'
 #' @details
 #' ## Properties
 
@@ -38,20 +49,12 @@
 #'  |children          |A slot for adding nested `calcite-tree` elements.                                                     |
 #'  |actions-end       |A slot for adding actions to the end of the component. It is recommended to use two or fewer actions. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param disabled When `true`, interaction is prevented and the component is displayed with lower opacity.
-#' @param expanded When `true`, expands the component and its contents.
-#' @param icon_flip_rtl When `true`, the icon will be flipped when the element direction is right-to-left (`"rtl"`).
-#' @param icon_start Specifies an icon to display at the start of the component.
-#' @param label Specifies an accessible label for the component.
-#' @param selected When `true`, the component is selected.
-#' @param children A slot for adding nested `calcite-tree` elements.
-#' @param actions_end A slot for adding actions to the end of the component. It is recommended to use two or fewer actions.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/tree-item/)
+#'
 #' @examples
 #' calcite_tree_item(
 #'   disabled = TRUE,
@@ -73,13 +76,12 @@ calcite_tree_item <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertFlag(disabled, null.ok = TRUE)
-  checkmate::assertFlag(expanded, null.ok = TRUE)
-  checkmate::assertChoice(icon_flip_rtl, choices = c("both", "start", "end"), null.ok = TRUE)
-  checkmate::assertString(icon_start, null.ok = TRUE)
-  checkmate::assertString(label, null.ok = TRUE)
-  checkmate::assertFlag(selected, null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertFlag(disabled, null.ok = TRUE)
+checkmate::assertFlag(expanded, null.ok = TRUE)
+checkmate::assertChoice(icon_flip_rtl, choices = c("both", "start", "end"), null.ok = TRUE)
+checkmate::assertString(label, null.ok = TRUE)
+checkmate::assertFlag(selected, null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

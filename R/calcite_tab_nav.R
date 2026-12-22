@@ -4,6 +4,14 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
+#' @param position Specifies the position of `calcite-tab-nav` and `calcite-tab-title` components in relation to, and is inherited from the parent `calcite-tabs`.
+#' @param selected_title Specifies the component's selected `calcite-tab-title`.
+#' @param storage_id Specifies the name when saving selected `calcite-tab` data to `localStorage`.
+#' @param sync_id Specifies text to update multiple components to keep in sync if one changes.
+#'
 #' @details
 #' ## Properties
 
@@ -33,17 +41,12 @@
 #'  |:-----------------|:---------------------------------------|
 #'  |Default (unnamed) |A slot for adding `calcite-tab-title`s. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
-#' @param position Specifies the position of `calcite-tab-nav` and `calcite-tab-title` components in relation to, and is inherited from the parent `calcite-tabs`.
-#' @param selected_title Specifies the component's selected `calcite-tab-title`.
-#' @param storage_id Specifies the name when saving selected `calcite-tab` data to `localStorage`.
-#' @param sync_id Specifies text to update multiple components to keep in sync if one changes.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/tab-nav/)
+#'
 #' @examples
 #' calcite_tab_nav()
 calcite_tab_nav <- function(
@@ -57,10 +60,10 @@ calcite_tab_nav <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertChoice(position, choices = c("top", "bottom"), null.ok = TRUE)
-  checkmate::assertString(storage_id, null.ok = TRUE)
-  checkmate::assertString(sync_id, null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertChoice(position, choices = c("top", "bottom"), null.ok = TRUE)
+checkmate::assertString(storage_id, null.ok = TRUE)
+checkmate::assertString(sync_id, null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

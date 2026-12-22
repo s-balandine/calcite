@@ -4,6 +4,37 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param columns Specifies the component's number of columns.
+#' @param disabled When `true`, interaction is prevented and the component is displayed with lower opacity.
+#' @param form Specifies the `id` of the component's associated form. When not set, the component is associated with its ancestor form element, if one exists.
+#' @param group_separator When `true`, number values are displayed with a group separator corresponding to the language and country format.
+#' @param label Specifies an accessible label for the component.
+#' @param label_text Specifies the component's label text.
+#' @param limit_text When `true`, prevents input beyond the `maxLength` value, mimicking native text area behavior.
+#' @param loading When `true`, a busy indicator is displayed.
+#' @param max_length When the component resides in a form, specifies the maximum number of characters allowed.
+#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
+#' @param min_length When the component resides in a form, specifies the minimum number of characters allowed.
+#' @param name Specifies the name of the component. Required to pass the component's `value` on form submission.
+#' @param numbering_system Specifies the Unicode numeral system used by the component for localization.
+#' @param placeholder Specifies the placeholder text for the component.
+#' @param read_only When `true`, the component's `value` can be read, but cannot be modified.
+#' @param required When `true` and the component resides in a form, the component must have a value in order for the form to submit.
+#' @param resize Specifies if the component is resizable.
+#' @param rows Specifies the component's number of rows.
+#' @param scale Specifies the size of the component.
+#' @param status Specifies the status of the input field, which determines message and icons.
+#' @param validation_icon Specifies the validation icon to display under the component.
+#' @param validation_message Specifies the validation message to display under the component.
+#' @param validity The component's current validation state.
+#' @param value The component's value.
+#' @param wrap Specifies the wrapping mechanism for the text.
+#' @param label_content A slot for rendering content next to the component's `labelText`.
+#' @param footer_start A slot for adding content to the start of the component's footer.
+#' @param footer_end A slot for adding content to the end of the component's footer.
+#'
 #' @details
 #' ## Properties
 
@@ -57,40 +88,12 @@
 #'  |footer-start      |A slot for adding content to the start of the component's footer. |
 #'  |footer-end        |A slot for adding content to the end of the component's footer.   |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param columns Specifies the component's number of columns.
-#' @param disabled When `true`, interaction is prevented and the component is displayed with lower opacity.
-#' @param form Specifies the `id` of the component's associated form. When not set, the component is associated with its ancestor form element, if one exists.
-#' @param group_separator When `true`, number values are displayed with a group separator corresponding to the language and country format.
-#' @param label Specifies an accessible label for the component.
-#' @param label_text Specifies the component's label text.
-#' @param limit_text When `true`, prevents input beyond the `maxLength` value, mimicking native text area behavior.
-#' @param loading When `true`, a busy indicator is displayed.
-#' @param max_length When the component resides in a form, specifies the maximum number of characters allowed.
-#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
-#' @param min_length When the component resides in a form, specifies the minimum number of characters allowed.
-#' @param name Specifies the name of the component. Required to pass the component's `value` on form submission.
-#' @param numbering_system Specifies the Unicode numeral system used by the component for localization.
-#' @param placeholder Specifies the placeholder text for the component.
-#' @param read_only When `true`, the component's `value` can be read, but cannot be modified.
-#' @param required When `true` and the component resides in a form, the component must have a value in order for the form to submit.
-#' @param resize Specifies if the component is resizable.
-#' @param rows Specifies the component's number of rows.
-#' @param scale Specifies the size of the component.
-#' @param status Specifies the status of the input field, which determines message and icons.
-#' @param validation_icon Specifies the validation icon to display under the component.
-#' @param validation_message Specifies the validation message to display under the component.
-#' @param validity The component's current validation state.
-#' @param value The component's value.
-#' @param wrap Specifies the wrapping mechanism for the text.
-#' @param label_content A slot for rendering content next to the component's `labelText`.
-#' @param footer_start A slot for adding content to the start of the component's footer.
-#' @param footer_end A slot for adding content to the end of the component's footer.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/text-area/)
+#'
 #' @examples
 #' calcite_text_area(
 #'   disabled = TRUE,
@@ -134,29 +137,29 @@ calcite_text_area <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertNumber(columns, null.ok = TRUE)
-  checkmate::assertFlag(disabled, null.ok = TRUE)
-  checkmate::assertString(form, null.ok = TRUE)
-  checkmate::assertFlag(group_separator, null.ok = TRUE)
-  checkmate::assertString(label, null.ok = TRUE)
-  checkmate::assertString(label_text, null.ok = TRUE)
-  checkmate::assertFlag(limit_text, null.ok = TRUE)
-  checkmate::assertFlag(loading, null.ok = TRUE)
-  checkmate::assertNumber(max_length, null.ok = TRUE)
-  checkmate::assertNumber(min_length, null.ok = TRUE)
-  checkmate::assertString(name, null.ok = TRUE)
-  checkmate::assertChoice(numbering_system, choices = c("arab", "arabext", "latn"), null.ok = TRUE)
-  checkmate::assertString(placeholder, null.ok = TRUE)
-  checkmate::assertFlag(read_only, null.ok = TRUE)
-  checkmate::assertFlag(required, null.ok = TRUE)
-  checkmate::assertChoice(resize, choices = c("both", "horizontal", "vertical", "none"), null.ok = TRUE)
-  checkmate::assertNumber(rows, null.ok = TRUE)
-  checkmate::assertChoice(scale, choices = c("l", "m", "s"), null.ok = TRUE)
-  checkmate::assertChoice(status, choices = c("invalid", "valid", "idle"), null.ok = TRUE)
-  checkmate::assertString(validation_message, null.ok = TRUE)
-  checkmate::assertString(value, null.ok = TRUE)
-  checkmate::assertChoice(wrap, choices = c("soft", "hard"), null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertNumber(columns, null.ok = TRUE)
+checkmate::assertFlag(disabled, null.ok = TRUE)
+checkmate::assertString(form, null.ok = TRUE)
+checkmate::assertFlag(group_separator, null.ok = TRUE)
+checkmate::assertString(label, null.ok = TRUE)
+checkmate::assertString(label_text, null.ok = TRUE)
+checkmate::assertFlag(limit_text, null.ok = TRUE)
+checkmate::assertFlag(loading, null.ok = TRUE)
+checkmate::assertNumber(max_length, null.ok = TRUE)
+checkmate::assertNumber(min_length, null.ok = TRUE)
+checkmate::assertString(name, null.ok = TRUE)
+checkmate::assertChoice(numbering_system, choices = c("arab", "arabext", "latn"), null.ok = TRUE)
+checkmate::assertString(placeholder, null.ok = TRUE)
+checkmate::assertFlag(read_only, null.ok = TRUE)
+checkmate::assertFlag(required, null.ok = TRUE)
+checkmate::assertChoice(resize, choices = c("both", "horizontal", "vertical", "none"), null.ok = TRUE)
+checkmate::assertNumber(rows, null.ok = TRUE)
+checkmate::assertChoice(scale, choices = c("l", "m", "s"), null.ok = TRUE)
+checkmate::assertChoice(status, choices = c("invalid", "valid", "idle"), null.ok = TRUE)
+checkmate::assertString(validation_message, null.ok = TRUE)
+checkmate::assertString(value, null.ok = TRUE)
+checkmate::assertChoice(wrap, choices = c("soft", "hard"), null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

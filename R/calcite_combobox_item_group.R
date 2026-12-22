@@ -4,6 +4,12 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param ancestors Specifies the parent and grandparent `calcite-combobox-item`s, which are set on `calcite-combobox`.
+#' @param label Specifies an accessible label for the component.
+#' @param position Specifies the group's position in the `calcite-combobox` menu.
+#'
 #' @details
 #' ## Properties
 
@@ -23,15 +29,12 @@
 #'  |:-----------------|:-------------------------------------------|
 #'  |Default (unnamed) |A slot for adding `calcite-combobox-item`s. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param ancestors Specifies the parent and grandparent `calcite-combobox-item`s, which are set on `calcite-combobox`.
-#' @param label Specifies an accessible label for the component.
-#' @param position Specifies the group's position in the `calcite-combobox` menu.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/combobox-item-group/)
+#'
 #' @examples
 #' calcite_combobox_item_group(
 #'   label = 'example'
@@ -45,9 +48,9 @@ calcite_combobox_item_group <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertString(label, null.ok = TRUE)
-  checkmate::assertNumber(position, null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertString(label, null.ok = TRUE)
+checkmate::assertNumber(position, null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

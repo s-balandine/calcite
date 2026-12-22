@@ -4,6 +4,13 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param label Specifies an accessible label for the component.
+#' @param layout Specifies the layout of the component.
+#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
+#' @param scale Specifies the size of the component.
+#'
 #' @details
 #' ## Properties
 
@@ -16,16 +23,12 @@
 #'  |messageOverrides |NA        |Replace localized message strings with your own strings.  _**Note**: Individual message keys may change between releases._ |Check API reference |FALSE                 |
 #'  |scale            |scale     |Specifies the size of the component.                                                                                       |Scale               |TRUE                  |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param label Specifies an accessible label for the component.
-#' @param layout Specifies the layout of the component.
-#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
-#' @param scale Specifies the size of the component.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/menu/)
+#'
 #' @examples
 #' calcite_menu(
 #'   label = 'example',
@@ -41,10 +44,10 @@ calcite_menu <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertString(label, null.ok = TRUE)
-  checkmate::assertChoice(layout, choices = c("inline", "grid", "horizontal", "vertical"), null.ok = TRUE)
-  checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertString(label, null.ok = TRUE)
+checkmate::assertChoice(layout, choices = c("inline", "grid", "horizontal", "vertical"), null.ok = TRUE)
+checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

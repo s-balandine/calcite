@@ -4,6 +4,23 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param appearance Specifies the appearance style of the component.
+#' @param closable When `true`, displays a close button in the component.
+#' @param closed When `true`, hides the component.
+#' @param close_on_delete When `true`, the component closes when the Delete or Backspace key is pressed while focused.
+#' @param disabled When `true`, interaction is prevented and the component is displayed with lower opacity.
+#' @param icon Specifies an icon to display.
+#' @param icon_flip_rtl When `true`, the icon will be flipped when the element direction is right-to-left (`"rtl"`).
+#' @param kind Specifies the kind of the component, which will apply to border and background if applicable.
+#' @param label Specifies an accessible label for the component.
+#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
+#' @param scale Specifies the size of the component. When contained in a parent `calcite-chip-group`, inherits the parent's `scale` value.
+#' @param selected When `true`, the component is selected.
+#' @param value The component's value.
+#' @param image A slot for adding an image.
+#'
 #' @details
 #' ## Properties
 
@@ -43,26 +60,12 @@
 #'  |Default (unnamed) |A slot for adding text.     |
 #'  |image             |A slot for adding an image. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param appearance Specifies the appearance style of the component.
-#' @param closable When `true`, displays a close button in the component.
-#' @param closed When `true`, hides the component.
-#' @param close_on_delete When `true`, the component closes when the Delete or Backspace key is pressed while focused.
-#' @param disabled When `true`, interaction is prevented and the component is displayed with lower opacity.
-#' @param icon Specifies an icon to display.
-#' @param icon_flip_rtl When `true`, the icon will be flipped when the element direction is right-to-left (`"rtl"`).
-#' @param kind Specifies the kind of the component, which will apply to border and background if applicable.
-#' @param label Specifies an accessible label for the component.
-#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
-#' @param scale Specifies the size of the component. When contained in a parent `calcite-chip-group`, inherits the parent's `scale` value.
-#' @param selected When `true`, the component is selected.
-#' @param value The component's value.
-#' @param image A slot for adding an image.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/chip/)
+#'
 #' @examples
 #' calcite_chip(
 #'   disabled = TRUE,
@@ -91,16 +94,15 @@ calcite_chip <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertFlag(closable, null.ok = TRUE)
-  checkmate::assertFlag(closed, null.ok = TRUE)
-  checkmate::assertFlag(close_on_delete, null.ok = TRUE)
-  checkmate::assertFlag(disabled, null.ok = TRUE)
-  checkmate::assertString(icon, null.ok = TRUE)
-  checkmate::assertFlag(icon_flip_rtl, null.ok = TRUE)
-  checkmate::assertString(label, null.ok = TRUE)
-  checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
-  checkmate::assertFlag(selected, null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertFlag(closable, null.ok = TRUE)
+checkmate::assertFlag(closed, null.ok = TRUE)
+checkmate::assertFlag(close_on_delete, null.ok = TRUE)
+checkmate::assertFlag(disabled, null.ok = TRUE)
+checkmate::assertFlag(icon_flip_rtl, null.ok = TRUE)
+checkmate::assertString(label, null.ok = TRUE)
+checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertFlag(selected, null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

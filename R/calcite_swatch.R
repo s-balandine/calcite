@@ -4,6 +4,16 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param color Specifies the component's color
+#' @param disabled When `true`, interaction is prevented and the component is displayed with lower opacity.
+#' @param label Specifies an accessible label for the component.
+#' @param scale Specifies the component's size. When contained in a parent `calcite-swatch-group`, the component inherits the parent's `scale` value.
+#' @param selected When `true`, the component is selected.
+#' @param value The component's value.
+#' @param image A slot for adding an image or pattern.
+#'
 #' @details
 #' ## Properties
 
@@ -34,19 +44,12 @@
 #'  |:-----|:--------------------------------------|
 #'  |image |A slot for adding an image or pattern. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param color Specifies the component's color
-#' @param disabled When `true`, interaction is prevented and the component is displayed with lower opacity.
-#' @param label Specifies an accessible label for the component.
-#' @param scale Specifies the component's size. When contained in a parent `calcite-swatch-group`, the component inherits the parent's `scale` value.
-#' @param selected When `true`, the component is selected.
-#' @param value The component's value.
-#' @param image A slot for adding an image or pattern.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/swatch/)
+#'
 #' @examples
 #' calcite_swatch(
 #'   disabled = TRUE,
@@ -67,12 +70,12 @@ calcite_swatch <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertString(color, null.ok = TRUE)
-  checkmate::assertFlag(disabled, null.ok = TRUE)
-  checkmate::assertString(label, null.ok = TRUE)
-  checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
-  checkmate::assertFlag(selected, null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertString(color, null.ok = TRUE)
+checkmate::assertFlag(disabled, null.ok = TRUE)
+checkmate::assertString(label, null.ok = TRUE)
+checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertFlag(selected, null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

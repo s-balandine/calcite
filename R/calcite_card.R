@@ -4,6 +4,22 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param disabled When `true`, interaction is prevented and the component is displayed with lower opacity.
+#' @param label Specifies an accessible label for the component.
+#' @param loading When `true`, a busy indicator is displayed.
+#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
+#' @param scale Specifies the size of the component. When contained in a parent `calcite-card-group`, inherits the parent's `scale` value, but can be overridden if needed.
+#' @param selectable When `true`, the component is selectable.
+#' @param selected When `true`, the component is selected.
+#' @param thumbnail_position Sets the placement of the thumbnail defined in the `thumbnail` slot.
+#' @param thumbnail A slot for adding a thumbnail.
+#' @param heading A slot for adding a heading.
+#' @param description A slot for adding a description.
+#' @param footer_start A slot for adding a leading footer.
+#' @param footer_end A slot for adding a trailing footer.
+#'
 #' @details
 #' ## Properties
 
@@ -41,25 +57,12 @@
 #'  |footer-start      |A slot for adding a leading footer.  |
 #'  |footer-end        |A slot for adding a trailing footer. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param disabled When `true`, interaction is prevented and the component is displayed with lower opacity.
-#' @param label Specifies an accessible label for the component.
-#' @param loading When `true`, a busy indicator is displayed.
-#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
-#' @param scale Specifies the size of the component. When contained in a parent `calcite-card-group`, inherits the parent's `scale` value, but can be overridden if needed.
-#' @param selectable When `true`, the component is selectable.
-#' @param selected When `true`, the component is selected.
-#' @param thumbnail_position Sets the placement of the thumbnail defined in the `thumbnail` slot.
-#' @param thumbnail A slot for adding a thumbnail.
-#' @param heading A slot for adding a heading.
-#' @param description A slot for adding a description.
-#' @param footer_start A slot for adding a leading footer.
-#' @param footer_end A slot for adding a trailing footer.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/card/)
+#'
 #' @examples
 #' calcite_card(
 #'   disabled = TRUE,
@@ -90,14 +93,14 @@ calcite_card <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertFlag(disabled, null.ok = TRUE)
-  checkmate::assertString(label, null.ok = TRUE)
-  checkmate::assertFlag(loading, null.ok = TRUE)
-  checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
-  checkmate::assertFlag(selectable, null.ok = TRUE)
-  checkmate::assertFlag(selected, null.ok = TRUE)
-  checkmate::assertChoice(thumbnail_position, choices = c("inline-start", "inline-end", "block-start", "block-end"), null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertFlag(disabled, null.ok = TRUE)
+checkmate::assertString(label, null.ok = TRUE)
+checkmate::assertFlag(loading, null.ok = TRUE)
+checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertFlag(selectable, null.ok = TRUE)
+checkmate::assertFlag(selected, null.ok = TRUE)
+checkmate::assertChoice(thumbnail_position, choices = c("inline-start", "inline-end", "block-start", "block-end"), null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

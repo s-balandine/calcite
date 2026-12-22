@@ -4,6 +4,26 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param before_close Passes a function to run before the component closes.
+#' @param display_mode Specifies the display mode - `"float"` separates content from main layout, and `"overlay"` displays on top of center content.
+#' @param escape_disabled When `true`, disables the default close on escape behavior.
+#' @param focus_trap_disabled When `true`, prevents focus trapping.
+#' @param focus_trap_options Specifies custom focus trap configuration on the component. - `"allowOutsideClick"` allows outside clicks. - `"initialFocus"` enables initial focus. - `"returnFocusOnDeactivate"` returns focus when not active. - `"extraContainers"` specifies additional focusable elements external to the trap, such as 3rd-party components appending elements to the document body. - `"setReturnFocus"` customizes the element to which focus is returned when the trap is deactivated. Return `false` to prevent focus return, or `undefined` to use the default behavior (returning focus to the element focused before activation).
+#' @param height Specifies the component's height.
+#' @param height_scale When `position` is `"block-start"` or `"block-end"`, specifies the component's height.
+#' @param label Specifies an accessible label for the component.
+#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
+#' @param modal_disabled When `true`, disables the default modal behavior, allowing interaction with content outside the component.
+#' @param open When `true`, displays and positions the component.
+#' @param outside_close_disabled When `true` and `modalDisabled` is `false`, disables the closing of the component when clicked outside.
+#' @param position Determines where the component will be positioned.
+#' @param resizable When `true`, the component is resizable.
+#' @param top_layer_disabled When `true` and the component is `open`, disables top layer placement. Only set this if you need complex z-index control or if top layer placement causes conflicts with third-party components.
+#' @param width Specifies the component's width.
+#' @param width_scale When `position` is `"inline-start"` or `"inline-end"`, specifies the component's width.
+#'
 #' @details
 #' ## Properties
 
@@ -48,29 +68,12 @@
 #'  |:-----------------|:---------------------------------|
 #'  |Default (unnamed) |A slot for adding custom content. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param before_close Passes a function to run before the component closes.
-#' @param display_mode Specifies the display mode - `"float"` separates content from main layout, and `"overlay"` displays on top of center content.
-#' @param escape_disabled When `true`, disables the default close on escape behavior.
-#' @param focus_trap_disabled When `true`, prevents focus trapping.
-#' @param focus_trap_options Specifies custom focus trap configuration on the component.
-#' @param height Specifies the component's height.
-#' @param height_scale When `position` is `"block-start"` or `"block-end"`, specifies the component's height.
-#' @param label Specifies an accessible label for the component.
-#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
-#' @param modal_disabled When `true`, disables the default modal behavior, allowing interaction with content outside the component.
-#' @param open When `true`, displays and positions the component.
-#' @param outside_close_disabled When `true` and `modalDisabled` is `false`, disables the closing of the component when clicked outside.
-#' @param position Determines where the component will be positioned.
-#' @param resizable When `true`, the component is resizable.
-#' @param top_layer_disabled When `true` and the component is `open`, disables top layer placement. Only set this if you need complex z-index control or if top layer placement causes conflicts with third-party components.
-#' @param width Specifies the component's width.
-#' @param width_scale When `position` is `"inline-start"` or `"inline-end"`, specifies the component's width.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/sheet/)
+#'
 #' @examples
 #' calcite_sheet(
 #'   label = 'example',
@@ -99,19 +102,19 @@ calcite_sheet <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertChoice(display_mode, choices = c("float", "overlay", "dock"), null.ok = TRUE)
-  checkmate::assertFlag(escape_disabled, null.ok = TRUE)
-  checkmate::assertFlag(focus_trap_disabled, null.ok = TRUE)
-  checkmate::assertChoice(height_scale, choices = c("s", "m", "l"), null.ok = TRUE)
-  checkmate::assertString(label, null.ok = TRUE)
-  checkmate::assertFlag(modal_disabled, null.ok = TRUE)
-  checkmate::assertFlag(open, null.ok = TRUE)
-  checkmate::assertFlag(outside_close_disabled, null.ok = TRUE)
-  checkmate::assertChoice(position, choices = c("inline-start", "inline-end", "block-start", "block-end"), null.ok = TRUE)
-  checkmate::assertFlag(resizable, null.ok = TRUE)
-  checkmate::assertFlag(top_layer_disabled, null.ok = TRUE)
-  checkmate::assertChoice(width_scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertChoice(display_mode, choices = c("float", "overlay", "dock"), null.ok = TRUE)
+checkmate::assertFlag(escape_disabled, null.ok = TRUE)
+checkmate::assertFlag(focus_trap_disabled, null.ok = TRUE)
+checkmate::assertChoice(height_scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertString(label, null.ok = TRUE)
+checkmate::assertFlag(modal_disabled, null.ok = TRUE)
+checkmate::assertFlag(open, null.ok = TRUE)
+checkmate::assertFlag(outside_close_disabled, null.ok = TRUE)
+checkmate::assertChoice(position, choices = c("inline-start", "inline-end", "block-start", "block-end"), null.ok = TRUE)
+checkmate::assertFlag(resizable, null.ok = TRUE)
+checkmate::assertFlag(top_layer_disabled, null.ok = TRUE)
+checkmate::assertChoice(width_scale, choices = c("s", "m", "l"), null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

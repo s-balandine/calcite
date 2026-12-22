@@ -4,6 +4,25 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param active When `true`, the component is active.
+#' @param ancestors Specifies the parent and grandparent `calcite-combobox-item`s, which are set on `calcite-combobox`.
+#' @param description Specifies a description for the component. Displays below the `heading`.
+#' @param disabled When `true`, prevents interaction and decreases the component's opacity.
+#' @param filter_disabled When `true`, omits the component from the `calcite-combobox` filtered search results.
+#' @param guid The `id` attribute of the component. When omitted, a globally unique identifier is used.
+#' @param heading Specifies the component's heading text.
+#' @param icon Specifies an icon to display.
+#' @param icon_flip_rtl When `true` and the element direction is right-to-left (`"rtl"`), flips the component`s `icon`.
+#' @param label Specifies an accessible label for the component.
+#' @param metadata Specifies additional metadata to the component for use in filtering.
+#' @param selected When `true`, the component is selected.
+#' @param short_heading Specifies the component's short heading. When provided, the short heading will be displayed in the component's selection. It is recommended to use 5 characters or fewer.
+#' @param value The component's value. Falls back to `heading` if not provided.
+#' @param content_end A slot for adding non-actionable elements after the component's content.
+#' @param content_start A slot for adding non-actionable elements before the component's content.
+#'
 #' @details
 #' ## Properties
 
@@ -44,28 +63,12 @@
 #'  |content-end       |A slot for adding non-actionable elements after the component's content.  |
 #'  |content-start     |A slot for adding non-actionable elements before the component's content. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param active When `true`, the component is active.
-#' @param ancestors Specifies the parent and grandparent `calcite-combobox-item`s, which are set on `calcite-combobox`.
-#' @param description Specifies a description for the component. Displays below the `heading`.
-#' @param disabled When `true`, prevents interaction and decreases the component's opacity.
-#' @param filter_disabled When `true`, omits the component from the `calcite-combobox` filtered search results.
-#' @param guid The `id` attribute of the component. When omitted, a globally unique identifier is used.
-#' @param heading Specifies the component's heading text.
-#' @param icon Specifies an icon to display.
-#' @param icon_flip_rtl When `true` and the element direction is right-to-left (`"rtl"`), flips the component`s `icon`.
-#' @param label Specifies an accessible label for the component.
-#' @param metadata Specifies additional metadata to the component for use in filtering.
-#' @param selected When `true`, the component is selected.
-#' @param short_heading Specifies the component's short heading. When provided, the short heading will be displayed in the component's selection. It is recommended to use 5 characters or fewer.
-#' @param value The component's value. Falls back to `heading` if not provided.
-#' @param content_end A slot for adding non-actionable elements after the component's content.
-#' @param content_start A slot for adding non-actionable elements before the component's content.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/combobox-item/)
+#'
 #' @examples
 #' calcite_combobox_item(
 #'   description = 'example',
@@ -97,17 +100,16 @@ calcite_combobox_item <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertFlag(active, null.ok = TRUE)
-  checkmate::assertString(description, null.ok = TRUE)
-  checkmate::assertFlag(disabled, null.ok = TRUE)
-  checkmate::assertFlag(filter_disabled, null.ok = TRUE)
-  checkmate::assertString(guid, null.ok = TRUE)
-  checkmate::assertString(heading, null.ok = TRUE)
-  checkmate::assertString(icon, null.ok = TRUE)
-  checkmate::assertFlag(icon_flip_rtl, null.ok = TRUE)
-  checkmate::assertFlag(selected, null.ok = TRUE)
-  checkmate::assertString(short_heading, null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertFlag(active, null.ok = TRUE)
+checkmate::assertString(description, null.ok = TRUE)
+checkmate::assertFlag(disabled, null.ok = TRUE)
+checkmate::assertFlag(filter_disabled, null.ok = TRUE)
+checkmate::assertString(guid, null.ok = TRUE)
+checkmate::assertString(heading, null.ok = TRUE)
+checkmate::assertFlag(icon_flip_rtl, null.ok = TRUE)
+checkmate::assertFlag(selected, null.ok = TRUE)
+checkmate::assertString(short_heading, null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

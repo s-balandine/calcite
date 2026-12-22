@@ -4,6 +4,12 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param group_title When specified, displays a group title.
+#' @param position The position of the group in the dropdown menu.
+#' @param selection_mode Specifies the selection mode of the component. - `"multiple"` allows any number of selections. - `"single"` allows only one selection. - `"none"` does not allow any selections.
+#'
 #' @details
 #' ## Properties
 
@@ -23,15 +29,12 @@
 #'  |:-----------------|:-------------------------------------------|
 #'  |Default (unnamed) |A slot for adding `calcite-dropdown-item`s. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param group_title When specified, displays a group title.
-#' @param position The position of the group in the dropdown menu.
-#' @param selection_mode Specifies the selection mode of the component. - `"multiple"` allows any number of selections. - `"single"` allows only one selection. - `"none"` does not allow any selections.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/dropdown-group/)
+#'
 #' @examples
 #' calcite_dropdown_group()
 calcite_dropdown_group <- function(
@@ -43,9 +46,9 @@ calcite_dropdown_group <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertString(group_title, null.ok = TRUE)
-  checkmate::assertNumber(position, null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertString(group_title, null.ok = TRUE)
+checkmate::assertNumber(position, null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

@@ -4,6 +4,11 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param selected When `true`, the component is selected. Only one tab can be selected within the `calcite-tabs` parent.
+#' @param tab Specifies a unique name for the component. When specified, use the same value on the `calcite-tab-title`.
+#'
 #' @details
 #' ## Properties
 
@@ -22,14 +27,12 @@
 #'  |:-----------------|:---------------------------------|
 #'  |Default (unnamed) |A slot for adding custom content. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param selected When `true`, the component is selected. Only one tab can be selected within the `calcite-tabs` parent.
-#' @param tab Specifies a unique name for the component. When specified, use the same value on the `calcite-tab-title`.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/tab/)
+#'
 #' @examples
 #' calcite_tab()
 calcite_tab <- function(
@@ -40,9 +43,9 @@ calcite_tab <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertFlag(selected, null.ok = TRUE)
-  checkmate::assertString(tab, null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertFlag(selected, null.ok = TRUE)
+checkmate::assertString(tab, null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

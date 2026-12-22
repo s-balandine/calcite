@@ -4,6 +4,29 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param auto_close When `true`, clicking outside of the component automatically closes open `calcite-popover`s.
+#' @param closable When `true`, displays a close button in the component.
+#' @param flip_disabled When `true`, prevents flipping the component's placement when overlapping its `referenceElement`.
+#' @param flip_placements Specifies the component's fallback `placement` for slotted content when its initial or specified `placement` has insufficient space available.
+#' @param focus_trap_disabled When `true`, prevents focus trapping.
+#' @param focus_trap_options Specifies custom focus trap configuration on the component. - `"allowOutsideClick`" allows outside clicks. - `"initialFocus"` enables initial focus. - `"returnFocusOnDeactivate"` returns focus when not active. - `"extraContainers"` specifies additional focusable elements external to the trap, such as 3rd-party components appending elements to the document body. - `"setReturnFocus"` customizes the element to which focus is returned when the trap is deactivated. Return `false` to prevent focus return, or `undefined` to use the default behavior (returning focus to the element focused before activation).
+#' @param heading Specifies the component's heading text.
+#' @param heading_level Specifies the heading level number of the component's `heading` for proper document structure, without affecting visual styling.
+#' @param label Specifies an accessible label for the component.
+#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
+#' @param offset_distance Specifies the distance to position the component away from the `referenceElement`.
+#' @param offset_skidding Specifies the distance to position the component along the `referenceElement`.
+#' @param open When `true`, displays and positions the component.
+#' @param overlay_positioning Specifies the type of positioning to use for overlaid content. - `"absolute"` works for most cases - positioning the component inside of overflowing parent containers, which affects the container's layout. - `"fixed"` is used to escape an overflowing parent container, or when the reference element's `position` CSS property is `"fixed"`.
+#' @param placement Determines where the component will be positioned relative to the `referenceElement`.
+#' @param pointer_disabled When `true`, removes the caret pointer.
+#' @param reference_element The `referenceElement` is used to position the component according to its `placement` value. Setting the value to an `HTMLElement` is preferred so the component does not need to query the DOM. However, a string `id` of the reference element can also be used. The component should not be placed within its own `referenceElement` to avoid unintended behavior.
+#' @param scale Specifies the size of the component.
+#' @param top_layer_disabled When `true` and the component is `open`, disables top layer placement. Only set this if you need complex z-index control or if top layer placement causes conflicts with third-party components.
+#' @param trigger_disabled When `true`, disables automatically toggling the component when its `referenceElement` has been triggered. This property can be set to `true` to manage when the component is open.
+#'
 #' @details
 #' ## Properties
 
@@ -51,32 +74,12 @@
 #'  |:-----------------|:---------------------------------|
 #'  |Default (unnamed) |A slot for adding custom content. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param auto_close When `true`, clicking outside of the component automatically closes open `calcite-popover`s.
-#' @param closable When `true`, displays a close button in the component.
-#' @param flip_disabled When `true`, prevents flipping the component's placement when overlapping its `referenceElement`.
-#' @param flip_placements Specifies the component's fallback `placement` for slotted content when its initial or specified `placement` has insufficient space available.
-#' @param focus_trap_disabled When `true`, prevents focus trapping.
-#' @param focus_trap_options Specifies custom focus trap configuration on the component.
-#' @param heading Specifies the component's heading text.
-#' @param heading_level Specifies the heading level number of the component's `heading` for proper document structure, without affecting visual styling.
-#' @param label Specifies an accessible label for the component.
-#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
-#' @param offset_distance Specifies the distance to position the component away from the `referenceElement`.
-#' @param offset_skidding Specifies the distance to position the component along the `referenceElement`.
-#' @param open When `true`, displays and positions the component.
-#' @param overlay_positioning Specifies the type of positioning to use for overlaid content.
-#' @param placement Determines where the component will be positioned relative to the `referenceElement`.
-#' @param pointer_disabled When `true`, removes the caret pointer.
-#' @param reference_element The `referenceElement` is used to position the component according to its `placement` value.
-#' @param scale Specifies the size of the component.
-#' @param top_layer_disabled When `true` and the component is `open`, disables top layer placement. Only set this if you need complex z-index control or if top layer placement causes conflicts with third-party components.
-#' @param trigger_disabled When `true`, disables automatically toggling the component when its `referenceElement` has been triggered. This property can be set to `true` to manage when the component is open.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/popover/)
+#'
 #' @examples
 #' calcite_popover(
 #'   heading = 'example',
@@ -110,23 +113,23 @@ calcite_popover <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertFlag(auto_close, null.ok = TRUE)
-  checkmate::assertFlag(closable, null.ok = TRUE)
-  checkmate::assertFlag(flip_disabled, null.ok = TRUE)
-  checkmate::assertFlag(focus_trap_disabled, null.ok = TRUE)
-  checkmate::assertString(heading, null.ok = TRUE)
-  checkmate::assertChoice(heading_level, choices = c("1", "2", "3", "4", "5", "6"), null.ok = TRUE)
-  checkmate::assertString(label, null.ok = TRUE)
-  checkmate::assertNumber(offset_distance, null.ok = TRUE)
-  checkmate::assertNumber(offset_skidding, null.ok = TRUE)
-  checkmate::assertFlag(open, null.ok = TRUE)
-  checkmate::assertChoice(overlay_positioning, choices = c("absolute", "fixed"), null.ok = TRUE)
-  checkmate::assertChoice(placement, choices = c("top", "top-start", "top-end", "bottom", "bottom-start", "bottom-end", "left", "right"), null.ok = TRUE)
-  checkmate::assertFlag(pointer_disabled, null.ok = TRUE)
-  checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
-  checkmate::assertFlag(top_layer_disabled, null.ok = TRUE)
-  checkmate::assertFlag(trigger_disabled, null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertFlag(auto_close, null.ok = TRUE)
+checkmate::assertFlag(closable, null.ok = TRUE)
+checkmate::assertFlag(flip_disabled, null.ok = TRUE)
+checkmate::assertFlag(focus_trap_disabled, null.ok = TRUE)
+checkmate::assertString(heading, null.ok = TRUE)
+checkmate::assertChoice(heading_level, choices = c("1", "2", "3", "4", "5", "6"), null.ok = TRUE)
+checkmate::assertString(label, null.ok = TRUE)
+checkmate::assertNumber(offset_distance, null.ok = TRUE)
+checkmate::assertNumber(offset_skidding, null.ok = TRUE)
+checkmate::assertFlag(open, null.ok = TRUE)
+checkmate::assertChoice(overlay_positioning, choices = c("absolute", "fixed"), null.ok = TRUE)
+checkmate::assertChoice(placement, choices = c("top", "top-start", "top-end", "bottom", "bottom-start", "bottom-end", "left", "right"), null.ok = TRUE)
+checkmate::assertFlag(pointer_disabled, null.ok = TRUE)
+checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertFlag(top_layer_disabled, null.ok = TRUE)
+checkmate::assertFlag(trigger_disabled, null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

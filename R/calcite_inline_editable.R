@@ -4,6 +4,16 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param after_confirm Specifies a callback to be executed prior to disabling editing via the controls. When provided, the component's loading state will be handled automatically.
+#' @param controls When `true` and `editingEnabled` is `true`, displays save and cancel controls.
+#' @param disabled When `true`, prevents interaction and decreases the component's opacity.
+#' @param editing_enabled When `true`, inline editing is enabled.
+#' @param loading When `true`, a busy indicator is displayed.
+#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
+#' @param scale Specifies the size of the component.
+#'
 #' @details
 #' ## Properties
 
@@ -36,19 +46,12 @@
 #'  |:-----------------|:------------------------------------|
 #'  |Default (unnamed) |A slot for adding a `calcite-input`. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param after_confirm Specifies a callback to be executed prior to disabling editing via the controls. When provided, the component's loading state will be handled automatically.
-#' @param controls When `true` and `editingEnabled` is `true`, displays save and cancel controls.
-#' @param disabled When `true`, prevents interaction and decreases the component's opacity.
-#' @param editing_enabled When `true`, inline editing is enabled.
-#' @param loading When `true`, a busy indicator is displayed.
-#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
-#' @param scale Specifies the size of the component.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/inline-editable/)
+#'
 #' @examples
 #' calcite_inline_editable(
 #'   disabled = TRUE,
@@ -67,12 +70,12 @@ calcite_inline_editable <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertFlag(controls, null.ok = TRUE)
-  checkmate::assertFlag(disabled, null.ok = TRUE)
-  checkmate::assertFlag(editing_enabled, null.ok = TRUE)
-  checkmate::assertFlag(loading, null.ok = TRUE)
-  checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertFlag(controls, null.ok = TRUE)
+checkmate::assertFlag(disabled, null.ok = TRUE)
+checkmate::assertFlag(editing_enabled, null.ok = TRUE)
+checkmate::assertFlag(loading, null.ok = TRUE)
+checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

@@ -4,6 +4,11 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param label Specifies an accessible label for the component.
+#' @param selected When `true`, the component is selected.
+#'
 #' @details
 #' ## Properties
 
@@ -22,14 +27,12 @@
 #'  |:-----------------|:--------------------------|
 #'  |Default (unnamed) |A slot for adding content. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param label Specifies an accessible label for the component.
-#' @param selected When `true`, the component is selected.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/carousel-item/)
+#'
 #' @examples
 #' calcite_carousel_item(
 #'   label = 'example'
@@ -42,9 +45,9 @@ calcite_carousel_item <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertString(label, null.ok = TRUE)
-  checkmate::assertFlag(selected, null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertString(label, null.ok = TRUE)
+checkmate::assertFlag(selected, null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

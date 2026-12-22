@@ -4,6 +4,27 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param actions_end_group_label Specifies an accessible name for the last `calcite-action-group`.
+#' @param actions_start_group_label Specifies an accessible name for the first `calcite-action-group`.
+#' @param expand_disabled When `true`, the expand/collapse toggle button is not shown.
+#' @param expanded When `true`, expands the component. The `expanded` or `textEnabled` state of `calcite-action`, `calcite-action-group`, and `calcite-action-menu` children is synced when this property is toggled, not during initialization. When a child `calcite-action` specifies `textEnabled` as `true`, its `text` initially displays adjacent to its `icon` regardless of expansion.
+#' @param expand_position Specifies the position of the expand `calcite-action`.
+#' @param expand_toggle_disabled When `true`, the expand/collapse toggle button is not shown.
+#' @param floating When `true`, the component is in a floating state.
+#' @param layout Specifies the layout direction of the actions.
+#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
+#' @param overflow_actions_disabled When `true`, disables automatically overflowing `calcite-action`s that won't fit into menus.
+#' @param overflow_mode Specifies how the component handles `calcite-action`s that overflow the available space, where: `"collapse"` overflows actions that won't fit into menus, `"wrap"` allows the actions to wrap onto multiple lines, adding dividers between the wrapped rows or columns (has no effect when `layout` is `"grid"`), and `"none"` applies no overflow handling.
+#' @param overlay_positioning Specifies the type of positioning to use for overlaid content. - `"absolute"` works for most cases - positioning the component inside of overflowing parent containers, which affects the container's layout. - `"fixed"` is used to escape an overflowing parent container, or when the reference element's `position` CSS property is `"fixed"`.
+#' @param position When `expandToggleDisabled` is `false`, specifies the expand toggle's chevron direction. - `"start"` positions the expand toggle's chevron away from the start of the component when `expanded` is `false`. - `"end"` positions the expand toggle's chevron away from the end of the component when `expanded` is `false`. When `expanded` is `true`, the chevron direction is reversed.
+#' @param scale Specifies the size of the expand `calcite-action`.
+#' @param selection_appearance Specifies the selection appearance of the component
+#' @param actions_end A slot for adding `calcite-action`s that will appear at the end of the component, prior to the collapse/expand button.
+#' @param actions_start A slot for adding `calcite-action`s that will appear at the start of the component. When `expandPosition` is `"start"`, actions in this slot will render after the collapse/expand button.
+#' @param expand_tooltip A slot to set the `calcite-tooltip` for the expand toggle.
+#'
 #' @details
 #' ## Properties
 
@@ -48,30 +69,12 @@
 #'  |actions-start     |A slot for adding `calcite-action`s that will appear at the start of the component. When `expandPosition` is `"start"`, actions in this slot will render after the collapse/expand button. |
 #'  |expand-tooltip    |A slot to set the `calcite-tooltip` for the expand toggle.                                                                                                                                 |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param actions_end_group_label Specifies an accessible name for the last `calcite-action-group`.
-#' @param actions_start_group_label Specifies an accessible name for the first `calcite-action-group`.
-#' @param expand_disabled When `true`, the expand/collapse toggle button is not shown.
-#' @param expanded When `true`, expands the component. The `expanded` or `textEnabled` state of `calcite-action`, `calcite-action-group`, and `calcite-action-menu` children is synced when this property is toggled, no...
-#' @param expand_position Specifies the position of the expand `calcite-action`.
-#' @param expand_toggle_disabled When `true`, the expand/collapse toggle button is not shown.
-#' @param floating When `true`, the component is in a floating state.
-#' @param layout Specifies the layout direction of the actions.
-#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
-#' @param overflow_actions_disabled When `true`, disables automatically overflowing `calcite-action`s that won't fit into menus.
-#' @param overflow_mode Specifies how the component handles `calcite-action`s that overflow the available space, where: `"collapse"` overflows actions that won't fit into menus, `"wrap"` allows the actions to wrap onto mu...
-#' @param overlay_positioning Specifies the type of positioning to use for overlaid content.
-#' @param position When `expandToggleDisabled` is `false`, specifies the expand toggle's chevron direction.
-#' @param scale Specifies the size of the expand `calcite-action`.
-#' @param selection_appearance Specifies the selection appearance of the component
-#' @param actions_end A slot for adding `calcite-action`s that will appear at the end of the component, prior to the collapse/expand button.
-#' @param actions_start A slot for adding `calcite-action`s that will appear at the start of the component. When `expandPosition` is `"start"`, actions in this slot will render after the collapse/expand button.
-#' @param expand_tooltip A slot to set the `calcite-tooltip` for the expand toggle.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/action-bar/)
+#'
 #' @examples
 #' calcite_action_bar(
 #'   scale = 'm',
@@ -103,17 +106,17 @@ calcite_action_bar <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertString(actions_end_group_label, null.ok = TRUE)
-  checkmate::assertString(actions_start_group_label, null.ok = TRUE)
-  checkmate::assertFlag(expand_disabled, null.ok = TRUE)
-  checkmate::assertFlag(expanded, null.ok = TRUE)
-  checkmate::assertFlag(expand_toggle_disabled, null.ok = TRUE)
-  checkmate::assertFlag(floating, null.ok = TRUE)
-  checkmate::assertFlag(overflow_actions_disabled, null.ok = TRUE)
-  checkmate::assertChoice(overflow_mode, choices = c("collapse", "wrap", "none"), null.ok = TRUE)
-  checkmate::assertChoice(overlay_positioning, choices = c("absolute", "fixed"), null.ok = TRUE)
-  checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertString(actions_end_group_label, null.ok = TRUE)
+checkmate::assertString(actions_start_group_label, null.ok = TRUE)
+checkmate::assertFlag(expand_disabled, null.ok = TRUE)
+checkmate::assertFlag(expanded, null.ok = TRUE)
+checkmate::assertFlag(expand_toggle_disabled, null.ok = TRUE)
+checkmate::assertFlag(floating, null.ok = TRUE)
+checkmate::assertFlag(overflow_actions_disabled, null.ok = TRUE)
+checkmate::assertChoice(overflow_mode, choices = c("collapse", "wrap", "none"), null.ok = TRUE)
+checkmate::assertChoice(overlay_positioning, choices = c("absolute", "fixed"), null.ok = TRUE)
+checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

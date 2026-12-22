@@ -4,6 +4,19 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param appearance Specifies the component's appearance style.
+#' @param disabled When `true`, prevents interaction and decreases the component's opacity.
+#' @param icon Specifies an icon to display.
+#' @param icon_flip_rtl When `true` and the element direction is right-to-left (`"rtl"`), flips the component`s `icon`.
+#' @param kind Specifies the component's kind, which determines border and background styling.
+#' @param label Specifies an accessible label for the component.
+#' @param loading When `true`, a busy indicator is displayed.
+#' @param scale Specifies the size of the component.
+#' @param text Specifies text to accompany the component's icon.
+#' @param text_enabled When `true`, displays the `text` value in the component.
+#'
 #' @details
 #' ## Properties
 
@@ -22,22 +35,12 @@
 #'  |text        |text          |Specifies text to accompany the component's icon.                                               |string &#124; undefined |FALSE                 |
 #'  |textEnabled |text-enabled  |When `true`, displays the `text` value in the component.                                        |boolean                 |TRUE                  |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param appearance Specifies the component's appearance style.
-#' @param disabled When `true`, prevents interaction and decreases the component's opacity.
-#' @param icon Specifies an icon to display.
-#' @param icon_flip_rtl When `true` and the element direction is right-to-left (`"rtl"`), flips the component`s `icon`.
-#' @param kind Specifies the component's kind, which determines border and background styling.
-#' @param label Specifies an accessible label for the component.
-#' @param loading When `true`, a busy indicator is displayed.
-#' @param scale Specifies the size of the component.
-#' @param text Specifies text to accompany the component's icon.
-#' @param text_enabled When `true`, displays the `text` value in the component.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/fab/)
+#'
 #' @examples
 #' calcite_fab(
 #'   disabled = TRUE,
@@ -61,15 +64,14 @@ calcite_fab <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertFlag(disabled, null.ok = TRUE)
-  checkmate::assertString(icon, null.ok = TRUE)
-  checkmate::assertFlag(icon_flip_rtl, null.ok = TRUE)
-  checkmate::assertString(label, null.ok = TRUE)
-  checkmate::assertFlag(loading, null.ok = TRUE)
-  checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
-  checkmate::assertString(text, null.ok = TRUE)
-  checkmate::assertFlag(text_enabled, null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertFlag(disabled, null.ok = TRUE)
+checkmate::assertFlag(icon_flip_rtl, null.ok = TRUE)
+checkmate::assertString(label, null.ok = TRUE)
+checkmate::assertFlag(loading, null.ok = TRUE)
+checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertString(text, null.ok = TRUE)
+checkmate::assertFlag(text_enabled, null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

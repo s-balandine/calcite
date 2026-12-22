@@ -4,6 +4,32 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param clearable When `true`, an empty value (`null`) will be allowed as a `value`. When `false`, an offset or name value is enforced, and clearing the input or blurring will restore the last valid `value`.
+#' @param disabled When `true`, prevents interaction and decreases the component's opacity.
+#' @param form Specifies the `id` of the component's associated form. When not set, the component is associated with its ancestor form element, if one exists.
+#' @param label Specifies an accessible label for the component.
+#' @param label_text Specifies the component's label text.
+#' @param max_items Specifies the component's maximum number of options to display before displaying a scrollbar.
+#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
+#' @param mode This specifies the type of `value` and the associated options presented to the user: Using `"offset"` will provide options that show timezone offsets. Using `"name"` will provide options that show the IANA time zone names.
+#' @param name Specifies the name of the component. Required to pass the component's `value` on form submission.
+#' @param offset_style When `mode` is `"offset"`, specifies how the offset will be displayed. - `"user"` uses `UTC` or `GMT` depending on the user's locale. - `"gmt"` always uses `GMT`. - `"utc"` always uses `UTC`.
+#' @param open When `true`, displays and positions the component.
+#' @param overlay_positioning Specifies the type of positioning to use for overlaid content. - `"absolute"` works for most cases - positioning the component inside of overflowing parent containers, which affects the container's layout. - `"fixed"` is used to escape an overflowing parent container, or when the reference element's `position` CSS property is `"fixed"`.
+#' @param placeholder Specifies placeholder text for the component.
+#' @param read_only When `true`, the component's `value` can be read, but controls are not accessible and the `value` cannot be modified.
+#' @param reference_date This `date` will be used as a reference to Daylight Savings Time when creating time zone item groups. It can be either a Date instance or a string in ISO format (`"YYYY-MM-DD"`, `"YYYY-MM-DDTHH:MM:SS.SSSZ"`).
+#' @param scale Specifies the size of the component.
+#' @param status Specifies the input field's status, which determines message and icons.
+#' @param top_layer_disabled When `true` and the component is `open`, disables top layer placement. Only set this if you need complex z-index control or if top layer placement causes conflicts with third-party components.
+#' @param validation_icon Specifies the validation icon to display under the component.
+#' @param validation_message Specifies the validation message to display under the component.
+#' @param validity The component's current validation state.
+#' @param value The component's value, where the value is the time zone offset or the difference, in minutes, between the selected time zone and UTC. If no value is provided, the user's time zone offset will be selected by default.
+#' @param label_content A slot for rendering content next to the component's `labelText`.
+#'
 #' @details
 #' ## Properties
 
@@ -54,35 +80,12 @@
 #'  |:-------------|:-----------------------------------------------------------------|
 #'  |label-content |A slot for rendering content next to the component's `labelText`. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param clearable When `true`, an empty value (`null`) will be allowed as a `value`. When `false`, an offset or name value is enforced, and clearing the input or blurring will restore the last valid `value`.
-#' @param disabled When `true`, prevents interaction and decreases the component's opacity.
-#' @param form Specifies the `id` of the component's associated form. When not set, the component is associated with its ancestor form element, if one exists.
-#' @param label Specifies an accessible label for the component.
-#' @param label_text Specifies the component's label text.
-#' @param max_items Specifies the component's maximum number of options to display before displaying a scrollbar.
-#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
-#' @param mode This specifies the type of `value` and the associated options presented to the user: Using `"offset"` will provide options that show timezone offsets.
-#' @param name Specifies the name of the component. Required to pass the component's `value` on form submission.
-#' @param offset_style When `mode` is `"offset"`, specifies how the offset will be displayed. - `"user"` uses `UTC` or `GMT` depending on the user's locale. - `"gmt"` always uses `GMT`. - `"utc"` always uses `UTC`.
-#' @param open When `true`, displays and positions the component.
-#' @param overlay_positioning Specifies the type of positioning to use for overlaid content.
-#' @param placeholder Specifies placeholder text for the component.
-#' @param read_only When `true`, the component's `value` can be read, but controls are not accessible and the `value` cannot be modified.
-#' @param reference_date This `date` will be used as a reference to Daylight Savings Time when creating time zone item groups.
-#' @param scale Specifies the size of the component.
-#' @param status Specifies the input field's status, which determines message and icons.
-#' @param top_layer_disabled When `true` and the component is `open`, disables top layer placement. Only set this if you need complex z-index control or if top layer placement causes conflicts with third-party components.
-#' @param validation_icon Specifies the validation icon to display under the component.
-#' @param validation_message Specifies the validation message to display under the component.
-#' @param validity The component's current validation state.
-#' @param value The component's value, where the value is the time zone offset or the difference, in minutes, between the selected time zone and UTC.
-#' @param label_content A slot for rendering content next to the component's `labelText`.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/input-time-zone/)
+#'
 #' @examples
 #' calcite_input_time_zone(
 #'   disabled = TRUE,
@@ -120,25 +123,25 @@ calcite_input_time_zone <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertFlag(clearable, null.ok = TRUE)
-  checkmate::assertFlag(disabled, null.ok = TRUE)
-  checkmate::assertString(form, null.ok = TRUE)
-  checkmate::assertString(label, null.ok = TRUE)
-  checkmate::assertString(label_text, null.ok = TRUE)
-  checkmate::assertNumber(max_items, null.ok = TRUE)
-  checkmate::assertChoice(mode, choices = c("offset", "name"), null.ok = TRUE)
-  checkmate::assertString(name, null.ok = TRUE)
-  checkmate::assertChoice(offset_style, choices = c("user", "gmt", "utc"), null.ok = TRUE)
-  checkmate::assertFlag(open, null.ok = TRUE)
-  checkmate::assertChoice(overlay_positioning, choices = c("absolute", "fixed"), null.ok = TRUE)
-  checkmate::assertString(placeholder, null.ok = TRUE)
-  checkmate::assertFlag(read_only, null.ok = TRUE)
-  checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
-  checkmate::assertChoice(status, choices = c("invalid", "valid", "idle"), null.ok = TRUE)
-  checkmate::assertFlag(top_layer_disabled, null.ok = TRUE)
-  checkmate::assertString(validation_message, null.ok = TRUE)
-  checkmate::assertString(value, null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertFlag(clearable, null.ok = TRUE)
+checkmate::assertFlag(disabled, null.ok = TRUE)
+checkmate::assertString(form, null.ok = TRUE)
+checkmate::assertString(label, null.ok = TRUE)
+checkmate::assertString(label_text, null.ok = TRUE)
+checkmate::assertNumber(max_items, null.ok = TRUE)
+checkmate::assertChoice(mode, choices = c("offset", "name"), null.ok = TRUE)
+checkmate::assertString(name, null.ok = TRUE)
+checkmate::assertChoice(offset_style, choices = c("user", "gmt", "utc"), null.ok = TRUE)
+checkmate::assertFlag(open, null.ok = TRUE)
+checkmate::assertChoice(overlay_positioning, choices = c("absolute", "fixed"), null.ok = TRUE)
+checkmate::assertString(placeholder, null.ok = TRUE)
+checkmate::assertFlag(read_only, null.ok = TRUE)
+checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertChoice(status, choices = c("invalid", "valid", "idle"), null.ok = TRUE)
+checkmate::assertFlag(top_layer_disabled, null.ok = TRUE)
+checkmate::assertString(validation_message, null.ok = TRUE)
+checkmate::assertString(value, null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

@@ -4,6 +4,22 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param alpha_channel When `true`, the component will allow updates to the color's alpha value.
+#' @param channels_disabled When `true`, hides the RGB/HSV channel inputs.
+#' @param clearable When `true`, an empty color (`null`) will be allowed as a `value`. When `false`, a color value is enforced, and clearing the input or blurring will restore the last valid `value`.
+#' @param disabled When `true`, interaction is prevented and the component is displayed with lower opacity.
+#' @param field_disabled When `true`, hides the color field.
+#' @param format The format of `value`. When `"auto"`, the format will be inferred from `value` when set.
+#' @param hex_disabled When `true`, hides the hex input.
+#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
+#' @param numbering_system Specifies the Unicode numeral system used by the component for localization.
+#' @param saved_disabled When `true`, hides the saved colors section.
+#' @param scale Specifies the size of the component.
+#' @param storage_id Specifies the storage ID for colors.
+#' @param value The component's value, where the value can be a CSS color string, or a RGB, HSL or HSV object. The type will be preserved as the color is updated.
+#'
 #' @details
 #' ## Properties
 
@@ -34,25 +50,12 @@
 #'  |calciteColorPickerChange |Fires when the color value has changed.                                                                                                                                                                      |
 #'  |calciteColorPickerInput  |Fires as the color value changes. Similar to the `calciteColorPickerChange` event with the exception of dragging. When dragging the color field or hue slider thumb, this event fires as the thumb is moved. |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param alpha_channel When `true`, the component will allow updates to the color's alpha value.
-#' @param channels_disabled When `true`, hides the RGB/HSV channel inputs.
-#' @param clearable When `true`, an empty color (`null`) will be allowed as a `value`. When `false`, a color value is enforced, and clearing the input or blurring will restore the last valid `value`.
-#' @param disabled When `true`, interaction is prevented and the component is displayed with lower opacity.
-#' @param field_disabled When `true`, hides the color field.
-#' @param format The format of `value`. When `"auto"`, the format will be inferred from `value` when set.
-#' @param hex_disabled When `true`, hides the hex input.
-#' @param message_overrides Replace localized message strings with your own strings. _**Note**: Individual message keys may change between releases._
-#' @param numbering_system Specifies the Unicode numeral system used by the component for localization.
-#' @param saved_disabled When `true`, hides the saved colors section.
-#' @param scale Specifies the size of the component.
-#' @param storage_id Specifies the storage ID for colors.
-#' @param value The component's value, where the value can be a CSS color string, or a RGB, HSL or HSV object. The type will be preserved as the color is updated.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/color-picker/)
+#'
 #' @examples
 #' calcite_color_picker(
 #'   disabled = TRUE,
@@ -77,17 +80,17 @@ calcite_color_picker <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertFlag(alpha_channel, null.ok = TRUE)
-  checkmate::assertFlag(channels_disabled, null.ok = TRUE)
-  checkmate::assertFlag(clearable, null.ok = TRUE)
-  checkmate::assertFlag(disabled, null.ok = TRUE)
-  checkmate::assertFlag(field_disabled, null.ok = TRUE)
-  checkmate::assertFlag(hex_disabled, null.ok = TRUE)
-  checkmate::assertChoice(numbering_system, choices = c("arab", "arabext", "latn"), null.ok = TRUE)
-  checkmate::assertFlag(saved_disabled, null.ok = TRUE)
-  checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
-  checkmate::assertString(storage_id, null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertFlag(alpha_channel, null.ok = TRUE)
+checkmate::assertFlag(channels_disabled, null.ok = TRUE)
+checkmate::assertFlag(clearable, null.ok = TRUE)
+checkmate::assertFlag(disabled, null.ok = TRUE)
+checkmate::assertFlag(field_disabled, null.ok = TRUE)
+checkmate::assertFlag(hex_disabled, null.ok = TRUE)
+checkmate::assertChoice(numbering_system, choices = c("arab", "arabext", "latn"), null.ok = TRUE)
+checkmate::assertFlag(saved_disabled, null.ok = TRUE)
+checkmate::assertChoice(scale, choices = c("s", "m", "l"), null.ok = TRUE)
+checkmate::assertString(storage_id, null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(

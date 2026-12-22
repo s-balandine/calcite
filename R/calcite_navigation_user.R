@@ -4,6 +4,16 @@
 #'
 #' 
 #'
+#' @param ... named attributes passed to `htmltools::tag()`
+#' @param id Component ID (required for Shiny reactivity)
+#' @param active When `true`, the component is highlighted.
+#' @param full_name Specifies the full name of the user.
+#' @param label Specifies an accessible label for the component.
+#' @param text_disabled When `true`, hides the `fullName` and `username` contents.
+#' @param thumbnail Specifies the `src` to an image (remember to add a token if the user is private).
+#' @param user_id Specifies the unique id of the user.
+#' @param username Specifies the username of the user.
+#'
 #' @details
 #' ## Properties
 
@@ -19,19 +29,12 @@
 #'  |userId       |user-id       |Specifies the unique id of the user.                                              |string &#124; undefined |FALSE                 |
 #'  |username     |username      |Specifies the username of the user.                                               |string &#124; undefined |FALSE                 |
 #'
-#' @param id Component ID (required for Shiny reactivity)
-#' @param active When `true`, the component is highlighted.
-#' @param full_name Specifies the full name of the user.
-#' @param label Specifies an accessible label for the component.
-#' @param text_disabled When `true`, hides the `fullName` and `username` contents.
-#' @param thumbnail Specifies the `src` to an image (remember to add a token if the user is private).
-#' @param user_id Specifies the unique id of the user.
-#' @param username Specifies the username of the user.
-#'
-#' @param ... named attributes passed to `htmltools::tag()`
 #' @export
+#'
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
+#'
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/navigation-user/)
+#'
 #' @examples
 #' calcite_navigation_user(
 #'   label = 'example'
@@ -49,14 +52,14 @@ calcite_navigation_user <- function(
 ) {
 
   # Validate arguments
-  checkmate::assertString(id, null.ok = TRUE)
-  checkmate::assertFlag(active, null.ok = TRUE)
-  checkmate::assertString(full_name, null.ok = TRUE)
-  checkmate::assertString(label, null.ok = TRUE)
-  checkmate::assertFlag(text_disabled, null.ok = TRUE)
-  checkmate::assertString(thumbnail, null.ok = TRUE)
-  checkmate::assertString(user_id, null.ok = TRUE)
-  checkmate::assertString(username, null.ok = TRUE)
+checkmate::assertString(id, null.ok = TRUE)
+checkmate::assertFlag(active, null.ok = TRUE)
+checkmate::assertString(full_name, null.ok = TRUE)
+checkmate::assertString(label, null.ok = TRUE)
+checkmate::assertFlag(text_disabled, null.ok = TRUE)
+checkmate::assertString(thumbnail, null.ok = TRUE)
+checkmate::assertString(user_id, null.ok = TRUE)
+checkmate::assertString(username, null.ok = TRUE)
 
   # Build attributes list
   attribs <- compact(list(
