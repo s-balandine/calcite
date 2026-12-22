@@ -58,7 +58,9 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/tab-title/)
 #' @examples
-#' calcite_tab_title()
+#' calcite_tab_title(
+#'   disabled = TRUE
+#' )
 calcite_tab_title <- function(
   ...,
   id = NULL,

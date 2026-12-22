@@ -27,7 +27,10 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/menu/)
 #' @examples
-#' calcite_menu()
+#' calcite_menu(
+#'   label = 'example',
+#'   scale = 'm'
+#' )
 calcite_menu <- function(
   ...,
   id = NULL,

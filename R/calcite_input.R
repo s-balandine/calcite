@@ -120,7 +120,14 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/input/)
 #' @examples
-#' calcite_input()
+#' calcite_input(
+#'   disabled = TRUE,
+#'   icon = TRUE,
+#'   label = 'example',
+#'   scale = 'm',
+#'   action = 'action content',
+#'   label_content = 'label-content content'
+#' )
 calcite_input <- function(
   ...,
   id = NULL,

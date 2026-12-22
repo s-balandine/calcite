@@ -60,7 +60,11 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/tooltip/)
 #' @examples
-#' calcite_tooltip()
+#' calcite_tooltip(
+#'   label = 'example',
+#'   open = TRUE,
+#'   scale = 'm'
+#' )
 calcite_tooltip <- function(
   ...,
   id = NULL,

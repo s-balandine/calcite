@@ -31,7 +31,10 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/loader/)
 #' @examples
-#' calcite_loader()
+#' calcite_loader(
+#'   label = 'example',
+#'   scale = 'm'
+#' )
 calcite_loader <- function(
   ...,
   id = NULL,

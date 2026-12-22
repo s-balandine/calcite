@@ -72,7 +72,10 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/sheet/)
 #' @examples
-#' calcite_sheet()
+#' calcite_sheet(
+#'   label = 'example',
+#'   open = TRUE
+#' )
 calcite_sheet <- function(
   ...,
   id = NULL,

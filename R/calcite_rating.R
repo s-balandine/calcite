@@ -66,7 +66,11 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/rating/)
 #' @examples
-#' calcite_rating()
+#' calcite_rating(
+#'   disabled = TRUE,
+#'   scale = 'm',
+#'   label_content = 'label-content content'
+#' )
 calcite_rating <- function(
   ...,
   id = NULL,

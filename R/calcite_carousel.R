@@ -59,7 +59,10 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/carousel/)
 #' @examples
-#' calcite_carousel()
+#' calcite_carousel(
+#'   disabled = TRUE,
+#'   label = 'example'
+#' )
 calcite_carousel <- function(
   ...,
   id = NULL,

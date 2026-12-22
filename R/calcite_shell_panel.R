@@ -60,7 +60,9 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/shell-panel/)
 #' @examples
-#' calcite_shell_panel()
+#' calcite_shell_panel(
+#'   action_bar = 'action-bar content'
+#' )
 calcite_shell_panel <- function(
   ...,
   id = NULL,

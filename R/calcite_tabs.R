@@ -39,7 +39,10 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/tabs/)
 #' @examples
-#' calcite_tabs()
+#' calcite_tabs(
+#'   scale = 'm',
+#'   title_group = 'title-group content'
+#' )
 calcite_tabs <- function(
   ...,
   id = NULL,

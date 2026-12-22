@@ -92,7 +92,14 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/text-area/)
 #' @examples
-#' calcite_text_area()
+#' calcite_text_area(
+#'   disabled = TRUE,
+#'   label = 'example',
+#'   scale = 'l',
+#'   label_content = 'label-content content',
+#'   footer_start = 'footer-start content',
+#'   footer_end = 'footer-end content'
+#' )
 calcite_text_area <- function(
   ...,
   id = NULL,

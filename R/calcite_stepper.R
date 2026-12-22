@@ -49,7 +49,10 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/stepper/)
 #' @examples
-#' calcite_stepper()
+#' calcite_stepper(
+#'   icon = TRUE,
+#'   scale = 'm'
+#' )
 calcite_stepper <- function(
   ...,
   id = NULL,

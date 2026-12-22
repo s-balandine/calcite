@@ -35,7 +35,9 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/autocomplete-item-group/)
 #' @examples
-#' calcite_autocomplete_item_group()
+#' calcite_autocomplete_item_group(
+#'   heading = 'example'
+#' )
 calcite_autocomplete_item_group <- function(
   ...,
   id = NULL,

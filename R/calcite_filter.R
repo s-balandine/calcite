@@ -45,7 +45,11 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/filter/)
 #' @examples
-#' calcite_filter()
+#' calcite_filter(
+#'   disabled = TRUE,
+#'   label = 'example',
+#'   scale = 'm'
+#' )
 calcite_filter <- function(
   ...,
   id = NULL,

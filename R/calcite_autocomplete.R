@@ -109,7 +109,16 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/autocomplete/)
 #' @examples
-#' calcite_autocomplete()
+#' calcite_autocomplete(
+#'   disabled = TRUE,
+#'   icon = TRUE,
+#'   label = 'example',
+#'   open = TRUE,
+#'   scale = 'm',
+#'   content_bottom = 'content-bottom content',
+#'   content_top = 'content-top content',
+#'   label_content = 'label-content content'
+#' )
 calcite_autocomplete <- function(
   ...,
   id = NULL,

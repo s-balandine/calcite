@@ -53,7 +53,12 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/tree-item/)
 #' @examples
-#' calcite_tree_item()
+#' calcite_tree_item(
+#'   disabled = TRUE,
+#'   label = 'example',
+#'   children = 'children content',
+#'   actions_end = 'actions-end content'
+#' )
 calcite_tree_item <- function(
   ...,
   id = NULL,

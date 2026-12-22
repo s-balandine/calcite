@@ -33,7 +33,9 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/navigation-user/)
 #' @examples
-#' calcite_navigation_user()
+#' calcite_navigation_user(
+#'   label = 'example'
+#' )
 calcite_navigation_user <- function(
   ...,
   id = NULL,

@@ -45,7 +45,11 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/card-group/)
 #' @examples
-#' calcite_card_group()
+#' calcite_card_group(
+#'   disabled = TRUE,
+#'   label = 'example',
+#'   scale = 'm'
+#' )
 calcite_card_group <- function(
   ...,
   id = NULL,

@@ -59,7 +59,11 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/radio-button-group/)
 #' @examples
-#' calcite_radio_button_group()
+#' calcite_radio_button_group(
+#'   disabled = TRUE,
+#'   scale = 'm',
+#'   label_content = 'label-content content'
+#' )
 calcite_radio_button_group <- function(
   ...,
   id = NULL,

@@ -53,7 +53,11 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/checkbox/)
 #' @examples
-#' calcite_checkbox()
+#' calcite_checkbox(
+#'   disabled = TRUE,
+#'   label = 'example',
+#'   scale = 'm'
+#' )
 calcite_checkbox <- function(
   ...,
   id = NULL,

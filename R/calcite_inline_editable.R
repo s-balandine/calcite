@@ -50,7 +50,10 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/inline-editable/)
 #' @examples
-#' calcite_inline_editable()
+#' calcite_inline_editable(
+#'   disabled = TRUE,
+#'   scale = 'm'
+#' )
 calcite_inline_editable <- function(
   ...,
   id = NULL,

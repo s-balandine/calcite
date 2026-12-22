@@ -57,7 +57,18 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/navigation/)
 #' @examples
-#' calcite_navigation()
+#' calcite_navigation(
+#'   label = 'example',
+#'   scale = 'm',
+#'   logo = 'logo content',
+#'   user = 'user content',
+#'   progress = 'progress content',
+#'   content_start = 'content-start content',
+#'   content_center = 'content-center content',
+#'   content_end = 'content-end content',
+#'   navigation_secondary = 'navigation-secondary content',
+#'   navigation_tertiary = 'navigation-tertiary content'
+#' )
 calcite_navigation <- function(
   ...,
   id = NULL,

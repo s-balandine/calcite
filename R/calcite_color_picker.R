@@ -54,7 +54,10 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/color-picker/)
 #' @examples
-#' calcite_color_picker()
+#' calcite_color_picker(
+#'   disabled = TRUE,
+#'   scale = 'm'
+#' )
 calcite_color_picker <- function(
   ...,
   id = NULL,

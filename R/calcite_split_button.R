@@ -78,7 +78,10 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/split-button/)
 #' @examples
-#' calcite_split_button()
+#' calcite_split_button(
+#'   disabled = TRUE,
+#'   scale = 'm'
+#' )
 calcite_split_button <- function(
   ...,
   id = NULL,

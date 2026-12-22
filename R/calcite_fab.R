@@ -39,7 +39,12 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/fab/)
 #' @examples
-#' calcite_fab()
+#' calcite_fab(
+#'   disabled = TRUE,
+#'   icon = 'example',
+#'   label = 'example',
+#'   scale = 'm'
+#' )
 calcite_fab <- function(
   ...,
   id = NULL,

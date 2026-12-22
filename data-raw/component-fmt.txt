@@ -17,5 +17,5 @@
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/{{gsub("calcite-", "", tag)}}/)
 #'
 #' @examples
-#' {{ fn_name }}()
+{{ example }}
 {{ function_body }}

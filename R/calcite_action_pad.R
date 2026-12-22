@@ -57,7 +57,10 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/action-pad/)
 #' @examples
-#' calcite_action_pad()
+#' calcite_action_pad(
+#'   scale = 'm',
+#'   expand_tooltip = 'expand-tooltip content'
+#' )
 calcite_action_pad <- function(
   ...,
   id = NULL,

@@ -31,7 +31,10 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/option-group/)
 #' @examples
-#' calcite_option_group()
+#' calcite_option_group(
+#'   disabled = TRUE,
+#'   label = 'example'
+#' )
 calcite_option_group <- function(
   ...,
   id = NULL,

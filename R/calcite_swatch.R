@@ -48,7 +48,12 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/swatch/)
 #' @examples
-#' calcite_swatch()
+#' calcite_swatch(
+#'   disabled = TRUE,
+#'   label = 'example',
+#'   scale = 'm',
+#'   image = 'image content'
+#' )
 calcite_swatch <- function(
   ...,
   id = NULL,

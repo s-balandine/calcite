@@ -67,7 +67,14 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/combobox-item/)
 #' @examples
-#' calcite_combobox_item()
+#' calcite_combobox_item(
+#'   description = 'example',
+#'   disabled = TRUE,
+#'   heading = 'example',
+#'   icon = 'example',
+#'   content_end = 'content-end content',
+#'   content_start = 'content-start content'
+#' )
 calcite_combobox_item <- function(
   ...,
   id = NULL,

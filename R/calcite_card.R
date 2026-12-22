@@ -61,7 +61,16 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/card/)
 #' @examples
-#' calcite_card()
+#' calcite_card(
+#'   disabled = TRUE,
+#'   label = 'example',
+#'   scale = 'm',
+#'   thumbnail = 'thumbnail content',
+#'   heading = 'heading content',
+#'   description = 'description content',
+#'   footer_start = 'footer-start content',
+#'   footer_end = 'footer-end content'
+#' )
 calcite_card <- function(
   ...,
   id = NULL,

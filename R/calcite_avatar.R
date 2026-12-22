@@ -31,7 +31,10 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/avatar/)
 #' @examples
-#' calcite_avatar()
+#' calcite_avatar(
+#'   label = 'example',
+#'   scale = 'm'
+#' )
 calcite_avatar <- function(
   ...,
   id = NULL,

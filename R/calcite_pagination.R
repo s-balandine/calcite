@@ -41,7 +41,9 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/pagination/)
 #' @examples
-#' calcite_pagination()
+#' calcite_pagination(
+#'   scale = 'm'
+#' )
 calcite_pagination <- function(
   ...,
   id = NULL,

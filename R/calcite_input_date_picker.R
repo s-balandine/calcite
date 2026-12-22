@@ -108,7 +108,13 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/input-date-picker/)
 #' @examples
-#' calcite_input_date_picker()
+#' calcite_input_date_picker(
+#'   disabled = TRUE,
+#'   label = 'example',
+#'   open = TRUE,
+#'   scale = 's',
+#'   label_content = 'label-content content'
+#' )
 calcite_input_date_picker <- function(
   ...,
   id = NULL,

@@ -392,10 +392,56 @@ make_component_params <- function(props, slots) {
   paste(lines, collapse = "\n")
 }
 
+# Build an executable @examples body for one component, showing a few
+# representative properties and its slots (mirrors the hand-written docs).
+make_component_example <- function(fn_name, props, slots) {
+  demo_value <- function(type) {
+    if (is.null(type) || is.na(type)) return(NA_character_)
+    t <- gsub("&#124;", "|", type, fixed = TRUE)
+    parts <- trimws(strsplit(t, "|", fixed = TRUE)[[1]])
+    quoted <- grepl('^".*"$', parts)
+    if (any(quoted)) return(paste0("'", gsub('^"|"$', "", parts[quoted][1]), "'"))
+    if ("boolean" %in% parts) return("TRUE")
+    if ("number" %in% parts) return("1")
+    if ("string" %in% parts || "IconName" %in% parts) return("'example'")
+    if ("Scale" %in% parts) return("'m'")
+    NA_character_
+  }
+
+  args <- character()
+
+  if (!is.null(props) && nrow(props)) {
+    pn <- .to_snake(props$name)
+    pv <- vapply(props$type, demo_value, character(1))
+    keep <- c("label", "heading", "description", "scale", "disabled", "open", "icon")
+    for (i in seq_len(nrow(props))) {
+      if (pn[i] %in% keep && !is.na(pv[i])) {
+        args <- c(args, paste0("  ", pn[i], " = ", pv[i]))
+      }
+    }
+  }
+
+  if (!is.null(slots) && nrow(slots)) {
+    for (i in seq_len(nrow(slots))) {
+      s <- slots$name[i]
+      if (!nzchar(s)) next
+      s_arg <- gsub("-", "_", s)
+      if (!is.null(props) && s_arg %in% .to_snake(props$name)) next
+      args <- c(args, paste0("  ", s_arg, " = '", s, " content'"))
+    }
+  }
+
+  if (!length(args)) return(paste0("#' ", fn_name, "()"))
+  args[-length(args)] <- paste0(args[-length(args)], ",")
+  body <- c(paste0(fn_name, "("), args, ")")
+  paste(paste0("#' ", body), collapse = "\n")
+}
+
 make_doc_page <- function(.fmt, name, fn_name, tag, docs, props, events, slots, deprecation) {
   tables <- make_tables(props, events, slots)
   function_body <- make_component_function(tag, fn_name, props, slots)
   params <- make_component_params(props, slots)
+  example <- make_component_example(fn_name, props, slots)
 
   glue::glue(.fmt, .open = "{{", .close = "}}")
 }

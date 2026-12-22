@@ -73,7 +73,12 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/action-bar/)
 #' @examples
-#' calcite_action_bar()
+#' calcite_action_bar(
+#'   scale = 'm',
+#'   actions_end = 'actions-end content',
+#'   actions_start = 'actions-start content',
+#'   expand_tooltip = 'expand-tooltip content'
+#' )
 calcite_action_bar <- function(
   ...,
   id = NULL,

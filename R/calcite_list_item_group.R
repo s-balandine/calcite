@@ -33,7 +33,11 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/list-item-group/)
 #' @examples
-#' calcite_list_item_group()
+#' calcite_list_item_group(
+#'   disabled = TRUE,
+#'   heading = 'example',
+#'   scale = 'm'
+#' )
 calcite_list_item_group <- function(
   ...,
   id = NULL,

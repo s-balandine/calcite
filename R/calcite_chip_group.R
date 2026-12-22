@@ -45,7 +45,11 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/chip-group/)
 #' @examples
-#' calcite_chip_group()
+#' calcite_chip_group(
+#'   disabled = TRUE,
+#'   label = 'example',
+#'   scale = 'm'
+#' )
 calcite_chip_group <- function(
   ...,
   id = NULL,

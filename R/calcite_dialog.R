@@ -121,7 +121,27 @@
 #' @return an object of class `calcite_component` which is a subclass of `shiny.tag`
 #' @references [Official Documentation](https://developers.arcgis.com/calcite-design-system/components/dialog/)
 #' @examples
-#' calcite_dialog()
+#' calcite_dialog(
+#'   description = 'example',
+#'   heading = 'example',
+#'   icon = 'example',
+#'   open = TRUE,
+#'   scale = 'm',
+#'   custom_content = 'custom-content content',
+#'   action_bar = 'action-bar content',
+#'   alerts = 'alerts content',
+#'   content_bottom = 'content-bottom content',
+#'   content_top = 'content-top content',
+#'   header_actions_start = 'header-actions-start content',
+#'   header_actions_end = 'header-actions-end content',
+#'   header_content = 'header-content content',
+#'   header_top = 'header-top content',
+#'   header_menu_actions = 'header-menu-actions content',
+#'   fab = 'fab content',
+#'   footer = 'footer content',
+#'   footer_end = 'footer-end content',
+#'   footer_start = 'footer-start content'
+#' )
 calcite_dialog <- function(
   ...,
   id = NULL,
