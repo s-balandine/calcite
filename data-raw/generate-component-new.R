@@ -147,9 +147,255 @@ make_tables <- function(.props, .events, .slots) {
 
 .fmt <- brio::read_file("data-raw/component-fmt.txt")
 
+# --- Build a component function with explicit arguments ----------------------
+
+.to_snake <- function(x) {
+  x <- gsub("([a-z0-9])([A-Z])", "\\1_\\2", x, perl = TRUE)
+  x <- gsub("([A-Z]+)([A-Z][a-z])", "\\1_\\2", x, perl = TRUE)
+  tolower(x)
+}
+
+# Parse the `type` field into a character vector when it is an enum of strings
+.parse_enum <- function(type) {
+  if (is.null(type) || is.na(type)) return(character())
+  parts <- trimws(strsplit(type, "|", fixed = TRUE)[[1]])
+  quoted <- grepl('^".*"$', parts)
+  if (length(parts) >= 1 && any(quoted) && all(quoted | parts == "")) {
+    gsub('^"|"$', "", parts[quoted])
+  } else {
+    character()
+  }
+}
+
+# Known enumerations for named calcite types used in the docs.
+NAMED_ENUMS <- list(
+  Scale = c("s", "m", "l"),
+  Status = c("invalid", "valid", "idle"),
+  Alignment = c("start", "center", "end"),
+  OverlayPositioning = c("absolute", "fixed"),
+  FlipContext = c("both", "start", "end"),
+  HeadingLevel = c("1", "2", "3", "4", "5", "6"),
+  DisplayMode = c("float", "overlay", "dock"),
+  TabPosition = c("top", "bottom"),
+  HourFormat = c("user", "12", "24"),
+  NumberingSystem = c("arab", "arabext", "latn"),
+  LogicalFlowPosition = c("inline-start", "inline-end", "block-start", "block-end"),
+  LogicalPlacement = c(
+    "top", "top-start", "top-end", "bottom", "bottom-start", "bottom-end",
+    "left", "right"
+  ),
+  MenuPlacement = c(
+    "top", "top-start", "top-end", "bottom", "bottom-start", "bottom-end",
+    "left", "left-start", "left-end", "right", "right-start", "right-end"
+  ),
+  OffsetStyle = c("user", "gmt", "utc"),
+  Layout = c("inline", "grid", "horizontal", "vertical"),
+  ArrowType = c("full", "partial", "none"),
+  AutoplayType = c("on", "off", "paused"),
+  TabLayout = c("inline", "center"),
+  InputPlacement = c("start", "end"),
+  PaginationPosition = c("top", "bottom"),
+  TimeZoneMode = c("offset", "name")
+)
+
+# Return the checkmate assertion call (character scalar) for an argument given
+# its type, or NULL when no safe check can be produced.
+.validation_for <- function(arg, type) {
+  if (is.null(type) || is.na(type)) return(NULL)
+  type <- gsub("&#124;", "|", type, fixed = TRUE)
+  parts <- trimws(strsplit(type, "|", fixed = TRUE)[[1]])
+
+  enum <- .parse_enum(type)
+  if (length(enum)) {
+    choices <- paste0('"', enum, '"', collapse = ", ")
+    return(paste0(
+      "checkmate::assertChoice(", arg, ", choices = c(", choices,
+      "), null.ok = TRUE)"
+    ))
+  }
+
+  for (nm in names(NAMED_ENUMS)) {
+    if (nm %in% parts) {
+      choices <- paste0('"', NAMED_ENUMS[[nm]], '"', collapse = ", ")
+      return(paste0(
+        "checkmate::assertChoice(", arg, ", choices = c(", choices,
+        "), null.ok = TRUE)"
+      ))
+    }
+  }
+
+  if (identical(parts, "boolean") ||
+      (all(parts %in% c("boolean", "undefined")) && "boolean" %in% parts)) {
+    return(paste0("checkmate::assertFlag(", arg, ", null.ok = TRUE)"))
+  }
+  if (identical(parts, "number") ||
+      (all(parts %in% c("number", "undefined")) && "number" %in% parts)) {
+    return(paste0("checkmate::assertNumber(", arg, ", null.ok = TRUE)"))
+  }
+  if (identical(parts, "string") ||
+      (all(parts %in% c("string", "undefined", "IconName")) &&
+        "string" %in% parts)) {
+    return(paste0("checkmate::assertString(", arg, ", null.ok = TRUE)"))
+  }
+  NULL
+}
+
+# Returns the lines of the R function (signature + body) for one component.
+make_component_function <- function(tag, fn_name, props, slots) {
+  dep_name <- paste0(tag, "-binding")
+  script <- paste0(tag, ".js")
+
+  prop_args <- character()
+  prop_entries <- character()
+  validations <- c("checkmate::assertString(id, null.ok = TRUE)")
+
+  if (!is.null(props) && nrow(props)) {
+    for (i in seq_len(nrow(props))) {
+      nm <- .to_snake(props$name[i])
+      attr_name <- props$attr[i]
+      type <- props$type[i]
+
+      prop_args <- c(prop_args, paste0("  ", nm, " = NULL"))
+
+      if (!is.na(attr_name) && nzchar(attr_name) && attr_name != "NA") {
+        key <- if (grepl("-", attr_name)) paste0("`", attr_name, "`") else attr_name
+        prop_entries <- c(prop_entries, paste0("    ", key, " = ", nm))
+      } else {
+        prop_entries <- c(prop_entries, paste0("    ", nm, " = ", nm))
+      }
+
+      v <- .validation_for(nm, type)
+      if (!is.null(v)) {
+        validations <- c(validations, v)
+      }
+    }
+  }
+
+  slot_args <- character()
+  slot_content <- character()
+  if (!is.null(slots) && nrow(slots)) {
+    for (i in seq_len(nrow(slots))) {
+      s <- slots$name[i]
+      if (!nzchar(s)) next
+      s_arg <- gsub("-", "_", s)
+      if (s_arg %in% .to_snake(props$name)) next
+      slot_args <- c(slot_args, paste0("  ", s_arg, " = NULL"))
+      slot_content <- c(slot_content, paste0('    add_slot(', s_arg, ', "', s, '")'))
+    }
+  }
+
+  sig <- c("  ...", "  id = NULL", prop_args, slot_args)
+
+  lines <- c(
+    paste0(fn_name, " <- function("),
+    paste0(sig[-length(sig)], ","),
+    sig[length(sig)],
+    ") {"
+  )
+
+  if (length(validations)) {
+    lines <- c(lines, "", "  # Validate arguments", validations)
+  }
+
+  entries <- c("    id = id", prop_entries)
+  if (length(entries) > 1L) {
+    entries[-length(entries)] <- paste0(entries[-length(entries)], ",")
+  }
+
+  lines <- c(
+    lines,
+    "",
+    "  # Build attributes list",
+    "  attribs <- compact(list(",
+    entries,
+    "  ))",
+    "",
+    "  # Get extra content from dots",
+    "  attribs_extra <- rlang::dots_list(...)",
+    "  attribs <- c(attribs, attribs_extra[!names(attribs_extra) %in% names(attribs)])",
+    "  attribs <- clean_attribs(attribs)"
+  )
+
+  if (length(slot_content)) {
+    sc <- slot_content
+    if (length(sc) > 1L) sc[-length(sc)] <- paste0(sc[-length(sc)], ",")
+    lines <- c(
+      lines,
+      "",
+      "  # Collect slot content",
+      "  slot_content <- compact(list(",
+      sc,
+      "  ))"
+    )
+  }
+
+  lines <- c(
+    lines,
+    "",
+    "  # Custom binding for the component",
+    "  component_binding <- htmltools::htmlDependency(",
+    paste0('    name = "', dep_name, '",'),
+    "    version = calcite_version(),",
+    '    src = c(file = system.file("www", package = "calcite")),',
+    paste0('    script = "', script, '"'),
+    "  )",
+    "",
+    "  res <- htmltools::tag(",
+    paste0('      "', tag, '",'),
+    "      c(",
+    "        attribs,",
+    if (length(slot_content)) "        slot_content," else NULL,
+    "        list(calcite_dependency(), component_binding)",
+    "      )",
+    "    )",
+    "",
+    '  class(res) <- c("calcite_component", class(res))',
+    "  res",
+    "}"
+  )
+
+  paste(lines, collapse = "\n")
+}
+
+
+# Build the @param documentation lines for one component: id, each property
+# (snake_case arg -> its description) and each named slot, mirroring the
+# hand-written components.
+make_component_params <- function(props, slots) {
+  lines <- c("#' @param id Component ID (required for Shiny reactivity)")
+
+  if (!is.null(props) && nrow(props)) {
+    for (i in seq_len(nrow(props))) {
+      nm <- .to_snake(props$name[i])
+      desc <- props$docs[i]
+      desc <- gsub("\\s+", " ", desc)
+      desc <- trimws(desc)
+      if (!nzchar(desc)) desc <- "Component property."
+      lines <- c(lines, paste0("#' @param ", nm, " ", desc))
+    }
+  }
+
+  if (!is.null(slots) && nrow(slots)) {
+    for (i in seq_len(nrow(slots))) {
+      s <- slots$name[i]
+      if (!nzchar(s)) next
+      s_arg <- gsub("-", "_", s)
+      if (!is.null(props) && s_arg %in% .to_snake(props$name)) next
+      desc <- slots$docs[i]
+      desc <- gsub("\\s+", " ", desc)
+      desc <- trimws(desc)
+      if (!nzchar(desc)) desc <- "Slot content."
+      lines <- c(lines, paste0("#' @param ", s_arg, " ", desc))
+    }
+  }
+
+  paste(lines, collapse = "\n")
+}
 
 make_doc_page <- function(.fmt, name, fn_name, tag, docs, props, events, slots, deprecation) {
   tables <- make_tables(props, events, slots)
+  function_body <- make_component_function(tag, fn_name, props, slots)
+  params <- make_component_params(props, slots)
 
   glue::glue(.fmt, .open = "{{", .close = "}}")
 }
@@ -168,8 +414,157 @@ make_doc_page <- function(.fmt, name, fn_name, tag, docs, props, events, slots, 
 # components$props[[i]]
 
 
+# --- Per-component Shiny bindings -------------------------------------------
+
+# Build the JS file body for one component. The binding is a self-contained
+# IIFE, mirroring the hand-written bindings (e.g. inst/www/calcite-flow.js),
+# so there is no shared helper to depend on.
+make_component_binding <- function(tag, fn_name, props, events) {
+  # "calcite-action-bar" -> "calciteActionBar"
+  camel <- gsub("-(.)", "\\U\\1\\E", tag, perl = TRUE)
+  camel <- gsub("-", "", camel)
+
+  prop_names <- if (is.null(props)) character() else props$name
+  event_names <- if (is.null(events)) character() else events$event
+
+  js_vec <- function(x) {
+    if (!length(x)) return("[]")
+    paste0(
+      "[\n",
+      paste0("      \"", x, "\"", collapse = ",\n"),
+      "\n    ]"
+    )
+  }
+
+  paste0(
+    "// Custom Shiny input binding for ", tag, "\n",
+    "(function () {\n",
+    "  const binding = new Shiny.InputBinding();\n",
+    "\n",
+    "  const properties = ", js_vec(prop_names), ";\n",
+    "  const events = ", js_vec(event_names), ";\n",
+    "\n",
+    "  $.extend(binding, {\n",
+    "    find: function (scope) {\n",
+    "      return $(scope).find(\"", tag, "\");\n",
+    "    },\n",
+    "\n",
+    "    getId: function (el) {\n",
+    "      return el.id;\n",
+    "    },\n",
+    "\n",
+    "    getValue: function (el) {\n",
+    "      const values = {};\n",
+    "      properties.forEach((prop) => {\n",
+    "        values[prop] = el[prop] ?? el.getAttribute(prop);\n",
+    "      });\n",
+    "      return values;\n",
+    "    },\n",
+    "\n",
+    "    setValue: function (el, data) {\n",
+    "      Object.entries(data).forEach(([key, value]) => {\n",
+    "        if (properties.includes(key)) {\n",
+    "          el[key] = value;\n",
+    "        }\n",
+    "      });\n",
+    "      $(el).trigger(\"", camel, "InputBinding:updated\");\n",
+    "    },\n",
+    "\n",
+    "    subscribe: function (el, callback) {\n",
+    "      events.forEach((event) => {\n",
+    "        $(el).on(`${event}.", camel, "InputBinding`, function () {\n",
+    "          const currentValue = binding.getValue(el);\n",
+    "          Shiny.setInputValue(el.id, currentValue);\n",
+    "          for (const [key, value] of Object.entries(currentValue)) {\n",
+    "            Shiny.setInputValue(`${el.id}_${key}`, { values: value });\n",
+    "          }\n",
+    "          callback(true);\n",
+    "        });\n",
+    "      });\n",
+    "\n",
+    "      $(el).on(\"", camel, "InputBinding:updated\", function () {\n",
+    "        const currentValue = binding.getValue(el);\n",
+    "        Shiny.setInputValue(el.id, currentValue);\n",
+    "        for (const [key, value] of Object.entries(currentValue)) {\n",
+    "          Shiny.setInputValue(`${el.id}_${key}`, { values: value });\n",
+    "        }\n",
+    "        callback(false);\n",
+    "      });\n",
+    "    },\n",
+    "\n",
+    "    unsubscribe: function (el) {\n",
+    "      $(el).off(\".", camel, "InputBinding\");\n",
+    "    },\n",
+    "\n",
+    "    receiveMessage: function (el, data) {\n",
+    "      this.setValue(el, data);\n",
+    "    },\n",
+    "\n",
+    "    getState: function (el) {\n",
+    "      return this.getValue(el);\n",
+    "    }\n",
+    "  });\n",
+    "\n",
+    "  Shiny.inputBindings.register(binding, \"calcite.", camel, "\");\n",
+    "})();\n"
+  )
+}
+
+write_component_bindings <- function(components, dir = "inst/www") {
+  # Components whose binding is hand-written (they have a custom Shiny binding
+  # in inst/www/<tag>.js and must not be regenerated by the generic pipeline).
+  manual <- c(
+    "calcite-flow", "calcite-flow-item", "calcite-tree"
+  )
+
+  bindings <- purrr::pmap_chr(components, function(tag, fn_name, props, events, ...) {
+    if (tag %in% manual) {
+      return(NULL)
+    }
+    make_component_binding(tag, fn_name, props, events)
+  })
+
+  keep <- !vapply(components$tag, function(x) x %in% manual, logical(1))
+  tags <- components$tag[keep]
+  bindings <- bindings[keep]
+
+  paths <- file.path(dir, paste0(tags, ".js"))
+
+  existing <- file.exists(paths)
+  if (any(existing)) {
+    cli::cli_abort(
+      "Refusing to overwrite existing binding files: {.file {paths[existing]}}"
+    )
+  }
+
+  for (i in seq_along(bindings)) {
+    brio::write_lines(bindings[i], paths[i])
+  }
+
+  cli::cli_inform("Generated {length(paths)} binding files in {.path inst/www/}.")
+}
+
+# Generate one R file per component so that each component can be produced
+# individually (e.g. `source("data-raw/generate-component-new.R")` followed by
+# a single `make_component("calcite_button")`-like call, or by sourcing a
+# single generated file).
 all_definitions <- purrr::pmap_chr(components, make_doc_page, .fmt = .fmt)
 
-brio::write_lines(all_definitions, "R/components-generated.R")
+component_files <- file.path("R", paste0(components$fn_name, ".R"))
+
+existing <- file.exists(component_files)
+if (any(existing)) {
+  cli::cli_abort(
+    "Refusing to overwrite existing component files: {.file {component_files[existing]}}"
+  )
+}
+
+for (i in seq_along(all_definitions)) {
+  brio::write_lines(all_definitions[i], component_files[i])
+}
+
+cli::cli_inform("Generated {length(component_files)} component files in {.path R/}.")
+
+write_component_bindings(components)
 
 devtools::document()
