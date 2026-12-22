@@ -9,13 +9,14 @@ calcite_dependency <- function() {
   )
 }
 
+
 calcite_bindings <- function() {
   htmltools::htmlDependency(
-    name = 'calcite-binding',
+    name = "calcite-binding",
     version = CALCITE_VERSION,
-    src = c(file = system.file('www', package = 'calcite')),
-    script = 'calcite-bindings.js',
-    stylesheet = 'calcite-bindings.css'
+    src = c(file = system.file("www", package = "calcite")),
+    script = "calcite-bindings.js",
+    stylesheet = "calcite-bindings.css"
   )
 }
 
@@ -42,32 +43,32 @@ calcite_version <- function() {
 #' @examples
 #' # this cannot work outside of shiny
 #' if (interactive()) {
-#'   library(shiny)
-#'   ui <- calcite_shell(
-#'     calcite_card(
-#'       heading = 'Content',
-#'       calcite_label(
-#'         layout = 'inline',
-#'         calcite_checkbox(id = 'checked'),
-#'         'Click me'
-#'       )
-#'     ),
-#'     calcite_notice(
-#'       id = 'initial-note',
-#'       div(slot = 'title', 'Nice!'),
-#'       div(slot = 'message', 'This is a success message')
+#' library(shiny)
+#' ui <- calcite_shell(
+#'   calcite_card(
+#'     heading = "Content",
+#'     calcite_label(
+#'       layout = "inline",
+#'       calcite_checkbox(id = "checked"),
+#'       "Click me"
 #'     )
+#'   ),
+#'   calcite_notice(
+#'     id = "initial-note",
+#'     div(slot = "title", "Nice!"),
+#'     div(slot = "message", "This is a success message")
 #'   )
+#' )
 #'
-#'   server <- function(input, output, session) {
-#'     observeEvent(input$checked_checked, {
-#'       checked <- input$checked_checked$values
-#'       # Update the `initial-note` property here
-#'       update_calcite('initial-note', open = checked)
-#'     })
-#'   }
+#' server <- function(input, output, session) {
+#'   observeEvent(input$checked_checked, {
+#'     checked <- input$checked_checked$values
+#'     # Update the `initial-note` property here
+#'     update_calcite("initial-note", open = checked)
+#'   })
+#' }
 #'
-#'   # shinyApp(ui, server)
+#' # shinyApp(ui, server)
 #' }
 #' @returns NULL. Sends a message to the shiny session object.
 update_calcite <- function(
@@ -99,7 +100,7 @@ add_slot <- function(content, slot_name) {
   }
 
   # If content is already a tag, add/override the slot attribute
-  if (inherits(content, 'shiny.tag')) {
+  if (inherits(content, "shiny.tag")) {
     content$attribs$slot <- slot_name
     return(content)
   }
@@ -107,7 +108,7 @@ add_slot <- function(content, slot_name) {
   # If it's a list of tags, add slot to each
   if (is.list(content)) {
     return(lapply(content, function(x) {
-      if (inherits(x, 'shiny.tag')) {
+      if (inherits(x, "shiny.tag")) {
         x$attribs$slot <- slot_name
       }
       x

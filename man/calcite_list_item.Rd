@@ -9,10 +9,21 @@ calcite_list_item(
   id = NULL,
   label = NULL,
   description = NULL,
+  closable = NULL,
+  closed = NULL,
+  disabled = NULL,
+  drag_disabled = NULL,
   expanded = NULL,
   icon_start = NULL,
   icon_end = NULL,
   icon_flip_rtl = NULL,
+  selected = NULL,
+  sort_handle_open = NULL,
+  top_layer_disabled = NULL,
+  unavailable = NULL,
+  value = NULL,
+  metadata = NULL,
+  message_overrides = NULL,
   actions_start = NULL,
   actions_end = NULL,
   content = NULL,
@@ -26,25 +37,51 @@ calcite_list_item(
 
 \item{id}{Component ID (required for Shiny reactivity)}
 
-\item{label}{label text for the list item}
+\item{label}{Label text for the list item (accessible name), displays above the description}
 
-\item{description}{Description text displayed in the header}
+\item{description}{Description text displayed below the label}
 
-\item{expanded}{Whether the item is currently expanded (default: FALSE)}
+\item{closable}{When TRUE, displays a close button in the component (default: FALSE)}
+
+\item{closed}{When TRUE, hides the component (default: FALSE)}
+
+\item{disabled}{When TRUE, interaction is prevented and the component is displayed with lower opacity (default: FALSE)}
+
+\item{drag_disabled}{When TRUE, the item is not draggable (default: FALSE)}
+
+\item{expanded}{When TRUE, expands the component and its contents (default: FALSE)}
 
 \item{icon_start}{Icon to display at the start of the header}
 
 \item{icon_end}{Icon to display at the end of the header}
 
-\item{icon_flip_rtl}{Flip icons in RTL languages: "start", "end", or "both"}
+\item{icon_flip_rtl}{Displays the icon_start and/or icon_end flipped when the element direction is RTL (default: FALSE)}
+
+\item{selected}{When TRUE and the parent \code{calcite-list}'s selection_mode is "single", "single-persist", or "multiple", the component is selected (default: FALSE)}
+
+\item{sort_handle_open}{When TRUE, displays and positions the sort handle (default: FALSE)}
+
+\item{top_layer_disabled}{When TRUE and the component is open, disables top layer placement (default: FALSE)}
+
+\item{unavailable}{When TRUE, the component's content displays as inactive (default: FALSE)}
+
+\item{value}{The component's value}
+
+\item{metadata}{Provides additional metadata to the component. Primary use is for a filter on the parent \code{calcite-list}}
+
+\item{message_overrides}{Replace localized message strings with your own strings (named list)}
 
 \item{actions_start}{Content for the actions-start slot}
 
 \item{actions_end}{Content for the actions-end slot}
 
+\item{content}{Content for the default (centered) content slot}
+
 \item{content_start}{Content for the content-start slot}
 
 \item{content_end}{Content for the content-end slot}
+
+\item{content_bottom}{Content for the content-bottom slot}
 }
 \value{
 An object of class \code{calcite_component}
@@ -56,7 +93,7 @@ list items can be expanded and collapsed to show or hide content.
 \details{
 \subsection{Shiny Integration}{
 
-The list item emits events when it's expanded or collapsed.
+The list item emits events when it's clicked, selected, expanded, or collapsed.
 
 \strong{Available properties in \code{input$id}:}
 \itemize{
@@ -64,6 +101,20 @@ The list item emits events when it's expanded or collapsed.
 \item \verb{$label} - The label text
 \item \verb{$description} - The description text
 \item Other component properties
+}
+
+\strong{Events:}
+\itemize{
+\item \verb{input$<id>_click} - Fires when the list item is clicked
+\item \verb{input$<id>_select} - Fires when the list item is selected
+\item \verb{input$<id>_expand} - Fires when the list item is expanded
+\item \verb{input$<id>_collapse} - Fires when the list item is collapsed
+\item \verb{input$<id>_close} - Fires when the close button is clicked
+\item \verb{input$<id>_toggle} - Fires when the open button is clicked
+\item \verb{input$<id>_sort_handle_before_open} - Fires before the sort handle opens
+\item \verb{input$<id>_sort_handle_open} - Fires when the sort handle is open
+\item \verb{input$<id>_sort_handle_before_close} - Fires before the sort handle closes
+\item \verb{input$<id>_sort_handle_close} - Fires when the sort handle is closed
 }
 
 \strong{Basic usage:}

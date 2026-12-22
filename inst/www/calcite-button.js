@@ -61,7 +61,7 @@
 
         // Send to Shiny with priority event
         // This creates input$id as a list with all properties accessible as input$id$property
-        Shiny.setInputValue(el.id, currentValue, { priority: "event" });
+        Shiny.setInputValue(el.id + '_click', currentValue, { priority: "event" });
 
         callback(true);
       });

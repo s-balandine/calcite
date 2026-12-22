@@ -4,6 +4,9 @@ json_raw <- yyjsonr::read_json_conn("https://unpkg.com/@esri/calcite-components@
 components_raw <- json_raw[["components"]] |>
   tibble::as_tibble()
 
+
+
+
 api_json_raw <- yyjsonr::read_json_conn(
   "https://unpkg.com/@esri/calcite-components@5.2.0/dist/docs/api.json"
 )
