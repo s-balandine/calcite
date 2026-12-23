@@ -2,6 +2,7 @@ library(shiny)
 library(calcite)
 
 options(shiny.maxRequestSize = 10 * 1024^2)
+options(shiny.autoreload = TRUE)
 
 ui <- calcite_shell(
   calcite_navigation(
@@ -14,34 +15,31 @@ ui <- calcite_shell(
   ),
   div(
     style = "max-width: 650px; margin: 40px auto; padding: 0 20px;",
-    calcite_dropzone_ui("fichier"),
+    calcite_dropzone(
+      id = "fichier",
+      label = "Glissez un fichier ici ou cliquez pour parcourir",
+      subtitle = "Fichiers volumineux pris en charge",
+      accept = c(".csv", ".tsv", ".txt", ".json")
+    ),
     br(),
     uiOutput("resultat_ui")
   )
 )
 
 server <- function(input, output, session) {
-  fichier <- calcite_dropzone_server("fichier")
-
+  # No server helper needed: `input$fichier` is a one-row data frame
+  # (name, size, type, path). `path` is the temp file on the server.
   output$resultat_ui <- renderUI({
-    req(fichier())
-    f <- fichier()
-    tagList(
-      calcite_notice(
-        kind = "success",
-        icon = "check-circle",
-        open = TRUE,
-        div(slot = "title", "Fichier reçu"),
-        div(
-          slot = "message",
-          sprintf(
-            "%s (%s octets) enregistré dans %s",
-            f$name,
-            format(f$size, big.mark = " "),
-            f$datapath
-          )
-        )
-      )
+    req(input$fichier)
+    f <- input$fichier
+    calcite_card(
+      heading = "Fichier reçu",
+      description = sprintf(
+        "%s (%s octets)",
+        f$name,
+        format(f$size, big.mark = " ")
+      ),
+      p(f$path)
     )
   })
 }

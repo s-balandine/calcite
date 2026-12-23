@@ -1,0 +1,120 @@
+/* ==========================================================================
+   Calcite Dropzone (chunked file upload)
+   ========================================================================== */
+
+.calcite-dz-zone {
+  border: 2px dotted var(--calcite-color-border-1, #cacaca);
+  border-radius: var(--calcite-corner-radius, 4px);
+  background-color: var(--calcite-color-foreground-1, #ffffff);
+  padding: 32px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.calcite-dz-zone:hover {
+  border-color: var(--calcite-color-brand, #007ac2);
+  background-color: var(--calcite-color-foreground-2, #f8f8f8);
+}
+
+.calcite-dz-zone.dz-dragover {
+  border-color: var(--calcite-color-brand, #007ac2);
+  background-color: var(--calcite-color-info-press, #e2f1fb);
+}
+
+.calcite-dz-zone.dz-uploading {
+  cursor: default;
+  border-color: var(--calcite-color-brand, #007ac2);
+}
+
+/* Final states: the border stays dotted; its colour, the icon and the progress
+   bar all follow the calcite status colour (valid / invalid / warning). The
+   progress bar reads `--calcite-color-brand`, so we override it locally and
+   also set the icon colour. */
+.calcite-dz-zone.dz-valid {
+  border-color: var(--calcite-color-status-success, #288835);
+}
+
+.calcite-dz-zone.dz-valid .calcite-dz-icon {
+  color: var(--calcite-color-status-success, #288835);
+  --calcite-icon-color: var(--calcite-color-status-success, #288835);
+}
+
+.calcite-dz-zone.dz-valid calcite-progress {
+  --calcite-color-brand: var(--calcite-color-status-success, #288835);
+  --calcite-color-brand-press: var(--calcite-color-status-success, #288835);
+}
+
+.calcite-dz-zone.dz-invalid {
+  border-color: var(--calcite-color-status-danger, #d83020);
+}
+
+.calcite-dz-zone.dz-invalid .calcite-dz-icon {
+  color: var(--calcite-color-status-danger, #d83020);
+  --calcite-icon-color: var(--calcite-color-status-danger, #d83020);
+}
+
+.calcite-dz-zone.dz-invalid calcite-progress {
+  --calcite-color-brand: var(--calcite-color-status-danger, #d83020);
+  --calcite-color-brand-press: var(--calcite-color-status-danger, #d83020);
+}
+
+.calcite-dz-zone.dz-warning {
+  border-color: var(--calcite-color-status-warning, #da7c0b);
+}
+
+.calcite-dz-zone.dz-warning .calcite-dz-icon {
+  color: var(--calcite-color-status-warning, #da7c0b);
+  --calcite-icon-color: var(--calcite-color-status-warning, #da7c0b);
+}
+
+.calcite-dz-zone.dz-warning calcite-progress {
+  --calcite-color-brand: var(--calcite-color-status-warning, #da7c0b);
+  --calcite-color-brand-press: var(--calcite-color-status-warning, #da7c0b);
+}
+
+.calcite-dz-title {
+  font-size: var(--calcite-font-size-0, 16px);
+  font-weight: var(--calcite-font-weight-medium, 500);
+  color: var(--calcite-color-text-1, #151515);
+  margin: 0;
+}
+
+.calcite-dz-subtitle {
+  font-size: var(--calcite-font-size--1, 14px);
+  color: var(--calcite-color-text-3, #6a6a6a);
+  margin: 0;
+}
+
+/* Row of accepted-file-type icons (kepler.gl style). Shown only at rest. */
+.calcite-dz-accepted {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  color: var(--calcite-color-text-3, #6a6a6a);
+}
+
+.calcite-dz-accepted .calcite-dz-accepted-icon {
+  color: var(--calcite-color-text-3, #6a6a6a);
+  --calcite-icon-color: var(--calcite-color-text-3, #6a6a6a);
+}
+
+/* Hidden once an upload starts or reaches a final state. */
+.calcite-dz-zone.dz-uploading .calcite-dz-accepted,
+.calcite-dz-zone.dz-valid .calcite-dz-accepted,
+.calcite-dz-zone.dz-invalid .calcite-dz-accepted,
+.calcite-dz-zone.dz-warning .calcite-dz-accepted {
+  display: none;
+}
+
+.calcite-dz-progress-area {
+  width: 100%;
+  margin-top: 8px;
+  display: none;
+}

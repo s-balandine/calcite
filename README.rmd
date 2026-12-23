@@ -147,6 +147,26 @@ shiny::shinyApp(ui, server)
 
 ![](images/checkbox.png)
 
+## Chunked file upload with `calcite_dropzone()`
+
+`calcite_dropzone()` is a Calcite-styled drag and drop zone. The file is split
+into binary chunks on the client (`File.slice()` + `fetch()`) and assembled on
+disk server-side, so uploads are not bound by `options(shiny.maxRequestSize)`.
+It needs no server helper: the uploaded file is read from `input$<id>` (with a
+`path` column).
+
+| Rest | Accepted types |
+|---|---|
+| ![](images/calcite-dropzone-rest.png) | ![](images/calcite-dropzone-accepted.png) |
+
+| Uploading | Valid |
+|---|---|
+| ![](images/calcite-dropzone-uploading.png) | ![](images/calcite-dropzone-valid.png) |
+
+| Invalid | Warning (cancelled) |
+|---|---|
+| ![](images/calcite-dropzone-invalid.png) | ![](images/calcite-dropzone-warning.png) |
+
 ## Full example
 
 Included in the package is a full application that filters a `data.frame` of earth quakes. Run the app like so: 
